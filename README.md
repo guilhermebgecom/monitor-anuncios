@@ -47,7 +47,7 @@ A partir daí roda sozinho todo dia. As comparações (escalando, novos, pausado
 
 No topo da planilha, ao lado dos segmentos:
 
-- **＋ Adicionar:** loja (site) ou palavra-chave no segmento aberto, com o país da busca. O nome é sugerido sozinho. A planilha grava no `lojas.json` no formato certo e bloqueia nomes repetidos e entradas duplicadas.
+- **＋ Adicionar:** loja (site) ou palavra-chave no segmento aberto, com o país da busca. O nome vem preenchido com a mesma regra das entradas atuais: loja = nome do site (`m.alessntials.com` → "Alessntials"), palavra-chave = a própria palavra ("Car gadget free shipping"). Se esse nome já existir em outro segmento, a planilha acrescenta o país (ex.: "Car gadget free shipping US"). A planilha grava no `lojas.json` no formato certo e bloqueia nomes repetidos e entradas duplicadas.
 - **× no card:** para de monitorar aquela loja ou palavra-chave. O histórico continua no banco; se adicionar de novo com o mesmo nome, ele volta.
 - **⚡ Coletar agora:** coleta só o segmento aberto, cerca de 14 créditos por entrada. A planilha se atualiza sozinha em ~5–10 min.
 - **Atualização automática:** toda mudança no `lojas.json` (pela planilha ou à mão) atualiza a planilha em ~2 min, sem gastar créditos. A nova entrada aparece como "aguardando a primeira coleta".
