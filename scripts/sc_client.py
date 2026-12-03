@@ -86,7 +86,8 @@ class ScrapeCreators:
 
     def search_ads(self, query, country="ALL", status="ACTIVE", sort_by=None, media_type=None,
                    language=None, exact=False, max_ads=0):
-        params = {"query": query, "country": country, "status": status, "sort_by": sort_by,
+        # ad_type=all = categoria "Todos os anúncios" da Biblioteca (a API não documenta um padrão)
+        params = {"query": query, "ad_type": "all", "country": country, "status": status, "sort_by": sort_by,
                   "media_type": media_type, "language": language,
                   "search_type": "keyword_exact_phrase" if exact else None}
         return self._paginate("search/ads", params, "searchResults", max_ads)
