@@ -308,9 +308,7 @@
       <input type="text" id="a-val" autocomplete="off" required>
       <small id="l-val-h"></small></label>
     <div class="row">
-      <label style="flex:1 1 140px">País da busca <select id="a-cc"></select></label>
-      <label style="flex:2 1 220px">Nome <input type="text" id="a-name" autocomplete="off">
-        <small>Loja: nome do site · palavra-chave: a própria palavra. Precisa ser único.</small></label>
+      <label style="flex:1 1 200px">País da busca <select id="a-cc"></select></label>
     </div>
     <label class="chk" id="l-exact"><input type="checkbox" id="a-exact"> Frase exata (as palavras nesta ordem)</label>
     <p class="msg" id="a-msg" role="status"></p>
@@ -861,39 +859,28 @@ function syncAddForm() {
   $("#l-val-h").textContent = kw ? "Anúncios de qualquer anunciante que usem o termo no texto, no país escolhido. Use o idioma do país."
     : "Domínio para onde os anúncios levam. Pode colar o link inteiro.";
   $("#l-exact").hidden = !kw;
-  autoName();
 }
-let nameTouched = false;
-function autoName() {
-  if (nameTouched) return;
-  const kw = document.querySelector('input[name=tipo]:checked').value === "kw", v = $("#a-val").value.trim();
-  // mesma regra das entradas já cadastradas: loja = nome do site ("m.alessntials.com" → "Alessntials");
-  // palavra-chave = a própria palavra-chave ("car gadget free shipping" → "Car gadget free shipping")
-  if (!v) { $("#a-name").value = ""; return; }
-  if (kw) { const t = v.replace(/\s+/g, " "); $("#a-name").value = t.charAt(0).toUpperCase() + t.slice(1); }
-  else { const d = cleanSite(v).replace(/^(m|shop|store|try|go|get)\./, "").split(".")[0];
-         $("#a-name").value = d ? d.charAt(0).toUpperCase() + d.slice(1) : ""; }
-}
+// nome de identificação, mesma regra das entradas já cadastradas: loja = nome do site
+// ("m.alessntials.com" → "Alessntials"); palavra-chave = a própria palavra ("car gadget free shipping" → "Car gadget free shipping")
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const nameFor = (kw, val) => kw ? cap(val) : cap(val.replace(/^(m|shop|store|try|go|get)\./, "").split(".")[0]);
 $("#b-add").addEventListener("click", () => {
   if (needToken()) return;
   const seg = curSeg(), ccs = seg.paises && seg.paises.length ? seg.paises : ["US", "BR", "DE", "FR", "IT", "ES", "NL", "GB"];
   $("#a-cc").innerHTML = ccs.map(c => `<option value="${c}">${flag(c)} ${c}${SEG_CCS[c] ? " · " + SEG_CCS[c] : ""}</option>`).join("");
   $("#a-cc").disabled = ccs.length === 1;
-  $("#addForm").reset(); nameTouched = false; syncAddForm(); setMsg("#a-msg", "");
+  $("#addForm").reset(); syncAddForm(); setMsg("#a-msg", "");
   $("#a-save").disabled = false; $("#addDlg").showModal(); $("#a-val").focus();
 });
 document.querySelectorAll("input[name=tipo]").forEach(r => r.addEventListener("change", syncAddForm));
-$("#a-val").addEventListener("input", autoName);
-$("#a-cc").addEventListener("change", autoName);
-$("#a-name").addEventListener("input", () => { nameTouched = !!$("#a-name").value; });
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 $("#addForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const seg = curSeg(), kw = document.querySelector('input[name=tipo]:checked').value === "kw";
   const raw = $("#a-val").value.trim(), val = kw ? raw.replace(/\s+/g, " ") : cleanSite(raw);
-  const cc = $("#a-cc").value; let name = $("#a-name").value.trim().replace(/\s+/g, " ");
+  const cc = $("#a-cc").value; let name = val ? nameFor(kw, val) : "";
   if (!val || (!kw && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(val))) return setMsg("#a-msg", kw ? "Digite a palavra-chave." : "Site inválido. Ex.: minhaloja.com", "err");
-  if (!name) return setMsg("#a-msg", "Dê um nome.", "err");
+  if (!name) return setMsg("#a-msg", "Não consegui gerar o nome a partir disso.", "err");
   const entry = kw ? { nome: name, palavra_chave: val, pais: cc } : { nome: name, site: val, pais: cc };
   if (kw && $("#a-exact").checked) entry.frase_exata = true;
   $("#a-save").disabled = true; setMsg("#a-msg", "Salvando no GitHub…");
@@ -902,8 +889,8 @@ $("#addForm").addEventListener("submit", async (ev) => {
       const all = obj.segmentos.flatMap(s => s.lojas || []);
       const taken = (n) => all.some(l => (l.nome || "").toLowerCase() === n.toLowerCase());
       // nome sugerido já usado (ex.: mesma palavra-chave em outro país/segmento): acrescenta o país
-      if (taken(name) && !nameTouched && !taken(`${name} ${cc}`)) { name = `${name} ${cc}`; entry.nome = name; }
-      if (taken(name)) throw new Error(`já existe "${name}" no lojas.json — escolha outro nome`);
+      if (taken(name) && !taken(`${name} ${cc}`)) { name = `${name} ${cc}`; entry.nome = name; }
+      if (taken(name)) throw new Error(`já existe "${name}" no lojas.json`);
       const sg = obj.segmentos.find(s => s.id === seg.id);
       if (!sg) throw new Error(`segmento "${seg.id}" não encontrado no lojas.json`);
       const same = (sg.lojas || []).find(l => kw ? (l.palavra_chave || "").toLowerCase() === val.toLowerCase() && (l.pais || "") === cc
@@ -913,7 +900,7 @@ $("#addForm").addEventListener("submit", async (ev) => {
     }, () => `Planilha: adiciona ${kw ? "palavra-chave" : "loja"} "${name}" (${seg.id})`);
     curSeg().stores.push({ name, kind: kw ? "keyword" : "store", query: kw ? val : "", country: cc, pending: true });
     header();
-    setMsg("#a-msg", "Salvo ✓ A planilha mostra a nova entrada em ~2 min. Os anúncios aparecem na próxima coleta (ou clique em ⚡ Coletar agora).", "ok");
+    setMsg("#a-msg", `"${name}" salvo ✓ A planilha mostra a nova entrada em ~2 min. Os anúncios aparecem na próxima coleta (ou clique em ⚡ Coletar agora).`, "ok");
     setTimeout(() => $("#addDlg").close(), 3500);
   } catch (e) { setMsg("#a-msg", "Não salvou: " + e.message, "err"); }
   $("#a-save").disabled = false;
