@@ -127,7 +127,9 @@
     .store { flex: 1 1 100%; min-width: 0; padding: 8px 12px; }
     .store br { display: none; }
     .store span:nth-of-type(2)::before { content: " · "; }
-    input[type=search] { min-width: 0; flex: 1; }
+    input[type=search] { min-width: 0; flex: 1 1 100%; }
+    .bar .spacer { display: none; }
+    #f-store, #f-prof { flex: 1 1 40%; min-width: 0; max-width: none; }
     .ad .pos { width: 24px; }
     .ad .thumb { width: 44px; height: 44px; }
   }
@@ -182,6 +184,10 @@
   #pop .lextra { margin: 0 12px 6px 24px; border-left: 2px solid var(--border); }
   #pop .lextra a { padding: 4px 10px; gap: 12px; }
   #pop .lextra .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+  .prof { font: inherit; background: none; border: 0; padding: 0 4px 0 0; cursor: help; line-height: 1; }
+  .sug .plabel { display: block; color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
+  .sug .host { padding-right: 34px; }
+  #f-prof { max-width: 250px; }
 </style>
 </head>
 <body>
@@ -198,6 +204,7 @@
     </div>
     <span class="spacer"></span>
     <select id="f-store" aria-label="Loja"></select>
+    <select id="f-prof" aria-label="Perfil da loja"></select>
     <input type="search" id="f-q" placeholder="Buscar produto…" aria-label="Buscar produto">
   </div>
 
@@ -259,7 +266,7 @@ const pageLib = (pid) => "https://www.facebook.com/ads/library/?active_status=ac
 const lib = (id) => "https://www.facebook.com/ads/library/?id=" + encodeURIComponent(id);
 const thumb = (src, cls = "") => src ? `<img class="thumb ${cls}" src="${esc(src)}" loading="lazy" alt="">`
                                      : `<div class="thumb empty ${cls}">sem capa</div>`;
-const state = { tab: "produtos", store: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { tab: "produtos", store: "", perfil: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -277,6 +284,9 @@ function header() {
     <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span></div>`).join("");
   const opt = (s) => `<option value="${esc(s.name)}">${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}</option>`;
   const lojas = DATA.stores.filter(s => s.kind !== "keyword"), kws = DATA.stores.filter(s => s.kind === "keyword");
+  const used = new Set(Object.values(DATA.profiles || {}).map(x => x.profile));
+  $("#f-prof").innerHTML = `<option value="">Todos os perfis</option>` + Object.entries(DATA.profile_names || {})
+    .filter(([k]) => used.has(k)).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join("");
   $("#f-store").innerHTML = `<option value="">Todas as lojas e palavras-chave</option>` +
     (lojas.length ? `<optgroup label="Lojas">${lojas.map(opt).join("")}</optgroup>` : "") +
     (kws.length ? `<optgroup label="Palavras-chave">${kws.map(opt).join("")}</optgroup>` : "");
@@ -316,9 +326,19 @@ const kwLine = (p) => !kwNames(p).length ? "" : kwNames(p).length > 1
 
 // busca ignora espaços e hífens: "phone holder" encontra "ph one hol der" (palavras quebradas de propósito)
 const compact = (t) => (t || "").toLowerCase().replace(/[\s\-_]+/g, "");
+// perfil da loja (🛒 dropshipping, 🛍️ independente, 🏷️ marca...): ícone com os motivos ao passar o mouse
+const profOf = (host) => (DATA.profiles || {})[host];
+const profIcons = (p) => {
+  const seen = new Map();
+  (p.lojas || []).forEach(l => { const pr = profOf(l.host); if (pr && !seen.has(pr.profile)) seen.set(pr.profile, { pr, hosts: [] }); if (pr) seen.get(pr.profile).hosts.push(l.host); });
+  return [...seen.values()].map(({ pr, hosts }) => `<button class="prof has-tip" data-tip="${esc(`${pr.icon} ${pr.label}` +
+    (hosts.length > 1 || (p.lojas || []).length > 1 ? `\n${hosts.join(", ")}` : "") + (pr.reasons.length ? `\n• ${pr.reasons.join("\n• ")}` : ""))}">${pr.icon}</button>`).join("");
+};
+const matchProf = (p) => !state.perfil || (p.lojas || []).some(l => (profOf(l.host) || {}).profile === state.perfil);
+
 function filtered() {
   const q = compact(state.q);
-  return pool().filter(p => !q || compact(p.name).includes(q) || compact(p.key).includes(q) ||
+  return pool().filter(p => matchProf(p)).filter(p => !q || compact(p.name).includes(q) || compact(p.key).includes(q) ||
     compact(p.loja).includes(q) || (p.lojas || []).some(l => compact(l.host).includes(q)));
 }
 
@@ -349,7 +369,7 @@ function renderTable() {
     return `<tr>
       <td>${thumb(p.cover)}</td>
       <td><div class="pname">${esc(p.name)}</div><div class="pkey">${key}</div></td>
-      <td>${p.kind === "keyword" ? `<div class="loja-kw" ${(p.lojas || []).length > 1 ? "" : `title="${esc(p.loja)}"`}>${lojaCell(p)}</div>${kwLine(p) ? `<div class="kwline">${kwLine(p)}</div>` : ""}` : esc(p.loja || p.store) + moreChip(p)}</td>
+      <td>${p.kind === "keyword" ? `<div class="loja-kw" ${(p.lojas || []).length > 1 ? "" : `title="${esc(p.loja)}"`}>${profIcons(p)}${lojaCell(p)}</div>${kwLine(p) ? `<div class="kwline">${kwLine(p)}</div>` : ""}` : profIcons(p) + esc(p.loja || p.store) + moreChip(p)}</td>
       <td class="num"><b>${p.active}</b></td>
       <td class="num">${deltaChip(p.delta)}</td>
       <td class="num">${p.oldest ?? "—"}</td>
@@ -426,7 +446,7 @@ function renderEvolucao() {
   $("#grid").innerHTML = rows.map(p => {
     const runs = p.history.length;
     return `<div class="card">
-      <div class="card-h">${thumb(p.cover)}<div class="t"><div class="pname">${esc(p.name)}</div><div class="st">${p.kind === "keyword" ? `${lojaCell(p)}${kwLine(p) ? " · " + kwLine(p) : ""}` : esc(p.loja || p.store) + moreChip(p)}</div></div></div>
+      <div class="card-h">${thumb(p.cover)}<div class="t"><div class="pname">${esc(p.name)}</div><div class="st">${profIcons(p)}${p.kind === "keyword" ? `${lojaCell(p)}${kwLine(p) ? " · " + kwLine(p) : ""}` : esc(p.loja || p.store) + moreChip(p)}</div></div></div>
       ${statsLine(p)}
       <div class="kpi"><b>${p.active}</b><span>anúncios ativos</span><span class="chip scale" title="de ${p.scale.base} para ${p.active} anúncios">▲ +${p.scale.gain} em ${Math.min(3, runs - 1)} coleta${Math.min(3, runs - 1) > 1 ? "s" : ""}</span></div>
       ${chart(p.history)}
@@ -469,7 +489,8 @@ function sugFiltered() {
   const sel = DATA.stores.find(s => s.name === state.store);
   if (sel && sel.kind !== "keyword") return null;          // loja monitorada selecionada: não se aplica
   const q = compact(state.q);
-  return (DATA.suggestions || []).filter(x => (!state.store || x.keywords.includes(state.store)) &&
+  return (DATA.suggestions || []).filter(x => (!state.perfil || (profOf(x.host) || {}).profile === state.perfil) &&
+    (!state.store || x.keywords.includes(state.store)) &&
     (!q || compact(x.host).includes(q) || x.products.some(p => compact(p.name).includes(q))));
 }
 const sugLine = (x) => `{"nome": "${x.name}", "site": "${x.host}", "pais": "${x.country || "US"}"},`;
@@ -491,7 +512,8 @@ function renderSugestoes() {
     const plist = x.products.map(p => `<b>${esc(p.name)}</b> (${p.active})${p.scale ? " 🚀" : ""}`).join(" · ");
     return `<div class="card sug">
       <span class="rk">#${pos}</span>
-      <a class="host" href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a>
+      ${profIcons({ lojas: [{ host: x.host }] })}<a class="host" href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a>
+      ${profOf(x.host) ? `<span class="plabel">${esc(profOf(x.host).label)}</span>` : ""}
       <div class="kws">🔎 ${x.keywords.map(esc).join(" · ")}</div>
       <ul>${x.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
       ${prods ? `<div class="prods">${prods}</div>` : ""}
@@ -544,7 +566,7 @@ function showPop(btn) {
       const url = (main && main.url) || l.link || "https://" + l.host;
       return `<div class="lrow">
         <a class="lmain" href="${esc(url)}" title="${esc(url)}" target="_blank" rel="noopener noreferrer">
-          <span class="h">${esc(l.host)}</span>${main ? `<span class="ty">${esc(main.type)}</span>` : ""}</a>
+          <span class="h">${(profOf(l.host) || {}).icon || ""} ${esc(l.host)}</span>${main ? `<span class="ty">${esc(main.type)}</span>` : ""}</a>
         <span class="cnt">${plural(l.active)}</span>
         ${extra.length ? `<button class="more" data-more="${i}" title="Outros links desta loja para o mesmo produto">+${extra.length}</button>` : ""}
       </div>
@@ -626,6 +648,7 @@ document.addEventListener("click", (ev) => {
 });
 $("#modal").addEventListener("click", (ev) => { if (ev.target === $("#modal")) $("#modal").close(); });
 $("#f-store").addEventListener("change", (ev) => { state.store = ev.target.value; render(); });
+$("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value; render(); });
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
 
 if (!DATA || !DATA.products) { document.body.innerHTML = '<p class="empty-state">Sem dados ainda.</p>'; }

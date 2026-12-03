@@ -331,7 +331,8 @@ def slim_ad(ad):
         if isinstance(t, str) and t.strip():
             texts.append(t)
     snap = {k: s.get(k) for k in ("title", "caption", "ctaText", "ctaType", "displayFormat", "linkUrl",
-                                 "linkDescription", "pageName") if s.get(k) is not None}
+                                 "linkDescription", "pageName", "pageLikeCount", "pageCategories")
+            if s.get(k) is not None}
     snap["body"] = {"text": (s.get("body") or {}).get("text")}
     snap["cards"] = [{k: c.get(k) for k in card_fields if c.get(k) is not None} for c in s.get("cards") or []]
     if texts:
@@ -1248,6 +1249,119 @@ def suggestion_name(host):
     return base[:1].upper() + base[1:]
 
 
+# ---------------- perfil da loja (dropshipping x marca x outros) ----------------
+
+PROFILES = {
+    "dropshipping": ("🛒", "Dropshipping / venda direta"),
+    "marca": ("🏷️", "Marca / e-commerce próprio"),
+    "marketplace": ("🏬", "Marketplace / grande varejo"),
+    "app": ("📱", "App"),
+    "leads": ("📋", "Leads / serviços"),
+    "infoproduto": ("🎓", "Infoproduto"),
+    "conteudo": ("📰", "Conteúdo / mídia"),
+    "independente": ("🛍️", "Loja independente (sem sinais claros)"),
+}
+BIG_RETAIL = re.compile(r"(^|\.)(amazon|amzn|amzlink|walmart|temu|aliexpress|alibaba|ebay|etsy|target|bestbuy|otto|"
+                        r"kaufland|mediamarkt|saturn|ikea|lidl|aldi|zalando|shein|wish|cdiscount|fnac|carrefour|"
+                        r"leroymerlin|bol|coolblue|elcorteingles|unieuro|mercadolivre|magazineluiza|americanas|"
+                        r"shopee|tchibo|hornbach|obi|bauhaus|decathlon|costco|homedepot|lowes|wayfair)\.", re.I)
+APP_HOSTS = re.compile(r"apps\.apple\.com|play\.google\.com|itunes\.apple\.com|onelink\.me|app\.link|adj\.st", re.I)
+INFO_HOSTS = re.compile(r"hotmart|kiwify|eduzz|monetizze|clickbank|teachable|kajabi|thinkific|udemy|digistore24|"
+                        r"systeme\.io|clickfunnels|samcart|thrivecart", re.I)
+FUNNEL_PATH = re.compile(r"/funnel/|/pages/|news-|listicle|advertorial|/lp/|/vsl|-cp-\d|/article", re.I)
+OFFER_TXT = re.compile(r"\d+\s?%|\bfree shipping\b|\bbuy \d get \d\b|\bsale\b|\boff\b|rabatt|gratis|kostenlos|"
+                       r"livraison gratuite|promo|soldes|sconto|spedizione gratuita|descuento|env[ií]o gratis|"
+                       r"korting|frete gr[aá]tis|desconto|oferta|nur heute|today only|limited", re.I)
+PERSON = re.compile(r"^[A-Z][a-zà-ÿ]{2,}\s[A-Z][a-zà-ÿ]{2,}$")
+APP_CTA = {"INSTALL_MOBILE_APP", "INSTALL_APP", "USE_APP", "PLAY_GAME", "DOWNLOAD"}
+LEAD_CTA = {"SIGN_UP", "GET_QUOTE", "APPLY_NOW", "BOOK_TRAVEL", "BOOK_NOW", "CONTACT_US", "SUBSCRIBE",
+            "GET_OFFER", "REQUEST_TIME", "MESSAGE_PAGE", "WHATSAPP_MESSAGE", "SEND_MESSAGE", "CALL_NOW"}
+CONTENT_HOST = re.compile(r"^(info|information|news|blog|read|article|articles|stories|magazine|daily|media)\.", re.I)
+
+
+def host_profiles(con, shared_hosts=()):
+    """Classifica cada site anunciante por indícios nos anúncios (sem abrir o site). Retorna
+    {host: {"profile", "icon", "label", "reasons": [...]}}. É uma classificação por pontos:
+    os motivos ficam visíveis para o usuário julgar."""
+    H = defaultdict(lambda: {"ads": 0, "funnel": 0, "offer": 0, "prodpage": 0, "pages": set(), "app": 0,
+                             "lead": 0, "info": 0, "likes": 0})
+    for r in con.execute("SELECT data_json, title, body FROM ads"):
+        d = json.loads(r["data_json"] or "{}")
+        s = d.get("snapshot") or {}
+        links = ad_links(d)
+        keys = [k for k in map(product_key, links) if k]
+        if not keys:
+            continue
+        host = keys[0].split("/")[0]
+        h = H[host]
+        h["ads"] += 1
+        h["funnel"] += any(FUNNEL_PATH.search(urlparse(l).path) for l in links)
+        h["prodpage"] += any("/products/" in urlparse(l).path for l in links)
+        txt = " ".join(filter(None, [r["title"], r["body"]]))
+        h["offer"] += bool(OFFER_TXT.search(txt))
+        if d.get("pageName") or s.get("pageName"):
+            h["pages"].add(d.get("pageName") or s.get("pageName"))
+        cta = (s.get("ctaType") or "").upper()
+        h["app"] += cta in APP_CTA or bool(APP_HOSTS.search(" ".join(links)))
+        h["lead"] += cta in LEAD_CTA
+        h["info"] += bool(INFO_HOSTS.search(" ".join(links))) or bool(
+            re.search(r"\b(curso online|online course|masterclass|webinar|e-?book|mentoria)\b", txt, re.I))
+        h["likes"] = max(h["likes"], s.get("pageLikeCount") or 0)
+    out = {}
+    for host, h in H.items():
+        n = h["ads"]
+        label = host.split(".")[-2] if host.count(".") >= 1 else host
+        brand_word = re.sub(r"[^a-z]", "", suggestion_name(host).lower())
+        pages = sorted(h["pages"])
+        persons = [p for p in pages if PERSON.match(p)]
+        matching_pages = [p for p in pages if brand_word[:5] and brand_word[:5] in re.sub(r"[^a-z]", "", p.lower())]
+        reasons = []
+        if BIG_RETAIL.search(host):
+            prof, reasons = "marketplace", ["site de marketplace ou grande varejo conhecido"]
+        elif h["app"] / n >= 0.5:
+            prof, reasons = "app", ["anúncios levam à loja de apps ou têm botão de instalar"]
+        elif h["info"] / n >= 0.5:
+            prof, reasons = "infoproduto", ["plataforma de infoproduto ou copy de curso/webinar"]
+        elif h["lead"] / n >= 0.6 and not h["prodpage"]:
+            prof, reasons = "leads", ["botões de cadastro/orçamento/contato, sem página de produto"]
+        elif CONTENT_HOST.match(host) and not h["prodpage"]:
+            prof, reasons = "conteudo", ["subdomínio de conteúdo, sem página de produto"]
+        else:
+            dr, br = 0, 0
+            if h["funnel"] / n >= 0.3:
+                dr += 3; reasons.append(f"funil com advertorial ({h['funnel']} de {n} anúncios)")
+            if host in shared_hosts:
+                dr += 3; reasons.append("vende os mesmos produtos que outras lojas")
+            if len(pages) >= 3:
+                dr += 2; reasons.append(f"anuncia por {len(pages)} páginas")
+            if len(persons) >= 2:
+                dr += 1; reasons.append(f"{len(persons)} páginas com nome de pessoa")
+            if pages and not matching_pages and len(pages) >= 2:
+                dr += 1; reasons.append("nomes das páginas diferentes do nome da loja")
+            if h["offer"] / n >= 0.4:
+                dr += 1; reasons.append(f"copy de oferta ({h['offer']} de {n})")
+            if re.match(r"(m|try|go|get|shop)\.", host):
+                dr += 1; reasons.append("subdomínio de funil (m., try., go.…)")
+            # marca: exige evidência real (página grande); página com o nome da loja é sinal fraco
+            if h["likes"] >= 500000:
+                br += 4; reasons.append(f"página com {h['likes']:,} curtidas".replace(",", "."))
+            elif h["likes"] >= 50000:
+                br += 3; reasons.append(f"página com {h['likes']:,} curtidas".replace(",", "."))
+            if matching_pages and len(pages) <= 2:
+                br += 1; reasons.append(f"página com o nome da loja ({matching_pages[0]})")
+            if len(pages) == 1 and host not in shared_hosts and not h["funnel"]:
+                br += 1; reasons.append("uma única página, sem funil e sem produtos em comum com outras lojas")
+            if dr >= 3 and dr > br:
+                prof = "dropshipping"
+            elif br >= 3 and br > dr:
+                prof = "marca"
+            else:
+                prof = "independente"
+        icon, name = PROFILES[prof]
+        out[host] = {"profile": prof, "icon": icon, "label": name, "reasons": reasons}
+    return out
+
+
 def compute_suggestions(con, top=10):
     """Lojas que aparecem nas buscas por palavra-chave e não são monitoradas, ranqueadas por sinais
     de escala. Não gasta créditos: usa só os dados já coletados."""
@@ -1445,7 +1559,14 @@ def cmd_painel(con, a):
         r["store"] = "__all__"             # identifica a visão "Todas" (sources = entradas de origem)
     for r in data["products"] + data["all"]:
         r.pop("hist_ids", None)
+    # perfil de cada site (🛒 dropshipping, 🛍️ independente, 🏷️ marca...) com os motivos
+    shared = {l["host"] for r in data["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
+    profiles = host_profiles(con, shared)
+    hosts_used = {l["host"] for r in data["products"] + data["all"] for l in r["lojas"]}
     data["suggestions"] = compute_suggestions(con, 10)
+    hosts_used |= {x["host"] for x in data["suggestions"]}
+    data["profiles"] = {h: profiles[h] for h in hosts_used if h in profiles}
+    data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     for x in data["suggestions"]:
         covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
