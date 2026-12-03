@@ -326,7 +326,7 @@ const kwLine = (p) => !kwNames(p).length ? "" : kwNames(p).length > 1
 
 // busca ignora espaços e hífens: "phone holder" encontra "ph one hol der" (palavras quebradas de propósito)
 const compact = (t) => (t || "").toLowerCase().replace(/[\s\-_]+/g, "");
-// perfil da loja (🛒 dropshipping, 🛍️ independente, 🏷️ marca...): ícone com os motivos ao passar o mouse
+// perfil da loja (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...): ícone com os motivos ao passar o mouse
 const profOf = (host) => (DATA.profiles || {})[host];
 const profIcons = (p) => {
   const seen = new Map();

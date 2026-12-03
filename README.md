@@ -90,20 +90,19 @@ Além do 🚀 (aumento rápido, aba Evolução), cada produto pode ter etiquetas
 
 Esses sinais também aparecem nos cartões da Evolução, no topo da janela Anúncios, pesam na ordem das Sugestões e o resumo diário lista os ⏳ consolidados de cada loja.
 
-## Perfil das lojas (🛒 dropshipping, 🛍️ independente...)
+## Perfil das lojas (🛒 dropshipping, 🏷️ marca...)
 
 Cada loja recebe uma etiqueta automática, calculada só com os anúncios já coletados (sem gastar créditos). Passe o mouse (ou toque) no ícone ao lado da loja para ver os motivos. O seletor **"Todos os perfis"** ao lado do filtro de lojas mostra só produtos (e sugestões) de um perfil — por exemplo, **🛒 Dropshipping**.
 
 | Ícone | Perfil | Principais sinais |
 |---|---|---|
-| 🛒 | Dropshipping / venda direta | funil com advertorial (`/funnel/`, `/pages/news-`, `/lp/`), mesmos produtos que outras lojas, várias páginas anunciando (inclusive com nome de pessoa), subdomínio de funil (`m.`, `try.`, `go.`), copy de oferta |
+| 🛒 | Dropshipping / venda direta | padrão para toda loja que não se encaixa nos outros perfis; reforçado por funil com advertorial (`/funnel/`, `/pages/news-`, `/lp/`), mesmos produtos que outras lojas, várias páginas anunciando (inclusive com nome de pessoa), subdomínio de funil (`m.`, `try.`, `go.`), copy de oferta |
 | 🏷️ | Marca | página com muitas curtidas (50 mil+), página com o nome da loja, sem funil nem produtos compartilhados |
 | 🏬 | Marketplace / grande varejo | Amazon, Walmart, Temu, AliExpress etc. |
 | 📱 | App | maioria dos anúncios manda para loja de apps |
 | 📋 | Captação de leads | maioria dos anúncios é formulário/cadastro, sem página de produto |
 | 🎓 | Infoproduto | curso, e-book, mentoria, webinar |
 | 📰 | Conteúdo / mídia | blog, notícias, sem venda direta |
-| 🛍️ | Loja independente | loja própria sem sinais claros de nenhum dos lados |
 
 As curtidas das páginas passam a ser guardadas a partir da próxima coleta, então o perfil 🏷️ Marca só começa a aparecer depois dela.
 

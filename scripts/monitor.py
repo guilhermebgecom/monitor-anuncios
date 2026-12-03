@@ -1259,7 +1259,6 @@ PROFILES = {
     "leads": ("📋", "Leads / serviços"),
     "infoproduto": ("🎓", "Infoproduto"),
     "conteudo": ("📰", "Conteúdo / mídia"),
-    "independente": ("🛍️", "Loja independente (sem sinais claros)"),
 }
 BIG_RETAIL = re.compile(r"(^|\.)(amazon|amzn|amzlink|walmart|temu|aliexpress|alibaba|ebay|etsy|target|bestbuy|otto|"
                         r"kaufland|mediamarkt|saturn|ikea|lidl|aldi|zalando|shein|wish|cdiscount|fnac|carrefour|"
@@ -1351,12 +1350,13 @@ def host_profiles(con, shared_hosts=()):
                 br += 1; reasons.append(f"página com o nome da loja ({matching_pages[0]})")
             if len(pages) == 1 and host not in shared_hosts and not h["funnel"]:
                 br += 1; reasons.append("uma única página, sem funil e sem produtos em comum com outras lojas")
-            if dr >= 3 and dr > br:
-                prof = "dropshipping"
-            elif br >= 3 and br > dr:
+            # marca só com evidência forte; todo o resto conta como dropshipping
+            if br >= 3 and br > dr:
                 prof = "marca"
             else:
-                prof = "independente"
+                prof = "dropshipping"
+                if dr < 3:
+                    reasons.insert(0, "sem sinais de marca, marketplace ou outro segmento (dropshipping por padrão)")
         icon, name = PROFILES[prof]
         out[host] = {"profile": prof, "icon": icon, "label": name, "reasons": reasons}
     return out
@@ -1559,7 +1559,7 @@ def cmd_painel(con, a):
         r["store"] = "__all__"             # identifica a visão "Todas" (sources = entradas de origem)
     for r in data["products"] + data["all"]:
         r.pop("hist_ids", None)
-    # perfil de cada site (🛒 dropshipping, 🛍️ independente, 🏷️ marca...) com os motivos
+    # perfil de cada site (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...) com os motivos
     shared = {l["host"] for r in data["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
     profiles = host_profiles(con, shared)
     hosts_used = {l["host"] for r in data["products"] + data["all"] for l in r["lojas"]}
