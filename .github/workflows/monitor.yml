@@ -45,8 +45,7 @@ jobs:
             exit 1
           fi
 
-      - name: Atualizar lista de lojas
-        if: ${{ !inputs.so_planilha }}
+      - name: Atualizar lista de lojas e segmentos (não gasta créditos)
         run: python scripts/monitor.py sync --file lojas.json
 
       - name: Coletar anúncios (150 de maior impressão por loja)

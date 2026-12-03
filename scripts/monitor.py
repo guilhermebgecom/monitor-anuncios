@@ -51,6 +51,8 @@ CREATE TABLE IF NOT EXISTS ad_products (
   store_id INTEGER, ad_id TEXT, product_key TEXT, PRIMARY KEY (store_id, ad_id, product_key));
 CREATE TABLE IF NOT EXISTS store_totals (
   host TEXT, date TEXT, country TEXT, total INTEGER, PRIMARY KEY (host, date));
+CREATE TABLE IF NOT EXISTS segments (
+  id TEXT PRIMARY KEY, name TEXT, countries TEXT DEFAULT '[]', ord INTEGER);
 CREATE TABLE IF NOT EXISTS products (
   store_id INTEGER, product_key TEXT, name TEXT, url TEXT, image TEXT, first_seen TEXT, last_seen TEXT,
   PRIMARY KEY (store_id, product_key));
@@ -74,7 +76,8 @@ def db_open(path):
         con.execute("ALTER TABLE sightings ADD COLUMN rank INTEGER")
     except sqlite3.OperationalError:
         pass
-    for col in ("keywords TEXT DEFAULT '[]'", "exact INTEGER DEFAULT 0"):  # buscas por palavra-chave
+    for col in ("keywords TEXT DEFAULT '[]'", "exact INTEGER DEFAULT 0",  # buscas por palavra-chave
+                "segment TEXT"):                                          # segmento (Fixora, Europa...)
         try:
             con.execute(f"ALTER TABLE stores ADD COLUMN {col}")
         except sqlite3.OperationalError:
@@ -517,11 +520,57 @@ def cmd_add(con, a):
     print(f"Loja '{a.name}' salva: páginas={page_ids} urls={len(urls)} sites={domains} país={a.country}")
 
 
+DEFAULT_SEGMENT = {"id": "geral", "nome": "Geral", "paises": []}
+
+
+def segments(con):
+    """Segmentos na ordem do lojas.json. Lojas sem segmento caem no primeiro."""
+    segs = [{"id": r["id"], "nome": r["name"], "paises": json.loads(r["countries"] or "[]")}
+            for r in con.execute("SELECT * FROM segments ORDER BY ord")]
+    return segs or [DEFAULT_SEGMENT]
+
+
+def store_segment(st, segs):
+    ids = [x["id"] for x in segs]
+    return st["segment"] if st["segment"] in ids else ids[0]
+
+
+def stores_of(con, seg_id, segs=None):
+    segs = segs or segments(con)
+    return [st for st in con.execute("SELECT * FROM stores ORDER BY name").fetchall()
+            if store_segment(st, segs) == seg_id]
+
+
+def read_lojas(path):
+    """lojas.json em dois formatos: lista simples de lojas (um segmento só) ou
+    {"segmentos": [{"id", "nome", "paises", "lojas": [...]}, ...]}."""
+    raw = json.load(open(path, encoding="utf-8"))
+    if isinstance(raw, list):
+        return [dict(DEFAULT_SEGMENT, lojas=raw)]
+    segs = raw.get("segmentos") or raw.get("segments") or []
+    for i, sg in enumerate(segs):
+        sg.setdefault("id", slug(sg.get("nome") or f"segmento-{i + 1}"))
+        sg.setdefault("nome", sg["id"])
+        sg["paises"] = [c.upper() for c in sg.get("paises") or []]
+        sg["lojas"] = sg.get("lojas") or []
+    return segs
+
+
 def cmd_sync(con, a):
     """Cadastra/atualiza as lojas de um arquivo JSON (útil em automações, ex.: GitHub Actions).
     Formato: [{"nome": "Loja X", "site": "m.lojax.com", "pais": "US"}, ...]
-    Também aceita "page_ids": [...] e "urls": [...]. Lojas fora do arquivo não são apagadas."""
-    lojas = json.load(open(a.file, encoding="utf-8"))
+    Também aceita "page_ids": [...] e "urls": [...]. Lojas fora do arquivo não são apagadas.
+    Com segmentos: {"segmentos": [{"id": "europa", "nome": "Europa 🇪🇺", "paises": [...], "lojas": [...]}]}"""
+    segs = read_lojas(a.file)
+    names = [(l.get("nome") or l.get("name") or "").strip().lower() for sg in segs for l in sg["lojas"]]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        sys.exit(f"Nomes repetidos no {a.file}: {dup}. Cada loja/palavra-chave precisa de um nome único, "
+                 "mesmo em segmentos diferentes (ex.: \"Free shipping EUA\" e \"Free shipping Brasil\").")
+    con.execute("DELETE FROM segments")
+    for i, sg in enumerate(segs):
+        con.execute("INSERT INTO segments VALUES(?,?,?,?)", (sg["id"], sg["nome"], json.dumps(sg["paises"]), i))
+    lojas = [dict(l, _seg=sg["id"], _paises=sg["paises"]) for sg in segs for l in sg["lojas"]]
     for l in lojas:
         name = l.get("nome") or l.get("name")
         sites = l.get("site") or l.get("sites") or []
@@ -532,19 +581,19 @@ def cmd_sync(con, a):
         kws = l.get("palavra_chave") or l.get("palavras_chave") or l.get("keyword") or l.get("keywords") or []
         kws = [kws] if isinstance(kws, str) else kws
         exact = int(bool(l.get("frase_exata") or l.get("exact")))
-        country = (l.get("pais") or l.get("country") or "US").upper()
+        country = (l.get("pais") or l.get("country") or (l["_paises"][0] if len(l["_paises"]) == 1 else "US")).upper()
         old = con.execute("SELECT * FROM stores WHERE lower(name)=lower(?)", (name,)).fetchone()
         if old:
-            con.execute("UPDATE stores SET page_ids=?, urls=?, domains=?, country=?, keywords=?, exact=? WHERE id=?",
-                        (json.dumps(page_ids), json.dumps(urls), json.dumps(domains), country,
-                         json.dumps(kws), exact, old["id"]))
+            con.execute("UPDATE stores SET page_ids=?, urls=?, domains=?, country=?, keywords=?, exact=?, segment=? "
+                        "WHERE id=?", (json.dumps(page_ids), json.dumps(urls), json.dumps(domains), country,
+                                       json.dumps(kws), exact, l["_seg"], old["id"]))
         else:
-            con.execute("INSERT INTO stores(name,page_ids,urls,domains,country,created_at,keywords,exact) "
-                        "VALUES(?,?,?,?,?,?,?,?)",
+            con.execute("INSERT INTO stores(name,page_ids,urls,domains,country,created_at,keywords,exact,segment) "
+                        "VALUES(?,?,?,?,?,?,?,?,?)",
                         (name, json.dumps(page_ids), json.dumps(urls), json.dumps(domains), country,
-                         datetime.now(timezone.utc).isoformat(), json.dumps(kws), exact))
+                         datetime.now(timezone.utc).isoformat(), json.dumps(kws), exact, l["_seg"]))
         what = f"palavras-chave={kws}{' (frase exata)' if exact else ''}" if kws else f"sites={domains} páginas={page_ids}"
-        print(f"  {name}: {what} país={country}", file=sys.stderr)
+        print(f"  [{l['_seg']}] {name}: {what} país={country}", file=sys.stderr)
     con.commit()
     known = {(l.get("nome") or l.get("name")).lower() for l in lojas}
     extra = [r["name"] for r in con.execute("SELECT name FROM stores") if r["name"].lower() not in known]
@@ -655,6 +704,9 @@ def collect(store, a):
 
 def cmd_run(con, a):
     stores = [get_store(con, n) for n in a.store] if a.store else con.execute("SELECT * FROM stores").fetchall()
+    if a.segment:
+        segs = segments(con)
+        stores = [st for st in stores if store_segment(st, segs) in a.segment]
     if not stores:
         sys.exit("Nenhuma loja cadastrada. Use: monitor.py add ...")
     now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1362,7 +1414,7 @@ def host_profiles(con, shared_hosts=()):
     return out
 
 
-def compute_suggestions(con, top=10):
+def compute_suggestions(con, top=10, seg=None):
     """Lojas que aparecem nas buscas por palavra-chave e não são monitoradas, ranqueadas por sinais
     de escala. Não gasta créditos: usa só os dados já coletados."""
     monitored = set()
@@ -1370,8 +1422,9 @@ def compute_suggestions(con, top=10):
         monitored.update(json.loads(st["domains"] or "[]"))
     H = defaultdict(lambda: {"keywords": set(), "countries": [], "hist": defaultdict(set), "ads": {},
                              "products": [], "oldest": None})
+    segs = segments(con)
     for st in con.execute("SELECT * FROM stores ORDER BY name").fetchall():
-        if not is_keyword_source(st):
+        if not is_keyword_source(st) or (seg and store_segment(st, segs) != seg):
             continue
         S = store_state(con, st)
         if not S:
@@ -1458,7 +1511,8 @@ def compute_suggestions(con, top=10):
 def cmd_suggest(con, a):
     """Calcula as sugestões e, com --verify, consulta o total de anúncios ativos de cada loja sugerida
     na Biblioteca (1 crédito por loja, só o campo de total da 1ª página)."""
-    sug = compute_suggestions(con, a.top)
+    seg_ids = [x["id"] for x in segments(con)]
+    sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid)]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if a.verify and sug:
         if get_source(a) != "scrapecreators":
@@ -1475,7 +1529,7 @@ def cmd_suggest(con, a):
                     con.commit()
                 except Exception as e:
                     print(f"  não consegui verificar {x['host']}: {e}", file=sys.stderr)
-            sug = compute_suggestions(con, a.top)
+            sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid)]
             print(f"Créditos ScrapeCreators usados na verificação: {_SC.credits_used if _SC else 0}", file=sys.stderr)
     for i, x in enumerate(sug, 1):
         print(f"{i:>2}. {x['host']} · pontos {x['score']} · {' · '.join(x['reasons'])}", file=sys.stderr)
@@ -1488,13 +1542,23 @@ def cmd_report(con, a):
     lines = [f"# Monitoramento de anúncios — {datetime.now().strftime('%d/%m/%Y')}", ""]
     if os.environ.get("PAINEL_URL"):
         lines += [f"📊 **Planilha interativa:** {os.environ['PAINEL_URL']}", ""]
-    for st in stores:
-        lines += report_store(con, st, a, csv_rows)
-    sug = compute_suggestions(con, 10)
-    if sug:
-        lines += ["## 💡 Lojas sugeridas para monitorar", "",
-                  "_Lojas encontradas nas buscas por palavra-chave que ainda não são monitoradas._", ""]
-        lines += [f"{i}. **{x['host']}** — {' · '.join(x['reasons'])}" for i, x in enumerate(sug, 1)] + [""]
+    segs = segments(con)
+    for sg in segs:
+        mine = [st for st in stores if store_segment(st, segs) == sg["id"]]
+        if not mine:
+            continue
+        if len(segs) > 1:
+            lines += [f"# {sg['nome']}", ""]
+        for st in mine:
+            before = {k: len(v) for k, v in csv_rows.items()}
+            lines += report_store(con, st, a, csv_rows)
+            for k, v in csv_rows.items():        # coluna "segmento" no começo de cada linha do CSV
+                v[before[k]:] = [{"segmento": sg["nome"], **r} for r in v[before[k]:]]
+        sug = [] if a.store else compute_suggestions(con, 10, sg["id"])
+        if sug:
+            lines += ["## 💡 Lojas sugeridas para monitorar", "",
+                      "_Lojas encontradas nas buscas por palavra-chave que ainda não são monitoradas._", ""]
+            lines += [f"{i}. **{x['host']}** — {' · '.join(x['reasons'])}" for i, x in enumerate(sug, 1)] + [""]
     md = "\n".join(lines)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -1515,61 +1579,67 @@ def cmd_report(con, a):
 
 
 def cmd_painel(con, a):
-    """Gera a planilha interativa (site estático: index.html + capas) para o GitHub Pages."""
+    """Gera a planilha interativa (site estático: index.html + capas) para o GitHub Pages.
+    Cada segmento (Fixora, Europa...) tem suas próprias lojas, produtos, evolução e sugestões."""
     import shutil
-    stores = con.execute("SELECT * FROM stores ORDER BY name").fetchall()
-    data = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "stores": [], "products": []}
+    segs = segments(con)
+    data = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "segments": []}
     covers = set()
-    for st in stores:
-        S = store_state(con, st)
-        if not S:
-            continue
-        rows = rows_for(st, S)
-        kws = json.loads(st["keywords"] or "[]")
-        is_kw = is_keyword_source(st)
-        data["stores"].append({"name": st["name"], "kind": "keyword" if is_kw else "store", "query": ", ".join(kws),
-                               "date": S["cur"]["run_at"][:10],
-                               "prev": S["prev"]["run_at"][:10] if S["prev"] else None,
-                               "sample": S["cur"]["n_ads"], "total": S["cur"]["total_reported"],
-                               "products": len(rows), "runs": len(S["daily"])})
-        for r in rows:
-            r["store"] = st["name"]
-            r["kind"] = "keyword" if is_kw else "store"
-            # coluna "Loja": numa busca por palavra-chave mostra o site de quem anuncia
-            if is_kw:
-                lj = r.get("lojas") or [{"host": r["key"].split("/")[0], "active": r["active"]}]
-                r["loja"] = lj[0]["host"] if len(lj) == 1 else f"{len(lj)} lojas"
-            else:
-                r["loja"] = st["name"]
-            covers.update(x for x in [r["cover"]] + [ad["cover"] for ad in r["ads"]] if x)
-            data["products"].append(r)
-    data["stores"].sort(key=lambda x: (x["kind"] == "keyword", x["name"].lower()))   # lojas primeiro
-    data["all"] = merge_all(data["products"])
-    for r in data["products"] + data["all"]:      # link do produto em cada loja (lista "N lojas")
-        links = loja_links(r["ads"])
-        base = r.get("lojas") or [{"host": r["key"].split("/")[0], "active": r["active"]}]
-        r["lojas"] = [dict(l, links=links.get(l["host"], []),
-                           link=(links.get(l["host"]) or [{"url": None}])[0]["url"]) for l in base]
-        # link embaixo do nome do produto = destino usado pelo maior número de anúncios, somando todas
-        # as lojas (empate: prefere a página de produto)
-        allx = [x for l in r["lojas"] for x in (l.get("links") or [])]
-        if allx:
-            r["link"] = max(allx, key=lambda x: (x["n"], x["type"] == "página de produto", -len(x["url"])))["url"]
-    for r in data["all"]:
-        r["store"] = "__all__"             # identifica a visão "Todas" (sources = entradas de origem)
-    for r in data["products"] + data["all"]:
-        r.pop("hist_ids", None)
+    for sg in segs:
+        D = {"id": sg["id"], "nome": sg["nome"], "paises": sg["paises"], "stores": [], "products": []}
+        for st in stores_of(con, sg["id"], segs):
+            S = store_state(con, st)
+            kws = json.loads(st["keywords"] or "[]")
+            is_kw = is_keyword_source(st)
+            if not S:     # cadastrada, mas ainda sem coleta
+                D["stores"].append({"name": st["name"], "kind": "keyword" if is_kw else "store",
+                                    "query": ", ".join(kws), "country": st["country"], "pending": True})
+                continue
+            rows = rows_for(st, S)
+            D["stores"].append({"name": st["name"], "kind": "keyword" if is_kw else "store", "query": ", ".join(kws),
+                                "country": st["country"], "date": S["cur"]["run_at"][:10],
+                                "prev": S["prev"]["run_at"][:10] if S["prev"] else None,
+                                "sample": S["cur"]["n_ads"], "total": S["cur"]["total_reported"],
+                                "products": len(rows), "runs": len(S["daily"])})
+            for r in rows:
+                r["store"] = st["name"]
+                r["kind"] = "keyword" if is_kw else "store"
+                # coluna "Loja": numa busca por palavra-chave mostra o site de quem anuncia
+                if is_kw:
+                    lj = r.get("lojas") or [{"host": r["key"].split("/")[0], "active": r["active"]}]
+                    r["loja"] = lj[0]["host"] if len(lj) == 1 else f"{len(lj)} lojas"
+                else:
+                    r["loja"] = st["name"]
+                covers.update(x for x in [r["cover"]] + [ad["cover"] for ad in r["ads"]] if x)
+                D["products"].append(r)
+        D["stores"].sort(key=lambda x: (x["kind"] == "keyword", x["name"].lower()))   # lojas primeiro
+        D["all"] = merge_all(D["products"])
+        for r in D["products"] + D["all"]:      # link do produto em cada loja (lista "N lojas")
+            links = loja_links(r["ads"])
+            base = r.get("lojas") or [{"host": r["key"].split("/")[0], "active": r["active"]}]
+            r["lojas"] = [dict(l, links=links.get(l["host"], []),
+                               link=(links.get(l["host"]) or [{"url": None}])[0]["url"]) for l in base]
+            # link embaixo do nome do produto = destino usado pelo maior número de anúncios, somando todas
+            # as lojas (empate: prefere a página de produto)
+            allx = [x for l in r["lojas"] for x in (l.get("links") or [])]
+            if allx:
+                r["link"] = max(allx, key=lambda x: (x["n"], x["type"] == "página de produto", -len(x["url"])))["url"]
+        for r in D["all"]:
+            r["store"] = "__all__"             # identifica a visão "Todas" (sources = entradas de origem)
+        for r in D["products"] + D["all"]:
+            r.pop("hist_ids", None)
+        D["suggestions"] = compute_suggestions(con, 10, sg["id"])
+        for x in D["suggestions"]:
+            covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
+        data["segments"].append(D)
     # perfil de cada site (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...) com os motivos
-    shared = {l["host"] for r in data["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
+    shared = {l["host"] for D in data["segments"] for r in D["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
     profiles = host_profiles(con, shared)
-    hosts_used = {l["host"] for r in data["products"] + data["all"] for l in r["lojas"]}
-    data["suggestions"] = compute_suggestions(con, 10)
-    hosts_used |= {x["host"] for x in data["suggestions"]}
+    hosts_used = {l["host"] for D in data["segments"] for r in D["products"] + D["all"] for l in r["lojas"]}
+    hosts_used |= {x["host"] for D in data["segments"] for x in D["suggestions"]}
     data["profiles"] = {h: profiles[h] for h in hosts_used if h in profiles}
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
-    for x in data["suggestions"]:
-        covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
     os.makedirs(a.out, exist_ok=True)
     for c in covers:                                          # só as capas usadas na planilha
         dst = os.path.join(a.out, c)
@@ -1580,7 +1650,8 @@ def cmd_painel(con, a):
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     open(os.path.join(a.out, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*__DATA__*/null", payload))
     open(os.path.join(a.out, ".nojekyll"), "w").close()
-    print(f"Planilha: {a.out}/index.html ({len(data['products'])} produtos, {len(covers)} capas)", file=sys.stderr)
+    print(f"Planilha: {a.out}/index.html (" + ", ".join(f"{D['nome']}: {len(D['products'])} produtos"
+          for D in data["segments"]) + f"; {len(covers)} capas)", file=sys.stderr)
 
 
 # ---------------- CLI ----------------
@@ -1635,6 +1706,7 @@ def main():
 
     sp = sub.add_parser("run")
     sp.add_argument("--store", action="append", default=[], help="só estas lojas (padrão: todas)")
+    sp.add_argument("--segment", action="append", default=[], help="só lojas destes segmentos (id)")
     sp.add_argument("--as-of", help=argparse.SUPPRESS)  # data simulada, para testes
     sp.add_argument("--covers-dir", default=os.environ.get("ADS_COVERS_DIR", "criativos"),
                     help="pasta das imagens de capa (padrão: criativos)")

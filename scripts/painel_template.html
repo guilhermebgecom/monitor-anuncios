@@ -22,7 +22,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+         font: 14px/1.45 "Twemoji Country Flags", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 16px 48px; }
   h1 { font-size: 22px; margin: 0 0 2px; }
   .sub { color: var(--muted); margin: 0 0 16px; }
@@ -188,15 +188,34 @@
   .sug .plabel { display: block; color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
   .sug .host { padding-right: 34px; }
   #f-prof { max-width: 250px; }
+  /* segmentos (Fixora, EUA, Europa, Brasil...) */
+  .segs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }
+  .seg { font: inherit; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+         padding: 7px 14px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow); }
+  .seg.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .seg .n { font-weight: 500; opacity: .75; margin-left: 4px; }
+  .store .cc { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .store.pending { opacity: .7; border-style: dashed; }
+  [hidden] { display: none !important; }
+  .seg-empty { margin-bottom: 16px; padding: 28px 20px; text-align: left; line-height: 1.6; }
+  .seg-empty code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  .seg-empty pre { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
 </style>
+<script type="module">
+  // bandeiras (🇺🇸 🇪🇺 🇧🇷) no Windows, que não tem emoji de bandeira; nos outros sistemas não faz nada
+  import { polyfillCountryFlagEmojis } from "https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/index.js";
+  polyfillCountryFlagEmojis();
+</script>
 </head>
 <body>
 <div class="wrap">
   <h1>Monitor de anúncios</h1>
+  <div class="segs" id="segs" role="tablist" aria-label="Segmento"></div>
   <p class="sub" id="sub"></p>
   <div class="stores" id="stores"></div>
+  <div class="panel seg-empty" id="seg-empty" hidden></div>
 
-  <div class="bar">
+  <div class="bar" id="mainbar">
     <div class="tabs" role="tablist">
       <button class="tab on" data-tab="produtos">Produtos anunciados <span class="n" id="n-produtos"></span></button>
       <button class="tab" data-tab="evolucao">Evolução <span class="n" id="n-evolucao"></span></button>
@@ -232,7 +251,8 @@
   <section id="tab-sugestoes" hidden>
     <p class="hint">Lojas encontradas nas <b>buscas por palavra-chave</b> que ainda não são monitoradas, ordenadas por sinais
       de escala: produtos escalando, crescimento de anúncios, presença em várias palavras-chave e volume na amostra.
-      Para monitorar uma loja, clique em <b>Copiar para lojas.json</b> e cole a linha no arquivo (botão <b>Editar lojas.json</b>).</p>
+      Para monitorar uma loja, clique em <b>Copiar para lojas.json</b> e cole a linha na lista <code>"lojas"</code> do segmento
+      <b class="segname"></b> no arquivo (botão <b>Editar lojas.json</b>).</p>
     <div class="grid sgrid" id="sgrid"></div>
     <div class="panel empty-state" id="s-empty" hidden></div>
   </section>
@@ -266,6 +286,21 @@ const pageLib = (pid) => "https://www.facebook.com/ads/library/?active_status=ac
 const lib = (id) => "https://www.facebook.com/ads/library/?id=" + encodeURIComponent(id);
 const thumb = (src, cls = "") => src ? `<img class="thumb ${cls}" src="${esc(src)}" loading="lazy" alt="">`
                                      : `<div class="thumb empty ${cls}">sem capa</div>`;
+// segmentos: cada um tem suas lojas, produtos, evolução e sugestões; DATA.stores etc. apontam para o atual
+const SEGS = (DATA && DATA.segments) || (DATA && DATA.products ? [{ id: "geral", nome: "Geral", paises: [], stores: DATA.stores,
+  products: DATA.products, all: DATA.all, suggestions: DATA.suggestions }] : []);
+let segId = null;
+const curSeg = () => SEGS.find(x => x.id === segId) || SEGS[0];
+function useSeg(id, push) {
+  const seg = SEGS.find(x => x.id === id) || SEGS[0];
+  segId = seg.id;
+  Object.assign(DATA, { stores: seg.stores, products: seg.products, all: seg.all, suggestions: seg.suggestions });
+  state.store = ""; state.perfil = ""; state.q = ""; $("#f-q").value = "";
+  if (push) { try { history.replaceState(null, "", "#" + seg.id); localStorage.setItem("seg", seg.id); } catch (e) {} }
+  $("#segs").innerHTML = SEGS.length > 1 ? SEGS.map(x => `<button class="seg ${x.id === segId ? "on" : ""}" role="tab" aria-selected="${x.id === segId}" data-seg="${esc(x.id)}">${esc(x.nome)}${x.products.length ? `<span class="n">${(x.all || x.products).length}</span>` : ""}</button>`).join("") : "";
+  document.title = `Monitor de anúncios · ${seg.nome}`;
+  header(); if (seg.stores.some(s => !s.pending)) render();
+}
 const state = { tab: "produtos", store: "", perfil: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
@@ -275,15 +310,35 @@ function deltaChip(d) {
   return '<span class="chip flat">=</span>';
 }
 
+const flag = (cc) => /^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0))) : "";
+const SEG_EX = { fixora: "US", eua: "US", europa: "DE", brasil: "BR" };
+function segEmpty(seg) {
+  const cc = (seg.paises || [])[0] || SEG_EX[seg.id] || "US";
+  const kw = { DE: "kostenloser Versand", FR: "livraison gratuite", IT: "spedizione gratuita", ES: "envío gratis",
+               NL: "gratis verzending", BR: "frete grátis" }[cc] || "free shipping";
+  return `<b>Nenhuma loja ou palavra-chave no segmento ${esc(seg.nome)} ainda.</b><br>
+    Para começar, adicione entradas na lista <code>"lojas"</code> deste segmento no <code>lojas.json</code>
+    (id <code>${esc(seg.id)}</code>${(seg.paises || []).length ? `, países: ${seg.paises.map(c => flag(c) + " " + c).join(", ")}` : ""}). Exemplo:
+    <pre>{"nome": "Minha loja", "site": "minhaloja.com", "pais": "${cc}"},
+{"nome": "Frete grátis ${cc}", "palavra_chave": "${esc(kw)}", "pais": "${cc}"}</pre>
+    Os dados aparecem aqui depois da próxima coleta.`;
+}
 function header() {
-  const last = DATA.stores.map(s => s.date).sort().pop();
-  $("#sub").textContent = `Atualizado com a coleta de ${br(last)} · amostra dos anúncios de maior impressão de cada loja e palavra-chave`;
-  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""}"><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}</b>
+  const seg = curSeg(), multi = (seg.paises || []).length > 1;
+  const done = DATA.stores.filter(s => !s.pending), last = done.map(s => s.date).sort().pop();
+  $("#sub").textContent = done.length ? `Atualizado com a coleta de ${br(last)} · amostra dos anúncios de maior impressão de cada loja e palavra-chave`
+    : DATA.stores.length ? "Aguardando a primeira coleta deste segmento" : "";
+  $("#seg-empty").hidden = DATA.stores.length > 0;
+  $("#seg-empty").innerHTML = DATA.stores.length ? "" : segEmpty(seg);
+  $("#mainbar").hidden = !done.length;
+  ["produtos", "evolucao", "sugestoes"].forEach(t => { if (!done.length) $("#tab-" + t).hidden = true; });
+  document.querySelectorAll(".segname").forEach(e => e.textContent = seg.nome);
+  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""}"><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
     ${s.kind === "keyword" ? `<span class="q">palavra-chave: “${esc(s.query)}”</span><br>` : ""}
-    <span>${s.products} produtos · ${s.sample} anúncios na amostra</span><br>
-    <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span></div>`).join("");
-  const opt = (s) => `<option value="${esc(s.name)}">${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}</option>`;
-  const lojas = DATA.stores.filter(s => s.kind !== "keyword"), kws = DATA.stores.filter(s => s.kind === "keyword");
+    ${s.pending ? `<span>aguardando a primeira coleta</span>` : `<span>${s.products} produtos · ${s.sample} anúncios na amostra</span><br>
+    <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span>`}</div>`).join("");
+  const opt = (s) => `<option value="${esc(s.name)}">${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi ? " · " + esc(s.country) : ""}</option>`;
+  const lojas = done.filter(s => s.kind !== "keyword"), kws = done.filter(s => s.kind === "keyword");
   const used = new Set(Object.values(DATA.profiles || {}).map(x => x.profile));
   $("#f-prof").innerHTML = `<option value="">Todos os perfis</option>` + Object.entries(DATA.profile_names || {})
     .filter(([k]) => used.has(k)).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join("");
@@ -622,8 +677,9 @@ document.addEventListener("click", (ev) => {
   if (!ev.target.closest("#pop")) hidePop(0);
 });
 document.addEventListener("click", (ev) => {
-  const t = ev.target.closest("[data-tab],[data-k],[data-open],[data-msort],[data-sug],[data-copy],#m-close");
+  const t = ev.target.closest("[data-tab],[data-k],[data-open],[data-msort],[data-sug],[data-copy],[data-seg],#m-close");
   if (!t) return;
+  if (t.dataset.seg) { useSeg(t.dataset.seg, true); return; }
   if (t.dataset.sug) {
     const x = DATA.suggestions.find(y => y.host === t.dataset.sug);
     state.modal = { name: x.host, store: x.keywords.join(", "), kind: "keyword", loja: x.host, lojas: [], ads: x.ads, active: x.ads.length };
@@ -651,8 +707,13 @@ $("#f-store").addEventListener("change", (ev) => { state.store = ev.target.value
 $("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value; render(); });
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
 
-if (!DATA || !DATA.products) { document.body.innerHTML = '<p class="empty-state">Sem dados ainda.</p>'; }
-else { header(); render(); }
+if (!SEGS.length) { document.body.innerHTML = '<p class="empty-state">Sem dados ainda.</p>'; }
+else {
+  let start = location.hash.slice(1);
+  try { if (!SEGS.some(x => x.id === start)) start = localStorage.getItem("seg"); } catch (e) {}
+  useSeg(start, false);
+}
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id !== segId && SEGS.some(x => x.id === id)) useSeg(id, false); });
 </script>
 </body>
 </html>

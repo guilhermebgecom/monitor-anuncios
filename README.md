@@ -43,19 +43,47 @@ Roda sozinho no **GitHub Actions** (todo dia às 07:23 de Brasília) e salva tud
 
 A partir daí roda sozinho todo dia. As comparações (escalando, novos, pausados) começam na segunda coleta.
 
+## Segmentos (Fixora 🇺🇸, EUA 🇺🇸, Europa 🇪🇺, Brasil 🇧🇷)
+
+O monitor é dividido em **segmentos**. Cada um tem suas próprias lojas, palavras-chave, produtos, evolução e sugestões, e a planilha tem um seletor no topo para trocar de segmento (o link guarda o segmento, ex.: `.../#europa`). Produtos só são juntados dentro do mesmo segmento.
+
+| id | Nome | Países |
+|---|---|---|
+| `fixora` | Fixora 🇺🇸 | US |
+| `eua` | EUA 🇺🇸 | US |
+| `europa` | Europa 🇪🇺 | DE (Alemanha), FR (França), IT (Itália), ES (Espanha), NL (Holanda) |
+| `brasil` | Brasil 🇧🇷 | BR |
+
+Para criar outro segmento, copie um bloco em `lojas.json` e mude `id`, `nome` e `paises`.
+
 ## Adicionar ou remover lojas
 
-Edite `lojas.json` no próprio GitHub (ícone de lápis) e salve:
+Edite `lojas.json` no próprio GitHub (ícone de lápis) e coloque a loja na lista `"lojas"` do segmento certo:
 
 ```json
-[
-  {"nome": "Alessntials", "site": "m.alessntials.com", "pais": "US"},
-  {"nome": "Nova Loja", "site": "novaloja.com", "pais": "US"}
-]
+{
+  "segmentos": [
+    {
+      "id": "fixora", "nome": "Fixora 🇺🇸", "paises": ["US"],
+      "lojas": [
+        {"nome": "Alessntials", "site": "m.alessntials.com", "pais": "US"},
+        {"nome": "Nova Loja", "site": "novaloja.com", "pais": "US"}
+      ]
+    },
+    {
+      "id": "europa", "nome": "Europa 🇪🇺", "paises": ["DE", "FR", "IT", "ES", "NL"],
+      "lojas": [
+        {"nome": "Kostenloser Versand DE", "palavra_chave": "kostenloser Versand", "pais": "DE"}
+      ]
+    }
+  ]
+}
 ```
 
 - `site`: o domínio para onde os anúncios levam (com ou sem `m.`/`shop.`). Todo anúncio que leva para esse site entra, venha da página que vier.
-- `pais`: código de 2 letras do mercado (`US`, `BR`, `GB`...) ou `ALL`.
+- `pais`: código de 2 letras do país da busca (`US`, `BR`, `DE`, `FR`, `IT`, `ES`, `NL`...). Na Europa, faça uma entrada por país, com a palavra-chave no idioma daquele país. Se omitido num segmento de um país só, usa o país do segmento.
+- `nome` precisa ser único no arquivo inteiro, mesmo em segmentos diferentes (ex.: "Free shipping EUA" e "Frete grátis Brasil").
+- Cuidado com as vírgulas: entre duas lojas vai vírgula; depois da última, não. Lojas novas aparecem na planilha como "aguardando a primeira coleta" até a próxima coleta.
 
 **Palavras-chave** (anúncios de qualquer anunciante que usem o termo no texto):
 
