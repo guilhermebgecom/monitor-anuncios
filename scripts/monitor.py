@@ -77,7 +77,8 @@ def db_open(path):
     except sqlite3.OperationalError:
         pass
     for col in ("keywords TEXT DEFAULT '[]'", "exact INTEGER DEFAULT 0",  # buscas por palavra-chave
-                "segment TEXT"):                                          # segmento (Fixora, Europa...)
+                "segment TEXT",                                           # segmento (Fixora, Europa...)
+                "active INTEGER DEFAULT 1"):                              # 0 = saiu do lojas.json (histórico fica)
         try:
             con.execute(f"ALTER TABLE stores ADD COLUMN {col}")
         except sqlite3.OperationalError:
@@ -537,7 +538,7 @@ def store_segment(st, segs):
 
 def stores_of(con, seg_id, segs=None):
     segs = segs or segments(con)
-    return [st for st in con.execute("SELECT * FROM stores ORDER BY name").fetchall()
+    return [st for st in con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1 ORDER BY name").fetchall()
             if store_segment(st, segs) == seg_id]
 
 
@@ -584,8 +585,8 @@ def cmd_sync(con, a):
         country = (l.get("pais") or l.get("country") or (l["_paises"][0] if len(l["_paises"]) == 1 else "US")).upper()
         old = con.execute("SELECT * FROM stores WHERE lower(name)=lower(?)", (name,)).fetchone()
         if old:
-            con.execute("UPDATE stores SET page_ids=?, urls=?, domains=?, country=?, keywords=?, exact=?, segment=? "
-                        "WHERE id=?", (json.dumps(page_ids), json.dumps(urls), json.dumps(domains), country,
+            con.execute("UPDATE stores SET page_ids=?, urls=?, domains=?, country=?, keywords=?, exact=?, segment=?, "
+                        "active=1 WHERE id=?", (json.dumps(page_ids), json.dumps(urls), json.dumps(domains), country,
                                        json.dumps(kws), exact, l["_seg"], old["id"]))
         else:
             con.execute("INSERT INTO stores(name,page_ids,urls,domains,country,created_at,keywords,exact,segment) "
@@ -596,10 +597,12 @@ def cmd_sync(con, a):
         print(f"  [{l['_seg']}] {name}: {what} país={country}", file=sys.stderr)
     con.commit()
     known = {(l.get("nome") or l.get("name")).lower() for l in lojas}
-    extra = [r["name"] for r in con.execute("SELECT name FROM stores") if r["name"].lower() not in known]
-    if extra:
-        print(f"  Atenção: lojas no banco que não estão no arquivo (continuam sendo coletadas): {extra}. "
-              "Para parar, use: monitor.py remove --name ...", file=sys.stderr)
+    gone = [r for r in con.execute("SELECT id, name FROM stores WHERE coalesce(active,1)=1") if r["name"].lower() not in known]
+    for r in gone:     # saiu do arquivo: para de coletar e some da planilha, mas o histórico continua no banco
+        con.execute("UPDATE stores SET active=0 WHERE id=?", (r["id"],))
+    con.commit()
+    if gone:
+        print(f"  Fora do {a.file} (coleta pausada, histórico mantido): {[r['name'] for r in gone]}", file=sys.stderr)
 
 
 def rekey_store(con, store_id):
@@ -703,7 +706,8 @@ def collect(store, a):
 
 
 def cmd_run(con, a):
-    stores = [get_store(con, n) for n in a.store] if a.store else con.execute("SELECT * FROM stores").fetchall()
+    stores = [get_store(con, n) for n in a.store] if a.store else \
+        con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1").fetchall()
     if a.segment:
         segs = segments(con)
         stores = [st for st in stores if store_segment(st, segs) in a.segment]
@@ -1418,12 +1422,12 @@ def compute_suggestions(con, top=10, seg=None):
     """Lojas que aparecem nas buscas por palavra-chave e não são monitoradas, ranqueadas por sinais
     de escala. Não gasta créditos: usa só os dados já coletados."""
     monitored = set()
-    for st in con.execute("SELECT * FROM stores").fetchall():
+    for st in con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1").fetchall():
         monitored.update(json.loads(st["domains"] or "[]"))
     H = defaultdict(lambda: {"keywords": set(), "countries": [], "hist": defaultdict(set), "ads": {},
                              "products": [], "oldest": None})
     segs = segments(con)
-    for st in con.execute("SELECT * FROM stores ORDER BY name").fetchall():
+    for st in con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1 ORDER BY name").fetchall():
         if not is_keyword_source(st) or (seg and store_segment(st, segs) != seg):
             continue
         S = store_state(con, st)
@@ -1537,7 +1541,8 @@ def cmd_suggest(con, a):
 
 def cmd_report(con, a):
     import csv
-    stores = [get_store(con, n) for n in a.store] if a.store else con.execute("SELECT * FROM stores ORDER BY name").fetchall()
+    stores = [get_store(con, n) for n in a.store] if a.store else \
+        con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1 ORDER BY name").fetchall()
     csv_rows = {"produtos": [], "historico": [], "anuncios": []}
     lines = [f"# Monitoramento de anúncios — {datetime.now().strftime('%d/%m/%Y')}", ""]
     if os.environ.get("PAINEL_URL"):

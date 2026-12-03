@@ -3,12 +3,19 @@ name: Monitor de anúncios
 on:
   schedule:
     - cron: "23 10 * * *"   # todo dia às 10:23 UTC (07:23 em Brasília)
-  workflow_dispatch:         # botão "Run workflow" para rodar na hora
+  workflow_dispatch:         # botão "Run workflow" (ou "Coletar agora" na planilha)
     inputs:
       so_planilha:
         description: "Só atualizar a planilha (não coleta anúncios, não gasta créditos)"
         type: boolean
         default: false
+      segmento:
+        description: "Coletar só este segmento (id: fixora, eua, europa, brasil). Vazio = todos"
+        type: string
+        default: ""
+  push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
+    branches: [main]
+    paths: [lojas.json]
 
 permissions:
   contents: write            # salvar o histórico e os relatórios no repositório
@@ -27,6 +34,8 @@ jobs:
       ADS_MONITOR_DIR: dados
       PAINEL_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+      SO_PLANILHA: ${{ github.event_name == 'push' || inputs.so_planilha == true }}
+      SEGMENTO: ${{ inputs.segmento }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +47,7 @@ jobs:
         run: pip install --quiet pillow
 
       - name: Verificar chave da API
-        if: ${{ !inputs.so_planilha }}
+        if: env.SO_PLANILHA != 'true'
         run: |
           if [ -z "$SCRAPECREATORS_API_KEY" ]; then
             echo "::error::Crie o secret SCRAPECREATORS_API_KEY em Settings > Secrets and variables > Actions"
@@ -49,19 +58,19 @@ jobs:
         run: python scripts/monitor.py sync --file lojas.json
 
       - name: Coletar anúncios (150 de maior impressão por loja)
-        if: ${{ !inputs.so_planilha }}
-        run: python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions
+        if: env.SO_PLANILHA != 'true'
+        run: python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions ${SEGMENTO:+--segment "$SEGMENTO"}
 
       - name: Reagrupar produtos do histórico (regras atuais)
         run: python scripts/monitor.py rekey
 
       - name: Sugerir lojas e verificar o total de anúncios delas (1 crédito por loja)
-        if: ${{ !inputs.so_planilha }}
+        if: env.SO_PLANILHA != 'true'
         continue-on-error: true
         run: python scripts/monitor.py suggest --verify --top 10 --source scrapecreators
 
       - name: Gerar relatório
-        if: ${{ !inputs.so_planilha }}
+        if: env.SO_PLANILHA != 'true'
         run: |
           DIA=$(date -u +%F)
           python scripts/monitor.py report --out "relatorios/$DIA.md" --csv-dir relatorios/csv
@@ -69,13 +78,14 @@ jobs:
           cat relatorios/ultimo.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Salvar no repositório
-        if: ${{ always() && !inputs.so_planilha }}
+        if: always() && env.SO_PLANILHA != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados relatorios criativos
-          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)"
-          git push origin HEAD
+          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)${SEGMENTO:+ ($SEGMENTO)}"
+          # o lojas.json pode ter sido alterado pela planilha durante a coleta: junta antes de enviar
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       - name: Gerar planilha interativa
         run: python scripts/monitor.py painel --out site

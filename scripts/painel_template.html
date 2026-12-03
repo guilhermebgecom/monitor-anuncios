@@ -197,6 +197,37 @@
   .store .cc { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
   .store.pending { opacity: .7; border-style: dashed; }
   [hidden] { display: none !important; }
+  /* gerenciar lojas/palavras-chave pela planilha (API do GitHub, token salvo só no navegador) */
+  .segbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 6px; }
+  .segbar .segs { margin: 0; }
+  .tools { display: flex; gap: 6px; margin-left: auto; }
+  .tools .btn { padding: 6px 10px; }
+  .btn.ghost { border-color: var(--border); color: var(--muted); }
+  .store { position: relative; }
+  .store .rm { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: var(--muted); font-size: 16px;
+               line-height: 1; padding: 4px; cursor: pointer; border-radius: 6px; opacity: .55; }
+  .store .rm:hover { opacity: 1; background: var(--down-soft); color: var(--down); }
+  .store b { padding-right: 16px; }
+  dialog.form { width: min(520px, calc(100vw - 32px)); }
+  .f { padding: 18px 20px; display: grid; gap: 12px; }
+  .f h2 { margin: 0; font-size: 18px; }
+  .f label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+  .f label small, .f p { font-weight: 400; color: var(--muted); font-size: 12.5px; margin: 0; line-height: 1.5; }
+  .f input[type=text], .f input[type=password], .f select { font: inherit; color: var(--text); background: var(--surface);
+         border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+  .f .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .f .seg-r { display: flex; gap: 6px; }
+  .f .seg-r label { display: flex; align-items: center; gap: 6px; font-weight: 600; border: 1px solid var(--border);
+         border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .f .seg-r label:has(input:checked) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .f .chk { display: flex; flex-direction: row; align-items: center; gap: 6px; font-weight: 500; }
+  .f .acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .f .msg { font-size: 13px; min-height: 1em; }
+  .f .msg.err { color: var(--down); } .f .msg.ok { color: var(--up); }
+  .f ol { margin: 0; padding-left: 20px; color: var(--text); font-size: 13px; line-height: 1.6; }
+  .btn.solid { background: var(--accent); color: #fff; }
+  .btn.solid:hover { filter: brightness(1.08); background: var(--accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
   .seg-empty { margin-bottom: 16px; padding: 28px 20px; text-align: left; line-height: 1.6; }
   .seg-empty code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
   .seg-empty pre { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
@@ -210,7 +241,14 @@
 <body>
 <div class="wrap">
   <h1>Monitor de anúncios</h1>
-  <div class="segs" id="segs" role="tablist" aria-label="Segmento"></div>
+  <div class="segbar">
+    <div class="segs" id="segs" role="tablist" aria-label="Segmento"></div>
+    <div class="tools">
+      <button class="btn" id="b-add" title="Adicionar loja ou palavra-chave neste segmento">＋ Adicionar</button>
+      <button class="btn ghost" id="b-run" title="Coletar agora os anúncios deste segmento (gasta créditos)">⚡ Coletar agora</button>
+      <button class="btn ghost" id="b-tok" title="Conectar ao GitHub (token)" aria-label="Conectar ao GitHub">⚙</button>
+    </div>
+  </div>
   <p class="sub" id="sub"></p>
   <div class="stores" id="stores"></div>
   <div class="panel seg-empty" id="seg-empty" hidden></div>
@@ -259,6 +297,52 @@
 </div>
 
 <div id="pop" role="tooltip"></div>
+<dialog id="addDlg" class="form">
+  <form class="f" id="addForm" method="dialog">
+    <h2>Adicionar em <span class="segname"></span></h2>
+    <div class="seg-r" role="radiogroup" aria-label="Tipo">
+      <label><input type="radio" name="tipo" value="site" checked> Loja (site)</label>
+      <label><input type="radio" name="tipo" value="kw"> Palavra-chave</label>
+    </div>
+    <label id="l-val"><span id="l-val-t">Site da loja</span>
+      <input type="text" id="a-val" autocomplete="off" required>
+      <small id="l-val-h"></small></label>
+    <div class="row">
+      <label style="flex:1 1 140px">País da busca <select id="a-cc"></select></label>
+      <label style="flex:2 1 220px">Nome <input type="text" id="a-name" autocomplete="off">
+        <small>Aparece nos cards e filtros. Precisa ser único.</small></label>
+    </div>
+    <label class="chk" id="l-exact"><input type="checkbox" id="a-exact"> Frase exata (as palavras nesta ordem)</label>
+    <p class="msg" id="a-msg" role="status"></p>
+    <div class="acts">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn solid" id="a-save">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="tokDlg" class="form">
+  <form class="f" id="tokForm" method="dialog">
+    <h2>Conectar a planilha ao GitHub</h2>
+    <p>Para adicionar/remover lojas e coletar pela planilha, ela precisa de um <b>token</b> do GitHub com acesso só a este
+      repositório. O token fica salvo <b>apenas neste navegador</b> (não vai para o repositório nem aparece para quem abre o link).</p>
+    <ol>
+      <li>Abra <a id="tok-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Criar token (fine-grained) ↗</a></li>
+      <li><b>Token name:</b> monitor-anuncios · <b>Expiration:</b> a que preferir (ex.: 1 ano)</li>
+      <li><b>Repository access:</b> <i>Only select repositories</i> → <b id="tok-repo"></b></li>
+      <li><b>Permissions → Repository permissions:</b> <i>Contents</i> = Read and write · <i>Actions</i> = Read and write</li>
+      <li><b>Generate token</b>, copie e cole abaixo.</li>
+    </ol>
+    <label>Token <input type="password" id="t-val" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="msg" id="t-msg" role="status"></p>
+    <div class="acts">
+      <button type="button" class="btn ghost" id="t-del">Desconectar</button>
+      <button type="button" class="btn ghost" data-close>Fechar</button>
+      <button type="submit" class="btn solid">Salvar e testar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="modal">
   <div class="m-h">
     <div class="t"><h2 id="m-title"></h2><p id="m-sub"></p><div class="stats" id="m-stats"></div></div>
@@ -317,7 +401,7 @@ function segEmpty(seg) {
   const kw = { DE: "kostenloser Versand", FR: "livraison gratuite", IT: "spedizione gratuita", ES: "envío gratis",
                NL: "gratis verzending", BR: "frete grátis" }[cc] || "free shipping";
   return `<b>Nenhuma loja ou palavra-chave no segmento ${esc(seg.nome)} ainda.</b><br>
-    Para começar, adicione entradas na lista <code>"lojas"</code> deste segmento no <code>lojas.json</code>
+    Clique em <b>＋ Adicionar</b> acima para incluir lojas e palavras-chave. Ou adicione direto na lista <code>"lojas"</code> deste segmento no <code>lojas.json</code>
     (id <code>${esc(seg.id)}</code>${(seg.paises || []).length ? `, países: ${seg.paises.map(c => flag(c) + " " + c).join(", ")}` : ""}). Exemplo:
     <pre>{"nome": "Minha loja", "site": "minhaloja.com", "pais": "${cc}"},
 {"nome": "Frete grátis ${cc}", "palavra_chave": "${esc(kw)}", "pais": "${cc}"}</pre>
@@ -330,10 +414,11 @@ function header() {
     : DATA.stores.length ? "Aguardando a primeira coleta deste segmento" : "";
   $("#seg-empty").hidden = DATA.stores.length > 0;
   $("#seg-empty").innerHTML = DATA.stores.length ? "" : segEmpty(seg);
+  $("#b-run").hidden = !DATA.stores.length;
   $("#mainbar").hidden = !done.length;
   ["produtos", "evolucao", "sugestoes"].forEach(t => { if (!done.length) $("#tab-" + t).hidden = true; });
   document.querySelectorAll(".segname").forEach(e => e.textContent = seg.nome);
-  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""}"><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
+  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""}"><button class="rm" data-rm="${esc(s.name)}" title="Parar de monitorar" aria-label="Parar de monitorar ${esc(s.name)}">×</button><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
     ${s.kind === "keyword" ? `<span class="q">palavra-chave: “${esc(s.query)}”</span><br>` : ""}
     ${s.pending ? `<span>aguardando a primeira coleta</span>` : `<span>${s.products} produtos · ${s.sample} anúncios na amostra</span><br>
     <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span>`}</div>`).join("");
@@ -706,6 +791,177 @@ $("#modal").addEventListener("click", (ev) => { if (ev.target === $("#modal")) $
 $("#f-store").addEventListener("change", (ev) => { state.store = ev.target.value; render(); });
 $("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value; render(); });
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
+
+// ---------- gerenciar lojas pela planilha (API do GitHub) ----------
+const GH = {
+  repo() {
+    if (DATA.repo) return DATA.repo;
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/), r = location.pathname.split("/").filter(Boolean)[0];
+    return m && r ? `${m[1]}/${r}` : "";
+  },
+  token() { try { return localStorage.getItem("gh_token") || ""; } catch (e) { return ""; } },
+  async api(path, opt = {}) {
+    const r = await fetch(`https://api.github.com/repos/${this.repo()}${path}`, { ...opt, headers: {
+      Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+      Authorization: `Bearer ${this.token()}`, ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+    if (!r.ok) {
+      const t = await r.text().catch(() => "");
+      const why = r.status === 401 ? "token inválido ou expirado" : r.status === 403 || r.status === 404
+        ? "o token não tem permissão neste repositório (confira Contents e Actions = Read and write)" : `erro ${r.status}`;
+      const e = new Error(why); e.status = r.status; e.detail = t; throw e;
+    }
+    return r.status === 204 ? null : r.json();
+  },
+  async readLojas() {
+    const f = await this.api(`/contents/lojas.json?ref=main&t=${Date.now()}`);
+    const bytes = Uint8Array.from(atob(f.content.replace(/\n/g, "")), c => c.charCodeAt(0));
+    const obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.segmentos)) throw new Error("lojas.json não está no formato com segmentos");
+    return { obj, sha: f.sha };
+  },
+  async writeLojas(change, message) {      // lê, altera e grava; se alguém gravou no meio, tenta de novo
+    for (let i = 0; i < 3; i++) {
+      const { obj, sha } = await this.readLojas();
+      change(obj);
+      const txt = fmtLojas(obj), bin = Array.from(new TextEncoder().encode(txt), b => String.fromCharCode(b)).join("");
+      try { return await this.api("/contents/lojas.json", { method: "PUT",
+        body: JSON.stringify({ message, content: btoa(bin), sha, branch: "main" }) }); }
+      catch (e) { if (e.status !== 409 || i === 2) throw e; }
+    }
+  },
+};
+// mesmo layout do arquivo original: uma loja por linha
+function fmtLojas(o) {
+  const one = (l) => "{" + Object.entries(l).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(", ") + "}";
+  const segs = o.segmentos.map(sg => {
+    const head = Object.entries(sg).filter(([k]) => k !== "lojas")
+      .map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v).replace(/","/g, '", "')}`);
+    const lj = (sg.lojas || []).length ? `      "lojas": [\n${sg.lojas.map(l => "        " + one(l)).join(",\n")}\n      ]` : `      "lojas": []`;
+    return `    {\n${head.concat([lj]).join(",\n")}\n    }`;
+  });
+  return `{\n  "segmentos": [\n${segs.join(",\n")}\n  ]\n}\n`;
+}
+const cleanSite = (v) => v.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/[/?#].*$/, "").replace(/^www\./, "");
+const SEG_CCS = { US: "EUA", BR: "Brasil", DE: "Alemanha", FR: "França", IT: "Itália", ES: "Espanha", NL: "Holanda", GB: "Reino Unido", PT: "Portugal", CA: "Canadá", AU: "Austrália" };
+function needToken() {
+  if (GH.token()) return false;
+  openTok("Conecte a planilha ao GitHub primeiro (uma vez só neste navegador)."); return true;
+}
+function openTok(msg) {
+  $("#tok-repo").textContent = GH.repo() || "(repositório)";
+  $("#t-val").value = ""; $("#t-val").placeholder = GH.token() ? "conectado ✓ (cole outro para trocar)" : "github_pat_…";
+  $("#t-del").hidden = !GH.token();
+  setMsg("#t-msg", msg || "", ""); $("#tokDlg").showModal();
+}
+const setMsg = (sel, t, cls) => { const e = $(sel); e.textContent = t; e.className = "msg " + (cls || ""); };
+function syncAddForm() {
+  const kw = document.querySelector('input[name=tipo]:checked').value === "kw";
+  $("#l-val-t").textContent = kw ? "Palavra-chave" : "Site da loja";
+  $("#a-val").placeholder = kw ? "ex.: free shipping" : "ex.: m.minhaloja.com";
+  $("#l-val-h").textContent = kw ? "Anúncios de qualquer anunciante que usem o termo no texto, no país escolhido. Use o idioma do país."
+    : "Domínio para onde os anúncios levam. Pode colar o link inteiro.";
+  $("#l-exact").hidden = !kw;
+  autoName();
+}
+let nameTouched = false;
+function autoName() {
+  if (nameTouched) return;
+  const kw = document.querySelector('input[name=tipo]:checked').value === "kw", v = $("#a-val").value.trim();
+  const multi = (curSeg().paises || []).length !== 1;
+  if (!v) { $("#a-name").value = ""; return; }
+  if (kw) { const t = v.charAt(0).toUpperCase() + v.slice(1); $("#a-name").value = multi ? `${t} ${$("#a-cc").value}` : t; }
+  else { const d = cleanSite(v).replace(/^(m|shop|store|try|go|get)\./, "").split(".")[0];
+         $("#a-name").value = d ? d.charAt(0).toUpperCase() + d.slice(1) : ""; }
+}
+$("#b-add").addEventListener("click", () => {
+  if (needToken()) return;
+  const seg = curSeg(), ccs = seg.paises && seg.paises.length ? seg.paises : ["US", "BR", "DE", "FR", "IT", "ES", "NL", "GB"];
+  $("#a-cc").innerHTML = ccs.map(c => `<option value="${c}">${flag(c)} ${c}${SEG_CCS[c] ? " · " + SEG_CCS[c] : ""}</option>`).join("");
+  $("#a-cc").disabled = ccs.length === 1;
+  $("#addForm").reset(); nameTouched = false; syncAddForm(); setMsg("#a-msg", "");
+  $("#a-save").disabled = false; $("#addDlg").showModal(); $("#a-val").focus();
+});
+document.querySelectorAll("input[name=tipo]").forEach(r => r.addEventListener("change", syncAddForm));
+$("#a-val").addEventListener("input", autoName);
+$("#a-cc").addEventListener("change", autoName);
+$("#a-name").addEventListener("input", () => { nameTouched = !!$("#a-name").value; });
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+$("#addForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const seg = curSeg(), kw = document.querySelector('input[name=tipo]:checked').value === "kw";
+  const raw = $("#a-val").value.trim(), val = kw ? raw.replace(/\s+/g, " ") : cleanSite(raw);
+  const cc = $("#a-cc").value, name = $("#a-name").value.trim().replace(/\s+/g, " ");
+  if (!val || (!kw && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(val))) return setMsg("#a-msg", kw ? "Digite a palavra-chave." : "Site inválido. Ex.: minhaloja.com", "err");
+  if (!name) return setMsg("#a-msg", "Dê um nome.", "err");
+  const entry = kw ? { nome: name, palavra_chave: val, pais: cc } : { nome: name, site: val, pais: cc };
+  if (kw && $("#a-exact").checked) entry.frase_exata = true;
+  $("#a-save").disabled = true; setMsg("#a-msg", "Salvando no GitHub…");
+  try {
+    await GH.writeLojas((obj) => {
+      const all = obj.segmentos.flatMap(s => s.lojas || []);
+      if (all.some(l => (l.nome || "").toLowerCase() === name.toLowerCase())) throw new Error(`já existe "${name}" no lojas.json — escolha outro nome`);
+      const sg = obj.segmentos.find(s => s.id === seg.id);
+      if (!sg) throw new Error(`segmento "${seg.id}" não encontrado no lojas.json`);
+      const same = (sg.lojas || []).find(l => kw ? (l.palavra_chave || "").toLowerCase() === val.toLowerCase() && (l.pais || "") === cc
+                                                : cleanSite(String(l.site || "")).replace(/^m\./, "") === val.replace(/^m\./, ""));
+      if (same) throw new Error(`"${same.nome}" já monitora isso neste segmento`);
+      (sg.lojas = sg.lojas || []).push(entry);
+    }, `Planilha: adiciona ${kw ? "palavra-chave" : "loja"} "${name}" (${seg.id})`);
+    curSeg().stores.push({ name, kind: kw ? "keyword" : "store", query: kw ? val : "", country: cc, pending: true });
+    header();
+    setMsg("#a-msg", "Salvo ✓ A planilha mostra a nova entrada em ~2 min. Os anúncios aparecem na próxima coleta (ou clique em ⚡ Coletar agora).", "ok");
+    setTimeout(() => $("#addDlg").close(), 3500);
+  } catch (e) { setMsg("#a-msg", "Não salvou: " + e.message, "err"); }
+  $("#a-save").disabled = false;
+});
+async function removeEntry(name) {
+  if (needToken()) return;
+  if (!confirm(`Parar de monitorar "${name}"?\n\nA coleta para e a entrada sai da planilha. O histórico continua guardado — se adicionar de novo com o mesmo nome, ele volta.`)) return;
+  try {
+    await GH.writeLojas((obj) => {
+      let found = false;
+      obj.segmentos.forEach(sg => { const n = (sg.lojas || []).length;
+        sg.lojas = (sg.lojas || []).filter(l => (l.nome || "").toLowerCase() !== name.toLowerCase()); found = found || sg.lojas.length !== n; });
+      if (!found) throw new Error(`"${name}" não está no lojas.json`);
+    }, `Planilha: remove "${name}"`);
+    const seg = curSeg(); seg.stores = seg.stores.filter(s => s.name !== name); DATA.stores = seg.stores;
+    header(); alert(`"${name}" removida. A planilha se atualiza em ~2 min.`);
+  } catch (e) { alert("Não removeu: " + e.message); }
+}
+$("#b-run").addEventListener("click", async () => {
+  if (needToken()) return;
+  const seg = curSeg(), n = seg.stores.length;
+  if (!n) return alert(`O segmento ${seg.nome} ainda não tem lojas nem palavras-chave. Adicione primeiro (＋ Adicionar).`);
+  if (!confirm(`Coletar agora o segmento ${seg.nome}?\n\n${n} entrada${n > 1 ? "s" : ""} · cerca de ${n * 14} créditos da ScrapeCreators (150 anúncios ≈ 14 créditos cada).\nA planilha se atualiza sozinha em ~5–10 min.`)) return;
+  const b = $("#b-run"); b.disabled = true;
+  try {
+    await GH.api("/actions/workflows/monitor.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { segmento: seg.id } }) });
+    b.textContent = "⚡ Coleta iniciada ✓";
+    if (confirm("Coleta iniciada. Quer abrir o andamento no GitHub?")) window.open(`https://github.com/${GH.repo()}/actions/workflows/monitor.yml`, "_blank", "noopener");
+  } catch (e) { alert("Não iniciou: " + e.message); }
+  setTimeout(() => { b.disabled = false; b.textContent = "⚡ Coletar agora"; }, 8000);
+});
+$("#b-tok").addEventListener("click", () => openTok());
+$("#t-del").addEventListener("click", () => { try { localStorage.removeItem("gh_token"); } catch (e) {} openTok("Desconectado deste navegador."); });
+$("#tokForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const t = $("#t-val").value.trim();
+  if (!t) return setMsg("#t-msg", "Cole o token.", "err");
+  if (!GH.repo()) return setMsg("#t-msg", "Abra a planilha pelo link do GitHub Pages para conectar.", "err");
+  let old = GH.token();
+  try { localStorage.setItem("gh_token", t); } catch (e) { return setMsg("#t-msg", "Este navegador bloqueia o armazenamento local (modo anônimo?).", "err"); }
+  setMsg("#t-msg", "Testando…");
+  try {
+    await GH.readLojas();
+    await GH.api("/actions/workflows/monitor.yml");
+    setMsg("#t-msg", "Conectado ✓ Já pode adicionar, remover e coletar.", "ok"); $("#t-del").hidden = false;
+    setTimeout(() => $("#tokDlg").close(), 1800);
+  } catch (e) {
+    try { old ? localStorage.setItem("gh_token", old) : localStorage.removeItem("gh_token"); } catch (x) {}
+    setMsg("#t-msg", "Não funcionou: " + e.message, "err");
+  }
+});
+document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-rm]"); if (b) removeEntry(b.dataset.rm); });
 
 if (!SEGS.length) { document.body.innerHTML = '<p class="empty-state">Sem dados ainda.</p>'; }
 else {

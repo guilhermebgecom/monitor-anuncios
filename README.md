@@ -43,6 +43,20 @@ Roda sozinho no **GitHub Actions** (todo dia às 07:23 de Brasília) e salva tud
 
 A partir daí roda sozinho todo dia. As comparações (escalando, novos, pausados) começam na segunda coleta.
 
+## Adicionar, remover e coletar pela planilha
+
+No topo da planilha, ao lado dos segmentos:
+
+- **＋ Adicionar:** loja (site) ou palavra-chave no segmento aberto, com o país da busca. O nome é sugerido sozinho. A planilha grava no `lojas.json` no formato certo e bloqueia nomes repetidos e entradas duplicadas.
+- **× no card:** para de monitorar aquela loja ou palavra-chave. O histórico continua no banco; se adicionar de novo com o mesmo nome, ele volta.
+- **⚡ Coletar agora:** coleta só o segmento aberto, cerca de 14 créditos por entrada. A planilha se atualiza sozinha em ~5–10 min.
+- **Atualização automática:** toda mudança no `lojas.json` (pela planilha ou à mão) atualiza a planilha em ~2 min, sem gastar créditos. A nova entrada aparece como "aguardando a primeira coleta".
+
+**Conectar (uma vez por navegador):** clique em ⚙ e siga os passos para criar um token *fine-grained* em https://github.com/settings/personal-access-tokens/new:
+- **Repository access:** *Only select repositories* → `monitor-anuncios`.
+- **Permissions → Repository permissions:** *Contents* = Read and write; *Actions* = Read and write.
+- Cole o token na planilha. Ele fica salvo **só naquele navegador**, não vai para o repositório. Em outro computador ou no celular, cole de novo. Para revogar, apague o token em https://github.com/settings/personal-access-tokens.
+
 ## Segmentos (Fixora 🇺🇸, EUA 🇺🇸, Europa 🇪🇺, Brasil 🇧🇷)
 
 O monitor é dividido em **segmentos**. Cada um tem suas próprias lojas, palavras-chave, produtos, evolução e sugestões, e a planilha tem um seletor no topo para trocar de segmento (o link guarda o segmento, ex.: `.../#europa`). Produtos só são juntados dentro do mesmo segmento.
@@ -98,7 +112,7 @@ Edite `lojas.json` no próprio GitHub (ícone de lápis) e coloque a loja na lis
 - **Lista "N lojas":** cada loja abre o link **principal** do produto nela (o destino mais usado pelos anúncios da loja), com o tipo de página (página de produto, advertorial…). Quando a loja usa outros links para o mesmo produto, aparece **"+N"**: passe o mouse (ou toque) para ver todos, cada um com o tipo e quantos anúncios usam. Parâmetros de rastreamento são removidos. Vale também para produtos de uma loja só: o "+N" aparece ao lado do nome da loja. O link embaixo do nome do produto é sempre o destino mais usado.
 - **Mesmo produto em palavras-chave diferentes:** com o filtro em "Todas", vira uma linha só ("🔎 2 palavras-chave", lista ao passar o mouse), contando cada anúncio uma vez mesmo que apareça nas duas buscas. Escolhendo uma palavra-chave no filtro, aparece só o que veio daquela busca.
 - **Mesmo produto em lojas diferentes vira uma linha só.** O monitor junta produtos de sites diferentes quando o criativo é praticamente idêntico (mesma imagem/quadro do vídeo, comparando forma e cor) ou quando os nomes no link têm 60%+ das palavras em comum. A coluna Loja mostra "N lojas" (passe o mouse para ver quais) e o botão Anúncios lista os anúncios de todas, com a loja de cada um.
-- Remover uma loja do arquivo **não** apaga o histórico dela, mas ela continua sendo coletada até ser removida do banco: peça ao Claude ("pare de monitorar a loja X") ou rode `python scripts/monitor.py remove --name "Loja X"` com `ADS_MONITOR_DIR=dados`.
+- Remover uma loja do arquivo (ou pelo × na planilha) pausa a coleta e tira a loja da planilha, mas **mantém o histórico**. Para apagar o histórico de vez: `python scripts/monitor.py remove --name "Loja X"` com `ADS_MONITOR_DIR=dados`.
 
 ## Criativos
 
