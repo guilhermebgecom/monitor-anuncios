@@ -1,7 +1,7 @@
 {
   "amostra_primeira_vez": 150,
   "amostra": 100,
-  "intervalo_dias": 10,
+  "dia_semana": "segunda",
   "base": [
     {"nome": "Casa e decoração", "termos": {"US": "home decor", "BR": "decoração casa", "DE": "Wohndeko", "FR": "décoration maison", "IT": "decorazioni casa", "ES": "decoración hogar", "NL": "woondecoratie"}},
     {"nome": "Vestuário feminino", "termos": {"US": "women's clothing", "BR": "roupas femininas", "DE": "Damenmode", "FR": "vêtements femme", "IT": "abbigliamento donna", "ES": "ropa mujer", "NL": "dameskleding"}},

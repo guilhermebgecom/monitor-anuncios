@@ -887,14 +887,34 @@ def prune_market(mcon, keep_days):
     return len(old)
 
 
+DIAS_SEMANA = ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+NOME_DIA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+
+
+def sweep_weekday(cfg_value):
+    """'segunda'/'segunda-feira'/'terça'... → 0..6 (segunda = 0)."""
+    t = re.sub(r"[^a-z]", "", (cfg_value or "segunda").lower().replace("ç", "c").replace("á", "a").split("-")[0])
+    if t not in DIAS_SEMANA:
+        sys.exit(f"dia_semana inválido no mercado.json: {cfg_value!r}. Use: {', '.join(DIAS_SEMANA)}")
+    return DIAS_SEMANA.index(t)
+
+
+def next_sweep(today, wd, swept_today):
+    """Próxima data de varredura automática (dia fixo da semana)."""
+    d = (wd - today.weekday()) % 7
+    if d == 0 and swept_today:
+        d = 7
+    return today + timedelta(days=d)
+
+
 def cmd_mercado(con, a):
     """Varredura de mercado: cada nicho do mercado.json é buscado como palavra-chave em cada país do
-    segmento. Roda a cada `intervalo_dias` por segmento (todos os nichos juntos, na mesma janela).
+    segmento. Roda toda semana no `dia_semana` (padrão: segunda), todos os nichos juntos.
     Nicho sem nenhuma coleta usa `amostra_primeira_vez` (150); os demais usam `amostra` (100).
     Guarda tudo em dados/mercado.db (separado do monitor diário)."""
     cfg = json.load(open(a.file, encoding="utf-8"))
     first, normal = int(cfg.get("amostra_primeira_vez", 150)), int(cfg.get("amostra", 100))
-    every = int(cfg.get("intervalo_dias", 10))
+    wd = sweep_weekday(cfg.get("dia_semana"))
     segs = segments(con)
     mcon = db_open(a.data_dir, "mercado.db")
     searches = market_searches(cfg, segs)
@@ -913,7 +933,7 @@ def cmd_mercado(con, a):
     for r in mcon.execute("SELECT id, name FROM stores WHERE coalesce(active,1)=1").fetchall():
         if r["name"] not in names:          # nicho/termo removido: para de varrer (histórico fica até expirar)
             mcon.execute("UPDATE stores SET active=0 WHERE id=?", (r["id"],))
-    for k, v in (("amostra_primeira_vez", first), ("amostra", normal), ("intervalo_dias", every),
+    for k, v in (("amostra_primeira_vez", first), ("amostra", normal), ("dia_semana", wd),
                  ("manter_dias", a.keep_days)):
         mcon.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (k, str(v)))
     mcon.commit()
@@ -929,13 +949,13 @@ def cmd_mercado(con, a):
             sys.exit(f"Segmento sem nichos no {a.file}: {bad}. Segmentos com nichos: {seg_ids}")
     else:
         targets = []
+        print(f"  Varredura automática: toda {NOME_DIA[wd]} · hoje é {NOME_DIA[today.weekday()]}", file=sys.stderr)
         for sid in seg_ids:
             last = market_last_sweep(mcon, sid)
-            days = (today - datetime.fromisoformat(last[:10]).date()).days if last else None
-            due = last is None or days >= every
-            print(f"  {sid}: última varredura {last[:10] if last else '—'}"
-                  f"{f' ({days} dias)' if days is not None else ''} → {'VARRER' if due else 'ainda não'}",
-                  file=sys.stderr)
+            done_today = bool(last) and last[:10] == today.isoformat()
+            due = today.weekday() == wd and not done_today
+            print(f"  {sid}: última varredura {last[:10] if last else '—'} → "
+                  f"{'VARRER' if due else 'próxima em ' + next_sweep(today, wd, done_today).isoformat()}", file=sys.stderr)
             if due:
                 targets.append(sid)
     if not targets:
@@ -1775,11 +1795,14 @@ def market_state(mcon, sg):
                        "ORDER BY mord, country", (sg["id"],)).fetchall()
     if not sts:
         return None, []
-    every = int(meta.get("intervalo_dias", 10))
+    wd = int(meta.get("dia_semana", 0))
     last = market_last_sweep(mcon, sg["id"])
-    M = {"interval": every, "sample_first": int(meta.get("amostra_primeira_vez", 150)),
+    today = datetime.now(timezone.utc).date()
+    if last:
+        today = max(today, datetime.fromisoformat(last[:10]).date())
+    M = {"weekday": NOME_DIA[wd], "sample_first": int(meta.get("amostra_primeira_vez", 150)),
          "sample": int(meta.get("amostra", 100)), "countries": sg["paises"], "last": last[:10] if last else None,
-         "next": (datetime.fromisoformat(last[:10]) + timedelta(days=every)).strftime("%Y-%m-%d") if last else None,
+         "next": next_sweep(today, wd, bool(last) and last[:10] == today.isoformat()).isoformat(),
          "file": f"mercado-{sg['id']}.json", "niches": []}
     rows_all = []
     for st in sts:

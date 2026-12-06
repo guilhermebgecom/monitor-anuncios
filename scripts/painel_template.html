@@ -904,8 +904,8 @@ function deltaLine(n) {
 function renderMercado() {
   const seg = curSeg(), M = seg.market, multi = (M.countries || []).length > 1;
   const pend = M.niches.filter(n => n.pending).length, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);
-  $("#mk-info").innerHTML = `Varredura a cada <b>${M.interval} dias</b> · ` +
-    (M.last ? `última: <b>${br(M.last)}</b> · próxima: <b>${br(M.next)}</b>` : `<b>primeira varredura na próxima coleta diária</b>`) +
+  $("#mk-info").innerHTML = `Varredura toda <b>${esc(M.weekday)}</b> · ` +
+    (M.last ? `última: <b>${br(M.last)}</b> · ` : "") + `próxima: <b>${br(M.next)}</b>` +
     ` · ${M.sample_first} anúncios na 1ª varredura de cada nicho, depois ${M.sample}` +
     (pend && M.last ? ` · ${pend} busca${pend > 1 ? "s" : ""} nova${pend > 1 ? "s" : ""} entra${pend > 1 ? "m" : ""} na próxima varredura` : "");
   $("#b-sweep").title = `Varrer agora os ${M.niches.length} nichos deste segmento (~${est} créditos)`;
@@ -1011,7 +1011,7 @@ $("#b-sweep").addEventListener("click", async () => {
   if (needToken()) return;
   const seg = curSeg(), M = seg.market, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);
   const nNew = M.niches.filter(n => n.pending).length;
-  if (!confirm(`Varrer agora o mercado de ${seg.nome}?\n\n${M.niches.length} buscas (${nNew} com ${M.sample_first} anúncios, ${M.niches.length - nNew} com ${M.sample}) · cerca de ${est} créditos.\nA próxima varredura automática passa a contar ${M.interval} dias a partir de hoje.\nA planilha se atualiza sozinha quando terminar (pode levar 30–60 min).`)) return;
+  if (!confirm(`Varrer agora o mercado de ${seg.nome}?\n\n${M.niches.length} buscas (${nNew} com ${M.sample_first} anúncios, ${M.niches.length - nNew} com ${M.sample}) · cerca de ${est} créditos.\nA varredura automática de toda ${M.weekday} continua igual.\nA planilha se atualiza sozinha quando terminar (pode levar 30–60 min).`)) return;
   const b = $("#b-sweep"); b.disabled = true;
   try {
     await GH.api("/actions/workflows/monitor.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mercado: seg.id } }) });

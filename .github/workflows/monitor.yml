@@ -14,7 +14,7 @@ on:
         type: string
         default: ""
       mercado:
-        description: "Varrer o mercado agora deste segmento (id) ou 'todos' (sem a coleta diária). Vazio = automático a cada 10 dias"
+        description: "Varrer o mercado agora deste segmento (id) ou 'todos' (sem a coleta diária). Vazio = automático toda segunda-feira"
         type: string
         default: ""
   push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
@@ -68,7 +68,7 @@ jobs:
         if: env.SO_PLANILHA != 'true' && env.MERCADO == ''
         run: python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions ${SEGMENTO:+--segment "$SEGMENTO"}
 
-      - name: Varredura de mercado (a cada 10 dias por segmento; nicho novo 150 anúncios, demais 100)
+      - name: Varredura de mercado (toda segunda-feira; nicho novo 150 anúncios, demais 100)
         if: env.SO_PLANILHA != 'true' && env.SEGMENTO == ''
         continue-on-error: true
         run: python scripts/monitor.py mercado --file mercado.json --source scrapecreators --sort impressions ${MERCADO:+--now "$MERCADO"}

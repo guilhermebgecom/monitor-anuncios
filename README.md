@@ -54,10 +54,10 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 - `segmentos.<id>.nichos`: nichos próprios do segmento (a Fixora usa só os próprios: ferramentas e automotivo).
 - Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
 
-**Quando roda:** a cada **10 dias** por segmento, junto com a coleta diária (todos os nichos do segmento na mesma janela).
-- 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima janela e entra com 150.
+**Quando roda:** **toda segunda-feira**, junto com a coleta diária das 07:23 (todos os nichos de todos os segmentos na mesma janela). O dia fica em `"dia_semana"` no `mercado.json`.
+- 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima segunda e entra com 150.
 - Nas comparações entre varreduras, conta só o top 100 de cada uma (a 1ª, com 150, não distorce a evolução).
-- **🔭 Varrer agora** (na aba Mercado) varre o segmento na hora e recomeça a contagem de 10 dias. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`).
+- **🔭 Varrer agora** (na aba Mercado) faz uma varredura extra do segmento na hora; a automática de segunda continua igual. Se uma segunda falhar (ex.: créditos esgotados), não há repescagem automática: use o Varrer agora. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`).
 
 **Custo aproximado por varredura** (1 crédito por chamada; 150 anúncios ≈ 13 chamadas, 100 ≈ 8):
 
@@ -67,7 +67,7 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 | EUA | 16 | ~210 | ~130 |
 | Brasil | 16 | ~210 | ~130 |
 | Fixora | 12 | ~160 | ~100 |
-| **Total** | **124** | **~1.610** | **~1.000** (≈ 3.000/mês) |
+| **Total** | **124** | **~1.610** | **~1.000** (≈ 4.300/mês) |
 
 **Armazenamento:** o mercado fica em `dados/mercado.db`, separado do monitor diário, com anúncios em formato enxuto e capa só dos 25 produtos principais de cada busca. Varreduras com mais de 120 dias são apagadas automaticamente.
 
