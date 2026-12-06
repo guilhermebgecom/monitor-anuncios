@@ -13,9 +13,13 @@ on:
         description: "Coletar só este segmento (id: fixora, eua, europa, brasil). Vazio = todos"
         type: string
         default: ""
+      mercado:
+        description: "Varrer o mercado agora deste segmento (id) ou 'todos' (sem a coleta diária). Vazio = automático a cada 10 dias"
+        type: string
+        default: ""
   push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
     branches: [main]
-    paths: [lojas.json]
+    paths: [lojas.json, mercado.json]
 
 permissions:
   contents: write            # salvar o histórico e os relatórios no repositório
@@ -29,13 +33,14 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240        # a varredura de mercado (~1.600 chamadas na 1ª vez) pode levar 1–2 h
     env:
       ADS_MONITOR_DIR: dados
       PAINEL_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
       SO_PLANILHA: ${{ github.event_name == 'push' || inputs.so_planilha == true }}
       SEGMENTO: ${{ inputs.segmento }}
+      MERCADO: ${{ inputs.mercado }}
     steps:
       - uses: actions/checkout@v4
 
@@ -55,11 +60,18 @@ jobs:
           fi
 
       - name: Atualizar lista de lojas e segmentos (não gasta créditos)
-        run: python scripts/monitor.py sync --file lojas.json
+        run: |
+          python scripts/monitor.py sync --file lojas.json
+          python scripts/monitor.py mercado --file mercado.json --sync-only
 
       - name: Coletar anúncios (150 de maior impressão por loja)
-        if: env.SO_PLANILHA != 'true'
+        if: env.SO_PLANILHA != 'true' && env.MERCADO == ''
         run: python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions ${SEGMENTO:+--segment "$SEGMENTO"}
+
+      - name: Varredura de mercado (a cada 10 dias por segmento; nicho novo 150 anúncios, demais 100)
+        if: env.SO_PLANILHA != 'true' && env.SEGMENTO == ''
+        continue-on-error: true
+        run: python scripts/monitor.py mercado --file mercado.json --source scrapecreators --sort impressions ${MERCADO:+--now "$MERCADO"}
 
       - name: Reagrupar produtos do histórico (regras atuais)
         run: python scripts/monitor.py rekey
@@ -83,7 +95,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados relatorios criativos
-          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)${SEGMENTO:+ ($SEGMENTO)}"
+          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)${SEGMENTO:+ ($SEGMENTO)}${MERCADO:+ (mercado: $MERCADO)}"
           # o lojas.json pode ter sido alterado pela planilha durante a coleta: junta antes de enviar
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 

@@ -12,6 +12,8 @@ Roda sozinho no **GitHub Actions** (todo dia às 07:23 de Brasília) e salva tud
 | Caminho | O que é |
 |---|---|
 | `lojas.json` | Lista de lojas monitoradas (edite aqui) |
+| `mercado.json` | Nichos da aba Mercado por segmento |
+| `dados/mercado.db` | Histórico das varreduras de mercado |
 | Planilha interativa | `https://SEU_USUARIO.github.io/monitor-anuncios/` (atualizada a cada coleta) |
 | `relatorios/ultimo.md` | Resumo curto da coleta mais recente (com o link da planilha) |
 | `relatorios/AAAA-MM-DD.md` | Relatório de cada dia |
@@ -42,6 +44,32 @@ Roda sozinho no **GitHub Actions** (todo dia às 07:23 de Brasília) e salva tud
 6. **Primeira coleta:** aba *Actions* → **Monitor de anúncios** → **Run workflow**. Em poucos minutos aparece um commit "Coleta AAAA-MM-DD" e o relatório em `relatorios/ultimo.md`. O resumo também aparece na própria página da execução.
 
 A partir daí roda sozinho todo dia. As comparações (escalando, novos, pausados) começam na segunda coleta.
+
+## Mercado (estudo de nichos por segmento)
+
+A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anúncios ativos a Biblioteca tem para o termo, quantas lojas aparecem na amostra, a % de anúncios de lojas 🛒 dropshipping e quantos produtos estão 🚀 escalando. Na Europa, a visão padrão é uma matriz **nichos × países**. Clique num nicho para ver o gráfico da evolução, as principais lojas e produtos, e o botão **Ver os produtos** (abre a lista completa na aba Produtos anunciados).
+
+**Configuração:** `mercado.json`
+- `base`: nichos comuns, com o termo de cada país (`US`, `BR`, `DE`, `FR`, `IT`, `ES`, `NL`). Valem para os segmentos com `"usar_base": true` (EUA, Europa e Brasil).
+- `segmentos.<id>.nichos`: nichos próprios do segmento (a Fixora usa só os próprios: ferramentas e automotivo).
+- Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
+
+**Quando roda:** a cada **10 dias** por segmento, junto com a coleta diária (todos os nichos do segmento na mesma janela).
+- 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima janela e entra com 150.
+- Nas comparações entre varreduras, conta só o top 100 de cada uma (a 1ª, com 150, não distorce a evolução).
+- **🔭 Varrer agora** (na aba Mercado) varre o segmento na hora e recomeça a contagem de 10 dias. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`).
+
+**Custo aproximado por varredura** (1 crédito por chamada; 150 anúncios ≈ 13 chamadas, 100 ≈ 8):
+
+| Segmento | Buscas | 1ª (150) | Seguintes (100) |
+|---|---|---|---|
+| Europa | 80 | ~1.040 | ~640 |
+| EUA | 16 | ~210 | ~130 |
+| Brasil | 16 | ~210 | ~130 |
+| Fixora | 12 | ~160 | ~100 |
+| **Total** | **124** | **~1.610** | **~1.000** (≈ 3.000/mês) |
+
+**Armazenamento:** o mercado fica em `dados/mercado.db`, separado do monitor diário, com anúncios em formato enxuto e capa só dos 25 produtos principais de cada busca. Varreduras com mais de 120 dias são apagadas automaticamente.
 
 ## Adicionar, remover e coletar pela planilha
 

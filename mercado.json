@@ -1,0 +1,63 @@
+{
+  "amostra_primeira_vez": 150,
+  "amostra": 100,
+  "intervalo_dias": 10,
+  "base": [
+    {"nome": "Casa e decoração", "termos": {"US": "home decor", "BR": "decoração casa", "DE": "Wohndeko", "FR": "décoration maison", "IT": "decorazioni casa", "ES": "decoración hogar", "NL": "woondecoratie"}},
+    {"nome": "Vestuário feminino", "termos": {"US": "women's clothing", "BR": "roupas femininas", "DE": "Damenmode", "FR": "vêtements femme", "IT": "abbigliamento donna", "ES": "ropa mujer", "NL": "dameskleding"}},
+    {"nome": "Acessórios femininos", "termos": {"US": "women's accessories", "BR": "acessórios femininos", "DE": "Damen Accessoires", "FR": "accessoires femme", "IT": "accessori donna", "ES": "accesorios mujer", "NL": "dames accessoires"}},
+    {"nome": "Cozinha", "termos": {"US": "kitchen gadgets", "BR": "utensílios de cozinha", "DE": "Küchenhelfer", "FR": "ustensiles de cuisine", "IT": "utensili da cucina", "ES": "utensilios de cocina", "NL": "keukengerei"}},
+    {"nome": "Limpeza da casa", "termos": {"US": "home cleaning", "BR": "limpeza da casa", "DE": "Haushalt Reinigung", "FR": "nettoyage maison", "IT": "pulizia casa", "ES": "limpieza hogar", "NL": "schoonmaken huis"}},
+    {"nome": "Pets", "termos": {"US": "dog accessories", "BR": "acessórios para cachorro", "DE": "Hundezubehör", "FR": "accessoires chien", "IT": "accessori cane", "ES": "accesorios perro", "NL": "hondenaccessoires"}},
+    {"nome": "Beleza / pele", "termos": {"US": "skincare", "BR": "cuidados com a pele", "DE": "Hautpflege", "FR": "soin visage", "IT": "cura della pelle", "ES": "cuidado facial", "NL": "huidverzorging"}},
+    {"nome": "Alívio de dor", "termos": {"US": "pain relief", "BR": "alívio da dor", "DE": "Schmerzlinderung", "FR": "soulager douleur", "IT": "sollievo dal dolore", "ES": "alivio del dolor", "NL": "pijnverlichting"}},
+    {"nome": "Fitness / performance", "termos": {"US": "fitness", "BR": "fitness", "DE": "Fitness", "FR": "fitness", "IT": "fitness", "ES": "fitness", "NL": "fitness"}},
+    {"nome": "Sono", "termos": {"US": "better sleep", "BR": "dormir melhor", "DE": "besser schlafen", "FR": "mieux dormir", "IT": "dormire meglio", "ES": "dormir mejor", "NL": "beter slapen"}},
+    {"nome": "Jardim", "termos": {"US": "garden tools", "BR": "jardinagem", "DE": "Gartenzubehör", "FR": "jardinage", "IT": "giardinaggio", "ES": "jardinería", "NL": "tuinieren"}},
+    {"nome": "Ferramentas", "termos": {"US": "tool set", "BR": "ferramentas", "DE": "Werkzeug", "FR": "outillage", "IT": "attrezzi", "ES": "herramientas", "NL": "gereedschap"}},
+    {"nome": "Automotivo", "termos": {"US": "car accessories", "BR": "acessórios para carro", "DE": "Autozubehör", "FR": "accessoires voiture", "IT": "accessori auto", "ES": "accesorios coche", "NL": "auto accessoires"}}
+  ],
+  "segmentos": {
+    "fixora": {
+      "usar_base": false,
+      "nichos": [
+        {"nome": "Ferramentas elétricas", "termos": {"US": "power tools"}},
+        {"nome": "Furadeira sem fio", "termos": {"US": "cordless drill"}},
+        {"nome": "Marcenaria", "termos": {"US": "woodworking tools"}},
+        {"nome": "Organização de garagem", "termos": {"US": "garage organizer"}},
+        {"nome": "Multiferramenta", "termos": {"US": "multi tool"}},
+        {"nome": "Jogo de ferramentas", "termos": {"US": "tool set"}},
+        {"nome": "Acessórios para carro", "termos": {"US": "car accessories"}},
+        {"nome": "Limpeza automotiva", "termos": {"US": "car cleaning"}},
+        {"nome": "Scanner OBD2", "termos": {"US": "OBD2 scanner"}},
+        {"nome": "Compressor de pneu", "termos": {"US": "tire inflator"}},
+        {"nome": "Auxiliar de partida", "termos": {"US": "jump starter"}},
+        {"nome": "Organizador de carro", "termos": {"US": "car organizer"}}
+      ]
+    },
+    "eua": {
+      "usar_base": true,
+      "nichos": [
+        {"nome": "Aquecidos", "termos": {"US": "heated"}},
+        {"nome": "Presentes para homem", "termos": {"US": "gifts for men"}},
+        {"nome": "Organização da casa", "termos": {"US": "storage organizer"}}
+      ]
+    },
+    "europa": {
+      "usar_base": true,
+      "nichos": [
+        {"nome": "Aquecidos", "termos": {"DE": "beheizt", "FR": "chauffant", "IT": "riscaldato", "ES": "calefactable", "NL": "verwarmd"}},
+        {"nome": "Economia de energia", "termos": {"DE": "Strom sparen", "FR": "économiser électricité", "IT": "risparmio energetico", "ES": "ahorrar luz", "NL": "energie besparen"}},
+        {"nome": "Umidade / mofo", "termos": {"DE": "Luftentfeuchter", "FR": "déshumidificateur", "IT": "deumidificatore", "ES": "deshumidificador", "NL": "luchtontvochtiger"}}
+      ]
+    },
+    "brasil": {
+      "usar_base": true,
+      "nichos": [
+        {"nome": "Calor", "termos": {"BR": "ventilador portátil"}},
+        {"nome": "Praia / piscina", "termos": {"BR": "praia"}},
+        {"nome": "Volta às aulas", "termos": {"BR": "material escolar"}}
+      ]
+    }
+  }
+}

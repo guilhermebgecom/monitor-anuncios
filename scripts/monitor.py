@@ -27,7 +27,7 @@ import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -63,9 +63,9 @@ KEEP_QUERY = {"id", "product_id", "productid", "pid", "sku", "p", "produto"}
 
 # ---------------- utilidades ----------------
 
-def db_open(path):
+def db_open(path, name="monitor.db"):
     os.makedirs(path, exist_ok=True)
-    con = sqlite3.connect(os.path.join(path, "monitor.db"))
+    con = sqlite3.connect(os.path.join(path, name))
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     try:  # bancos criados antes da coluna existir
@@ -78,11 +78,18 @@ def db_open(path):
         pass
     for col in ("keywords TEXT DEFAULT '[]'", "exact INTEGER DEFAULT 0",  # buscas por palavra-chave
                 "segment TEXT",                                           # segmento (Fixora, Europa...)
-                "active INTEGER DEFAULT 1"):                              # 0 = saiu do lojas.json (histórico fica)
+                "active INTEGER DEFAULT 1",                               # 0 = saiu do lojas.json (histórico fica)
+                "market INTEGER DEFAULT 0", "niche TEXT",                 # mercado: busca de um nicho num país
+                "mbase INTEGER DEFAULT 0", "mord INTEGER"):
         try:
             con.execute(f"ALTER TABLE stores ADD COLUMN {col}")
         except sqlite3.OperationalError:
             pass
+    try:  # tamanho de amostra pedido na coleta (comparações usam o menor entre as coletas)
+        con.execute("ALTER TABLE runs ADD COLUMN max_ads INTEGER")
+    except sqlite3.OperationalError:
+        pass
+    con.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)")
     try:  # caminho da imagem de capa do anúncio (criativos/<loja>/<id>.jpg)
         con.execute("ALTER TABLE ads ADD COLUMN cover TEXT")
     except sqlite3.OperationalError:
@@ -348,6 +355,18 @@ def slim_ad(ad):
     return out
 
 
+def slim_market_ad(ad):
+    """Versão mínima para o mercado (milhares de anúncios por varredura): só links, botão, página e
+    curtidas — o necessário para agrupar produtos e classificar as lojas."""
+    s = ad.get("snapshot") or {}
+    snap = {k: s.get(k) for k in ("linkUrl", "ctaType", "pageName", "pageLikeCount") if s.get(k) is not None}
+    snap["cards"] = [{"linkUrl": c["linkUrl"]} for c in (s.get("cards") or [])[:10] if c.get("linkUrl")]
+    out = {k: ad.get(k) for k in ("adArchiveID", "pageID", "pageName", "startDate", "collationCount")
+           if ad.get(k) is not None}
+    out["snapshot"] = snap
+    return out
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-") or "loja"
 
@@ -369,7 +388,7 @@ def download_cover(url, path, max_px=320):
     return path
 
 
-def save_covers(con, store, fresh, a):
+def save_covers(con, store, fresh, a, max_px=320, subdir=""):
     """Baixa a capa de cada anúncio desta coleta que ainda não tem capa (na prática: os anúncios novos)."""
     if a.no_covers:
         return 0, 0
@@ -378,12 +397,12 @@ def save_covers(con, store, fresh, a):
         row = con.execute("SELECT cover FROM ads WHERE ad_id=? AND store_id=?", (ad_id, store["id"])).fetchone()
         url = cover_url(ad)
         if url and not (row and row["cover"] and os.path.exists(row["cover"])):
-            todo.append((ad_id, url, os.path.join(a.covers_dir, slug(store["name"]), f"{ad_id}.jpg")))
+            todo.append((ad_id, url, os.path.join(a.covers_dir, subdir, slug(store["name"]), f"{ad_id}.jpg")))
 
     def work(item):
         ad_id, url, path = item
         try:
-            return ad_id, download_cover(url, path)
+            return ad_id, download_cover(url, path, max_px)
         except Exception:
             return ad_id, None
 
@@ -673,7 +692,7 @@ def cmd_remove(con, a):
 
 # ---------------- run ----------------
 
-def collect(store, a):
+def collect(store, a, max_ads=None):
     page_ids, urls, domains = (json.loads(store[k]) for k in ("page_ids", "urls", "domains"))
     # Domínio: busca o domínio na Ad Library e fica só com anúncios que levam para ele
     # (pega todas as páginas que anunciam a loja). Páginas/URLs: todos os anúncios delas.
@@ -685,7 +704,7 @@ def collect(store, a):
     ads, total, ok, capped = {}, 0, True, False
     for kind, value, dom, ex in targets:
         try:
-            found, t, cap = fetch_target(kind, value, store["country"], a, exact=ex)
+            found, t, cap = fetch_target(kind, value, store["country"], a, max_ads=max_ads, exact=ex)
         except Exception as e:  # um alvo com erro não derruba a loja inteira
             print(f"  ERRO em {value}: {e}", file=sys.stderr)
             ok = False
@@ -705,6 +724,91 @@ def collect(store, a):
     return ads, total, ok, capped
 
 
+MARKET_COVERS = 25        # mercado: capas só dos 25 produtos com mais anúncios de cada busca
+
+
+def run_store(con, st, a, now, max_ads=None, market=False):
+    """Coleta uma loja/palavra-chave/busca de mercado e grava anúncios, ranking e produtos."""
+    print(f"== {st['name']} ==", file=sys.stderr)
+    max_ads = a.max_ads if max_ads is None else max_ads
+    ads, total, ok, capped = collect(st, a, max_ads)
+    prev = con.execute("SELECT * FROM runs WHERE store_id=? AND status='ok' ORDER BY id DESC LIMIT 1",
+                       (st["id"],)).fetchone()
+    suspicious = not ads and prev and prev["n_ads"] > 0
+    status = "ok" if ok and not suspicious else ("empty" if suspicious else "partial")
+    cur = con.execute("INSERT INTO runs(store_id, run_at, n_ads, total_reported, status, capped, max_ads) "
+                      "VALUES(?,?,?,?,?,?,?)", (st["id"], now, len(ads), total, status, int(capped), max_ads or None))
+    if capped:
+        print(f"  limite de {max_ads} anúncios por busca atingido (a Ad Library indica ~{total}). "
+              "Anúncios fora do limite não serão marcados como pausados.", file=sys.stderr)
+    run_id = cur.lastrowid
+    if suspicious:
+        print("  AVISO: 0 anúncios, mas a coleta anterior tinha anúncios. Provável bloqueio; "
+              "coleta marcada como 'empty' e ignorada nos relatórios.", file=sys.stderr)
+        con.commit()
+        return
+
+    seen_products = set()
+    known = [r["product_key"] for r in
+             con.execute("SELECT product_key FROM products WHERE store_id=?", (st["id"],))]
+    alias = canonical_keys({k for _, ks in ads.values() for k in ks}, known)
+    for pos, (ad_id, (ad, keys)) in enumerate(ads.items(), 1):  # ordem da API = ranking de impressões
+        s = ad.get("snapshot") or {}
+        cards = s.get("cards") or [{}]
+        title = first_real(s.get("title"), cards[0].get("title"))
+        body = first_real((s.get("body") or {}).get("text"), cards[0].get("body"))
+        if market:      # mercado: texto curto e JSON mínimo (milhares de anúncios por varredura)
+            title, body = (title or "")[:140] or None, (body or "")[:300] or None
+        row = (ad.get("pageID"), ad.get("pageName"), ad.get("startDate"), ad.get("endDate"),
+               s.get("displayFormat"), title, body,
+               s.get("ctaText") or cards[0].get("ctaText"),
+               next(iter(ad_links(ad)), None), ",".join(ad.get("publisherPlatform") or []),
+               None, ad.get("collationCount"),
+               json.dumps(slim_market_ad(ad) if market else slim_ad(ad), ensure_ascii=False))
+        exists = con.execute("SELECT 1 FROM ads WHERE ad_id=? AND store_id=?", (ad_id, st["id"])).fetchone()
+        if exists:
+            con.execute("""UPDATE ads SET page_id=?, page_name=?, start_date=?, end_date=?, format=?, title=?,
+                           body=?, cta=?, link_url=?, platforms=?, media_url=?, collation_count=?, data_json=?,
+                           last_seen=?, is_active=1 WHERE ad_id=? AND store_id=?""",
+                        row + (now, ad_id, st["id"]))
+        else:
+            con.execute("""INSERT INTO ads(page_id, page_name, start_date, end_date, format, title, body, cta,
+                           link_url, platforms, media_url, collation_count, data_json, ad_id, store_id,
+                           first_seen, last_seen, is_active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
+                        row + (ad_id, st["id"], now, now))
+        con.execute("INSERT OR REPLACE INTO sightings(run_id, ad_id, collation_count, rank) VALUES(?,?,?,?)",
+                    (run_id, ad_id, ad.get("collationCount"), pos))
+        for link in product_links(ad):
+            k = product_key(link)
+            if not k:
+                continue
+            k = alias.get(k, k)
+            con.execute("INSERT OR IGNORE INTO ad_products VALUES(?,?,?)", (st["id"], ad_id, k))
+            con.execute("INSERT OR IGNORE INTO products(store_id, product_key, name, url, first_seen, last_seen) "
+                        "VALUES(?,?,?,?,?,?)", (st["id"], k, None, link, now, now))
+            con.execute("UPDATE products SET last_seen=? WHERE store_id=? AND product_key=?", (now, st["id"], k))
+            seen_products.add(k)
+    # anúncios que estavam ativos e sumiram nesta coleta = pausados
+    if status == "ok" and ads and not capped:
+        con.execute(f"""UPDATE ads SET is_active=0 WHERE store_id=? AND is_active=1
+                        AND ad_id NOT IN ({','.join('?' * len(ads))})""", (st["id"], *ads.keys()))
+    if market:      # mercado: só a capa dos produtos principais (anúncio mais bem colocado de cada um)
+        per = defaultdict(list)
+        for i, (ad, keys) in ads.items():
+            if keys:
+                per[keys[0]].append(i)
+        top = sorted(per.values(), key=len, reverse=True)[:MARKET_COVERS]
+        fresh = {ids[0]: ads[ids[0]][0] for ids in top}
+        got, failed = save_covers(con, st, fresh, a, max_px=200, subdir="mercado")
+    else:
+        got, failed = save_covers(con, st, {i: ad for i, (ad, _) in ads.items()}, a)
+    if got or failed:
+        print(f"  capas salvas: {got}" + (f" (falharam: {failed})" if failed else ""), file=sys.stderr)
+    con.commit()
+    print(f"  {len(ads)} anúncios ativos, {len(seen_products)} produtos/páginas de destino "
+          f"(total informado pela Ad Library: {total}) [{status}]", file=sys.stderr)
+
+
 def cmd_run(con, a):
     stores = [get_store(con, n) for n in a.store] if a.store else \
         con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1").fetchall()
@@ -715,71 +819,7 @@ def cmd_run(con, a):
         sys.exit("Nenhuma loja cadastrada. Use: monitor.py add ...")
     now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for st in stores:
-        print(f"== {st['name']} ==", file=sys.stderr)
-        ads, total, ok, capped = collect(st, a)
-        prev = con.execute("SELECT * FROM runs WHERE store_id=? AND status='ok' ORDER BY id DESC LIMIT 1",
-                           (st["id"],)).fetchone()
-        suspicious = not ads and prev and prev["n_ads"] > 0
-        status = "ok" if ok and not suspicious else ("empty" if suspicious else "partial")
-        cur = con.execute("INSERT INTO runs(store_id, run_at, n_ads, total_reported, status, capped) "
-                          "VALUES(?,?,?,?,?,?)", (st["id"], now, len(ads), total, status, int(capped)))
-        if capped:
-            print(f"  limite de {a.max_ads} anúncios por busca atingido (a Ad Library indica ~{total}). "
-                  "Anúncios fora do limite não serão marcados como pausados.", file=sys.stderr)
-        run_id = cur.lastrowid
-        if suspicious:
-            print("  AVISO: 0 anúncios, mas a coleta anterior tinha anúncios. Provável bloqueio; "
-                  "coleta marcada como 'empty' e ignorada nos relatórios.", file=sys.stderr)
-            con.commit()
-            continue
-
-        seen_products = set()
-        known = [r["product_key"] for r in
-                 con.execute("SELECT product_key FROM products WHERE store_id=?", (st["id"],))]
-        alias = canonical_keys({k for _, ks in ads.values() for k in ks}, known)
-        for pos, (ad_id, (ad, keys)) in enumerate(ads.items(), 1):  # ordem da API = ranking de impressões
-            s = ad.get("snapshot") or {}
-            cards = s.get("cards") or [{}]
-            row = (ad.get("pageID"), ad.get("pageName"), ad.get("startDate"), ad.get("endDate"),
-                   s.get("displayFormat"),
-                   first_real(s.get("title"), cards[0].get("title")),
-                   first_real((s.get("body") or {}).get("text"), cards[0].get("body")),
-                   s.get("ctaText") or cards[0].get("ctaText"),
-                   next(iter(ad_links(ad)), None), ",".join(ad.get("publisherPlatform") or []),
-                   None, ad.get("collationCount"), json.dumps(slim_ad(ad), ensure_ascii=False))
-            exists = con.execute("SELECT 1 FROM ads WHERE ad_id=? AND store_id=?", (ad_id, st["id"])).fetchone()
-            if exists:
-                con.execute("""UPDATE ads SET page_id=?, page_name=?, start_date=?, end_date=?, format=?, title=?,
-                               body=?, cta=?, link_url=?, platforms=?, media_url=?, collation_count=?, data_json=?,
-                               last_seen=?, is_active=1 WHERE ad_id=? AND store_id=?""",
-                            row + (now, ad_id, st["id"]))
-            else:
-                con.execute("""INSERT INTO ads(page_id, page_name, start_date, end_date, format, title, body, cta,
-                               link_url, platforms, media_url, collation_count, data_json, ad_id, store_id,
-                               first_seen, last_seen, is_active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
-                            row + (ad_id, st["id"], now, now))
-            con.execute("INSERT OR REPLACE INTO sightings(run_id, ad_id, collation_count, rank) VALUES(?,?,?,?)",
-                        (run_id, ad_id, ad.get("collationCount"), pos))
-            for link in product_links(ad):
-                k = product_key(link)
-                if not k:
-                    continue
-                k = alias.get(k, k)
-                con.execute("INSERT OR IGNORE INTO ad_products VALUES(?,?,?)", (st["id"], ad_id, k))
-                con.execute("INSERT OR IGNORE INTO products(store_id, product_key, name, url, first_seen, last_seen) "
-                            "VALUES(?,?,?,?,?,?)", (st["id"], k, None, link, now, now))
-                con.execute("UPDATE products SET last_seen=? WHERE store_id=? AND product_key=?", (now, st["id"], k))
-                seen_products.add(k)
-        # anúncios que estavam ativos e sumiram nesta coleta = pausados
-        if status == "ok" and ads and not capped:
-            con.execute(f"""UPDATE ads SET is_active=0 WHERE store_id=? AND is_active=1
-                            AND ad_id NOT IN ({','.join('?' * len(ads))})""", (st["id"], *ads.keys()))
-        got, failed = save_covers(con, st, {i: ad for i, (ad, _) in ads.items()}, a)
-        if got or failed:
-            print(f"  capas salvas: {got}" + (f" (falharam: {failed})" if failed else ""), file=sys.stderr)
-        con.commit()
-        print(f"  {len(ads)} anúncios ativos, {len(seen_products)} produtos/páginas de destino "
-              f"(total informado pela Ad Library: {total}) [{status}]", file=sys.stderr)
+        run_store(con, st, a, now)
     n = slim_stored(con)
     if n:
         print(f"Formato enxuto aplicado a {n} anúncios já guardados.", file=sys.stderr)
@@ -789,14 +829,153 @@ def cmd_run(con, a):
               f"{_SC.credits_remaining}", file=sys.stderr)
 
 
+# ---------------- mercado (varredura de nichos por segmento) ----------------
+
+def market_searches(cfg, segs):
+    """Buscas do mercado.json: (segmento × nicho × país). A base comum vale para os segmentos com
+    "usar_base": true; cada segmento soma seus nichos próprios."""
+    base = cfg.get("base") or []
+    out, missing = [], []
+    for sg in segs:
+        sc = (cfg.get("segmentos") or {}).get(sg["id"])
+        if not sc:
+            continue
+        niches = [(n, True) for n in (base if sc.get("usar_base", True) else [])] + \
+                 [(n, False) for n in sc.get("nichos") or []]
+        for i, (n, is_base) in enumerate(niches):
+            for cc in sg["paises"] or []:
+                term = (n.get("termos") or {}).get(cc)
+                if not term:
+                    missing.append(f"{sg['id']}/{n['nome']}/{cc}")
+                    continue
+                out.append({"seg": sg["id"], "niche": n["nome"], "cc": cc, "term": term.strip(), "base": is_base,
+                            "ord": i, "name": f"{sg['id']}|{slug(n['nome'])}|{cc}|{slug(term)}"})
+    if missing:
+        print(f"  Sem termo para o país (busca pulada): {missing}", file=sys.stderr)
+    return out
+
+
+def market_last_sweep(mcon, seg_id):
+    r = mcon.execute("""SELECT max(r.run_at) d FROM runs r JOIN stores s ON s.id=r.store_id
+                        WHERE s.segment=? AND s.market=1 AND coalesce(s.active,1)=1
+                        AND r.status IN ('ok','partial')""", (seg_id,)).fetchone()
+    return r["d"] if r else None
+
+
+def prune_market(mcon, keep_days):
+    """Mantém só as varreduras dos últimos `keep_days` dias (o banco do mercado cresce rápido)."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old = [r["id"] for r in mcon.execute("SELECT id FROM runs WHERE run_at < ?", (cutoff,))]
+    if not old:
+        return 0
+    q = ",".join("?" * len(old))
+    mcon.execute(f"DELETE FROM sightings WHERE run_id IN ({q})", old)
+    mcon.execute(f"DELETE FROM runs WHERE id IN ({q})", old)
+    gone = mcon.execute("""SELECT ad_id, store_id, cover FROM ads a WHERE NOT EXISTS (
+                             SELECT 1 FROM sightings s JOIN runs r ON r.id=s.run_id
+                             WHERE s.ad_id=a.ad_id AND r.store_id=a.store_id)""").fetchall()
+    for g in gone:
+        if g["cover"] and os.path.exists(g["cover"]):
+            os.remove(g["cover"])
+        mcon.execute("DELETE FROM ads WHERE ad_id=? AND store_id=?", (g["ad_id"], g["store_id"]))
+    mcon.execute("""DELETE FROM ad_products WHERE NOT EXISTS (
+                      SELECT 1 FROM ads a WHERE a.ad_id=ad_products.ad_id AND a.store_id=ad_products.store_id)""")
+    mcon.execute("""DELETE FROM products WHERE NOT EXISTS (
+                      SELECT 1 FROM ad_products ap WHERE ap.store_id=products.store_id
+                      AND ap.product_key=products.product_key)""")
+    mcon.commit()
+    return len(old)
+
+
+def cmd_mercado(con, a):
+    """Varredura de mercado: cada nicho do mercado.json é buscado como palavra-chave em cada país do
+    segmento. Roda a cada `intervalo_dias` por segmento (todos os nichos juntos, na mesma janela).
+    Nicho sem nenhuma coleta usa `amostra_primeira_vez` (150); os demais usam `amostra` (100).
+    Guarda tudo em dados/mercado.db (separado do monitor diário)."""
+    cfg = json.load(open(a.file, encoding="utf-8"))
+    first, normal = int(cfg.get("amostra_primeira_vez", 150)), int(cfg.get("amostra", 100))
+    every = int(cfg.get("intervalo_dias", 10))
+    segs = segments(con)
+    mcon = db_open(a.data_dir, "mercado.db")
+    searches = market_searches(cfg, segs)
+    names = set()
+    for x in searches:
+        names.add(x["name"])
+        old = mcon.execute("SELECT id FROM stores WHERE name=?", (x["name"],)).fetchone()
+        vals = (json.dumps([x["term"]]), x["cc"], x["seg"], x["niche"], int(x["base"]), x["ord"])
+        if old:
+            mcon.execute("UPDATE stores SET keywords=?, country=?, segment=?, niche=?, mbase=?, mord=?, active=1, "
+                         "market=1 WHERE id=?", vals + (old["id"],))
+        else:
+            mcon.execute("INSERT INTO stores(name, keywords, country, segment, niche, mbase, mord, market, active, "
+                         "created_at, domains, page_ids, urls, exact) VALUES(?,?,?,?,?,?,?,1,1,?,'[]','[]','[]',0)",
+                         (x["name"],) + vals + (datetime.now(timezone.utc).isoformat(),))
+    for r in mcon.execute("SELECT id, name FROM stores WHERE coalesce(active,1)=1").fetchall():
+        if r["name"] not in names:          # nicho/termo removido: para de varrer (histórico fica até expirar)
+            mcon.execute("UPDATE stores SET active=0 WHERE id=?", (r["id"],))
+    for k, v in (("amostra_primeira_vez", first), ("amostra", normal), ("intervalo_dias", every),
+                 ("manter_dias", a.keep_days)):
+        mcon.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (k, str(v)))
+    mcon.commit()
+    seg_ids = list(dict.fromkeys(x["seg"] for x in searches))
+    print(f"Mercado: {len(searches)} buscas em {len(seg_ids)} segmentos ({', '.join(seg_ids)})", file=sys.stderr)
+    if a.sync_only:
+        return
+    today = datetime.fromisoformat(a.as_of[:10]).date() if a.as_of else datetime.now(timezone.utc).date()
+    if a.now:
+        targets = seg_ids if a.now == "todos" else [a.now]
+        bad = [t for t in targets if t not in seg_ids]
+        if bad:
+            sys.exit(f"Segmento sem nichos no {a.file}: {bad}. Segmentos com nichos: {seg_ids}")
+    else:
+        targets = []
+        for sid in seg_ids:
+            last = market_last_sweep(mcon, sid)
+            days = (today - datetime.fromisoformat(last[:10]).date()).days if last else None
+            due = last is None or days >= every
+            print(f"  {sid}: última varredura {last[:10] if last else '—'}"
+                  f"{f' ({days} dias)' if days is not None else ''} → {'VARRER' if due else 'ainda não'}",
+                  file=sys.stderr)
+            if due:
+                targets.append(sid)
+    if not targets:
+        print("Nenhum segmento com varredura de mercado pendente.", file=sys.stderr)
+        return
+    now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for sid in targets:
+        sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
+                           "ORDER BY mord, country", (sid,)).fetchall()
+        plan = [(st, normal if mcon.execute("SELECT 1 FROM runs WHERE store_id=? AND status IN ('ok','partial')",
+                                            (st["id"],)).fetchone() else first) for st in sts]
+        est = sum(13 if m >= 150 else (8 if m >= 100 else max(1, 1 + (m - 30 + 9) // 10)) for _, m in plan)
+        print(f"== Varredura de mercado: {sid} · {len(plan)} buscas "
+              f"({sum(m == first for _, m in plan)} com {first}, {sum(m != first for _, m in plan)} com {normal}) "
+              f"· ~{est} créditos ==", file=sys.stderr)
+        for st, m in plan:
+            run_store(mcon, st, a, now, max_ads=m, market=True)
+        for st, _ in plan:
+            rekey_store(mcon, st["id"])
+        mcon.commit()
+    n = prune_market(mcon, a.keep_days)
+    if n:
+        print(f"Histórico do mercado: {n} coletas com mais de {a.keep_days} dias removidas.", file=sys.stderr)
+    mcon.commit()
+    mcon.execute("VACUUM")
+    if _SC is not None:
+        print(f"Créditos ScrapeCreators usados na varredura: {_SC.credits_used} · restantes: "
+              f"{_SC.credits_remaining}", file=sys.stderr)
+
+
 # ---------------- report ----------------
 
-def product_sets(con, store_id, run_id, rep=lambda k: k):
-    """IDs dos anúncios de cada produto numa coleta; rep() junta chaves do mesmo produto."""
+def product_sets(con, store_id, run_id, rep=lambda k: k, cap=None):
+    """IDs dos anúncios de cada produto numa coleta; rep() junta chaves do mesmo produto.
+    cap: só os `cap` primeiros do ranking (para comparar coletas com amostras de tamanhos diferentes)."""
     groups = defaultdict(set)
     for r in con.execute("""SELECT ap.product_key, s.ad_id FROM sightings s
                             JOIN ad_products ap ON ap.ad_id=s.ad_id AND ap.store_id=?
-                            WHERE s.run_id=?""", (store_id, run_id)):
+                            WHERE s.run_id=? AND (? IS NULL OR s.rank IS NULL OR s.rank <= ?)""",
+                         (store_id, run_id, cap, cap)):
         groups[rep(r["product_key"])].add(r["ad_id"])
     return dict(groups)
 
@@ -862,7 +1041,10 @@ def store_state(con, st):
                 if fz_find(ka) != fz_find(kb) and core_similar(ca, cb):
                     fz[fz_find(kb)] = fz_find(ka)
     rep = lambda k: fz_find(rep0(k))  # noqa: E731
-    sets = {r["id"]: product_sets(con, st["id"], r["id"], rep) for r in runs}
+    # amostras diferentes entre coletas (ex.: 150 na 1ª varredura, 100 depois): compara só o top comum
+    caps = [r["max_ads"] for r in daily if "max_ads" in r.keys()]
+    cap = min(caps) if len(daily) > 1 and caps and all(caps) else None
+    sets = {r["id"]: product_sets(con, st["id"], r["id"], rep, cap) for r in runs}
     counts = {rid: {k: len(v) for k, v in g.items()} for rid, g in sets.items()}
     ads_by_id = {r["ad_id"]: r for r in con.execute("SELECT * FROM ads WHERE store_id=?", (st["id"],))}
     ad_keys = defaultdict(list)
@@ -873,9 +1055,10 @@ def store_state(con, st):
     for rid in sorted(counts):
         for k in counts[rid]:
             first_run_of.setdefault(k, rid)
-    sight = {r["ad_id"]: r for r in con.execute("SELECT * FROM sightings WHERE run_id=?", (cur["id"],))}
-    prev_ads = {r["ad_id"] for r in con.execute("SELECT ad_id FROM sightings WHERE run_id=?", (prev["id"],))} \
-        if prev else set()
+    lim = " AND (? IS NULL OR rank IS NULL OR rank <= ?)"
+    sight = {r["ad_id"]: r for r in con.execute("SELECT * FROM sightings WHERE run_id=?" + lim, (cur["id"], cap, cap))}
+    prev_ads = {r["ad_id"] for r in con.execute("SELECT ad_id FROM sightings WHERE run_id=?" + lim,
+                                                (prev["id"], cap, cap))} if prev else set()
     return {"runs": runs, "daily": daily, "sets": sets, "cur": cur, "prev": prev, "counts": counts, "ads": ads_by_id, "ad_keys": ad_keys,
             "first_run_of": first_run_of, "sight": sight, "prev_ads": prev_ads,
             "name": lambda k: names.get(k) or label_from_key(k), "now_ts": ts_of(cur["run_at"]),
@@ -1335,12 +1518,14 @@ CONTENT_HOST = re.compile(r"^(info|information|news|blog|read|article|articles|s
 
 
 def host_profiles(con, shared_hosts=()):
+    """con: um banco ou uma lista (monitor + mercado) — os anúncios de todos contam juntos."""
+    cons = con if isinstance(con, (list, tuple)) else [con]
     """Classifica cada site anunciante por indícios nos anúncios (sem abrir o site). Retorna
     {host: {"profile", "icon", "label", "reasons": [...]}}. É uma classificação por pontos:
     os motivos ficam visíveis para o usuário julgar."""
     H = defaultdict(lambda: {"ads": 0, "funnel": 0, "offer": 0, "prodpage": 0, "pages": set(), "app": 0,
                              "lead": 0, "info": 0, "likes": 0})
-    for r in con.execute("SELECT data_json, title, body FROM ads"):
+    for r in (x for c in cons for x in c.execute("SELECT data_json, title, body FROM ads")):
         d = json.loads(r["data_json"] or "{}")
         s = d.get("snapshot") or {}
         links = ad_links(d)
@@ -1583,6 +1768,74 @@ def cmd_report(con, a):
                 print(f"CSV: {path}", file=sys.stderr)
 
 
+def market_state(mcon, sg):
+    """Produtos de cada busca de mercado do segmento + metadados da varredura."""
+    meta = {r["key"]: r["value"] for r in mcon.execute("SELECT * FROM meta")}
+    sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
+                       "ORDER BY mord, country", (sg["id"],)).fetchall()
+    if not sts:
+        return None, []
+    every = int(meta.get("intervalo_dias", 10))
+    last = market_last_sweep(mcon, sg["id"])
+    M = {"interval": every, "sample_first": int(meta.get("amostra_primeira_vez", 150)),
+         "sample": int(meta.get("amostra", 100)), "countries": sg["paises"], "last": last[:10] if last else None,
+         "next": (datetime.fromisoformat(last[:10]) + timedelta(days=every)).strftime("%Y-%m-%d") if last else None,
+         "file": f"mercado-{sg['id']}.json", "niches": []}
+    rows_all = []
+    for st in sts:
+        term = (json.loads(st["keywords"] or "[]") or [""])[0]
+        N = {"store": st["name"], "niche": st["niche"], "cc": st["country"], "term": term,
+             "base": bool(st["mbase"]), "ord": st["mord"]}
+        S = store_state(mcon, st)
+        if not S:
+            N["pending"] = True
+            M["niches"].append(N)
+            continue
+        rows = rows_for(st, S)
+        for r in rows:
+            r["store"] = st["name"]
+            r["kind"] = "market"
+            lj = r.get("lojas") or [{"host": r["key"].split("/")[0], "active": r["active"]}]
+            r["loja"] = lj[0]["host"] if len(lj) == 1 else f"{len(lj)} lojas"
+            links = loja_links(r["ads"])
+            r["lojas"] = [dict(l, links=links.get(l["host"], []),
+                               link=(links.get(l["host"]) or [{"url": None}])[0]["url"]) for l in lj]
+            allx = [x for l in r["lojas"] for x in (l.get("links") or [])]
+            if allx:
+                r["link"] = max(allx, key=lambda x: (x["n"], x["type"] == "página de produto", -len(x["url"])))["url"]
+            r.pop("hist_ids", None)
+        hist = [{"date": r["run_at"][:10], "total": r["total_reported"]} for r in S["daily"]]
+        N.update({"date": S["cur"]["run_at"][:10], "sweeps": len(S["daily"]), "sample": S["cur"]["n_ads"],
+                  "total": S["cur"]["total_reported"],
+                  "total_prev": S["prev"]["total_reported"] if S["prev"] else None,
+                  "history": hist, "products": len(rows), "scaling": sum(1 for r in rows if r["scale"]),
+                  "_rows": rows})
+        M["niches"].append(N)
+        rows_all += rows
+    return M, rows_all
+
+
+def market_summary(M, rows_all, profiles):
+    """Por nicho×país: lojas, % de anúncios de lojas dropshipping, principais lojas e produtos."""
+    for N in M["niches"]:
+        rows = N.pop("_rows", None)
+        if rows is None:
+            continue
+        per_host = defaultdict(int)
+        for r in rows:
+            for l in r["lojas"]:
+                per_host[l["host"]] += l["active"]
+        n_ads = sum(per_host.values()) or 1
+        drop = sum(n for h, n in per_host.items() if (profiles.get(h) or {}).get("profile") == "dropshipping")
+        N["hosts"] = len(per_host)
+        N["drop_hosts"] = sum(1 for h in per_host if (profiles.get(h) or {}).get("profile") == "dropshipping")
+        N["drop_pct"] = round(100 * drop / n_ads)
+        N["top_hosts"] = [{"host": h, "ads": n} for h, n in sorted(per_host.items(), key=lambda x: -x[1])[:5]]
+        N["top_products"] = [{"name": r["name"], "active": r["active"], "cover": r["cover"], "key": r["key"],
+                              "scale": bool(r["scale"])}
+                             for r in sorted(rows, key=lambda r: (-(r["scale"] is not None), -r["active"]))[:3]]
+
+
 def cmd_painel(con, a):
     """Gera a planilha interativa (site estático: index.html + capas) para o GitHub Pages.
     Cada segmento (Fixora, Europa...) tem suas próprias lojas, produtos, evolução e sugestões."""
@@ -1590,6 +1843,9 @@ def cmd_painel(con, a):
     segs = segments(con)
     data = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "segments": []}
     covers = set()
+    mpath = os.path.join(a.data_dir, "mercado.db")
+    mcon = db_open(a.data_dir, "mercado.db") if os.path.exists(mpath) else None
+    market_rows = {}         # segmento → produtos das buscas de mercado (arquivo separado, carregado sob demanda)
     for sg in segs:
         D = {"id": sg["id"], "nome": sg["nome"], "paises": sg["paises"], "stores": [], "products": []}
         for st in stores_of(con, sg["id"], segs):
@@ -1634,15 +1890,25 @@ def cmd_painel(con, a):
         for r in D["products"] + D["all"]:
             r.pop("hist_ids", None)
         D["suggestions"] = compute_suggestions(con, 10, sg["id"])
+        if mcon:
+            D["market"], market_rows[sg["id"]] = market_state(mcon, sg)
+            for r in market_rows[sg["id"]]:
+                covers.update(x for x in [r["cover"]] + [ad["cover"] for ad in r["ads"]] if x)
         for x in D["suggestions"]:
             covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
         data["segments"].append(D)
     # perfil de cada site (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...) com os motivos
+    mrows = [r for rows in market_rows.values() for r in rows]
     shared = {l["host"] for D in data["segments"] for r in D["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
-    profiles = host_profiles(con, shared)
+    shared |= {l["host"] for r in mrows if len(r["lojas"]) > 1 for l in r["lojas"]}
+    profiles = host_profiles([con] + ([mcon] if mcon else []), shared)
     hosts_used = {l["host"] for D in data["segments"] for r in D["products"] + D["all"] for l in r["lojas"]}
     hosts_used |= {x["host"] for D in data["segments"] for x in D["suggestions"]}
+    hosts_used |= {l["host"] for r in mrows for l in r["lojas"]}
     data["profiles"] = {h: profiles[h] for h in hosts_used if h in profiles}
+    for D in data["segments"]:            # resumo de cada nicho (precisa dos perfis das lojas)
+        if D.get("market"):
+            market_summary(D["market"], market_rows[D["id"]], profiles)
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     os.makedirs(a.out, exist_ok=True)
@@ -1652,6 +1918,10 @@ def cmd_painel(con, a):
         shutil.copyfile(c, dst)
     tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "painel_template.html"),
                encoding="utf-8").read()
+    for sid, rows in market_rows.items():     # produtos do mercado: um arquivo por segmento
+        if rows:
+            json.dump({"products": rows}, open(os.path.join(a.out, f"mercado-{sid}.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, separators=(",", ":"))
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     open(os.path.join(a.out, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*__DATA__*/null", payload))
     open(os.path.join(a.out, ".nojekyll"), "w").close()
@@ -1718,6 +1988,16 @@ def main():
     sp.add_argument("--no-covers", action="store_true", help="não baixar imagens de capa")
     scraping_opts(sp)
 
+    sp = sub.add_parser("mercado", help="varredura de mercado por segmento (mercado.json)")
+    sp.add_argument("--file", default="mercado.json")
+    sp.add_argument("--sync-only", action="store_true", help="só registra os nichos (não gasta créditos)")
+    sp.add_argument("--now", help="varre agora este segmento (id) ou 'todos', sem esperar o intervalo")
+    sp.add_argument("--keep-days", type=int, default=120, help="dias de histórico do mercado (padrão 120)")
+    sp.add_argument("--as-of", help=argparse.SUPPRESS)
+    sp.add_argument("--covers-dir", default=os.environ.get("ADS_COVERS_DIR", "criativos"))
+    sp.add_argument("--no-covers", action="store_true")
+    scraping_opts(sp)
+
     sp = sub.add_parser("report")
     sp.add_argument("--store", action="append", default=[])
     sp.add_argument("--out", help="arquivo .md (padrão: imprime na tela)")
@@ -1727,7 +2007,7 @@ def main():
 
     a = p.parse_args()
     con = db_open(a.data_dir)
-    {"add": cmd_add, "resolve": cmd_resolve, "list": cmd_list, "sync": cmd_sync, "rekey": cmd_rekey, "painel": cmd_painel, "suggest": cmd_suggest, "remove": cmd_remove,
+    {"add": cmd_add, "resolve": cmd_resolve, "list": cmd_list, "sync": cmd_sync, "rekey": cmd_rekey, "painel": cmd_painel, "mercado": cmd_mercado, "suggest": cmd_suggest, "remove": cmd_remove,
      "run": cmd_run, "report": cmd_report}[a.cmd](con, a)
 
 

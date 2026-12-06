@@ -197,6 +197,43 @@
   .store .cc { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
   .store.pending { opacity: .7; border-style: dashed; }
   [hidden] { display: none !important; }
+  /* aba Mercado */
+  .mk-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+  .mk-head .hint { margin: 0; flex: 1 1 420px; }
+  .mk-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .mk-ctl .lbl { color: var(--muted); font-size: 12.5px; }
+  .mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; }
+  .mx th, .mx td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  .mx th:first-child, .mx td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+  .mx thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: var(--surface-2); }
+  .mx thead th:first-child { background: var(--surface-2); }
+  .mx tr:last-child td { border-bottom: 0; }
+  .mx .nn { font-weight: 600; white-space: normal; min-width: 160px; }
+  .mx .tt { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  .mx .own { font-size: 10.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+  .cell { font: inherit; border: 0; cursor: pointer; border-radius: 8px; padding: 6px 8px; min-width: 76px; text-align: right;
+          color: var(--text); background: color-mix(in srgb, var(--accent) calc(var(--v) * 34%), transparent); }
+  .cell:hover { outline: 2px solid var(--accent); }
+  .cell .v { font-weight: 700; font-variant-numeric: tabular-nums; display: block; }
+  .cell .d { font-size: 11.5px; font-weight: 600; display: block; }
+  .cell .d.up { color: var(--up); } .cell .d.down { color: var(--down); } .cell .d.flat { color: var(--muted); }
+  .cell.pend { background: none; color: var(--muted); font-size: 12px; cursor: default; }
+  .mx .hosts { text-align: left; white-space: normal; font-size: 12.5px; color: var(--muted); min-width: 200px; }
+  .mk-back { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 12px;
+             background: var(--accent-soft); border-radius: 10px; font-size: 13px; }
+  .mk-back .btn { padding: 3px 10px; }
+  #nicheDlg .f { gap: 14px; }
+  .nstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .nstats div { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .nstats b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .nstats span { color: var(--muted); font-size: 12px; }
+  .nlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .nlist li { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+  .nlist .h { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nprods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .nprods div { font-size: 12px; line-height: 1.35; }
+  .nprods .thumb { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 4px; }
+  .f h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
   /* gerenciar lojas/palavras-chave pela planilha (API do GitHub, token salvo só no navegador) */
   .segbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 6px; }
   .segbar .segs { margin: 0; }
@@ -230,6 +267,8 @@
   .btn:disabled { opacity: .5; cursor: default; }
   .seg-empty { margin-bottom: 16px; padding: 28px 20px; text-align: left; line-height: 1.6; }
   .seg-empty code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  .seg-empty.compact { padding: 12px 16px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .tabs { overflow-x: auto; max-width: 100%; } .tab { padding: 8px 9px; } .mx .hosts { display: none; } .mx { min-width: 0; } .mx .nn { min-width: 120px; } }
   .seg-empty pre { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
 </style>
 <script type="module">
@@ -258,6 +297,7 @@
       <button class="tab on" data-tab="produtos">Produtos anunciados <span class="n" id="n-produtos"></span></button>
       <button class="tab" data-tab="evolucao">Evolução <span class="n" id="n-evolucao"></span></button>
       <button class="tab" data-tab="sugestoes">Sugestões <span class="n" id="n-sugestoes"></span></button>
+      <button class="tab" data-tab="mercado" id="t-mercado">Mercado <span class="n" id="n-mercado"></span></button>
     </div>
     <span class="spacer"></span>
     <select id="f-store" aria-label="Loja"></select>
@@ -265,6 +305,7 @@
     <input type="search" id="f-q" placeholder="Buscar produto…" aria-label="Buscar produto">
   </div>
 
+  <div class="mk-back" id="mk-back" hidden></div>
   <section id="tab-produtos">
     <div class="panel scroll">
       <table>
@@ -286,6 +327,28 @@
       Os sinais aparecem conforme o histórico cresce (a partir da 2ª coleta).</div>
   </section>
 
+  <section id="tab-mercado" hidden>
+    <div class="mk-head">
+      <p class="hint" id="mk-info"></p>
+      <button class="btn" id="b-sweep" title="Varrer agora todos os nichos deste segmento (gasta créditos)">🔭 Varrer agora</button>
+    </div>
+    <div class="mk-ctl">
+      <span class="lbl">Ordenar e colorir por</span>
+      <select id="mk-metric" aria-label="Métrica">
+        <option value="total">Anúncios ativos na Biblioteca</option>
+        <option value="growth">Crescimento desde a varredura anterior</option>
+        <option value="drop_pct">🛒 % dos anúncios de lojas dropshipping</option>
+        <option value="scaling">🚀 Produtos escalando</option>
+        <option value="hosts">Lojas na amostra</option>
+      </select>
+      <select id="mk-view" aria-label="Visão"><option value="matrix">Visão: nichos × países</option><option value="list">Visão: lista</option></select>
+      <select id="mk-cc" aria-label="País"></select>
+    </div>
+    <div class="panel scroll"><div id="mk-body"></div></div>
+    <p class="hint" style="margin-top:10px">Clique num nicho para ver as principais lojas e produtos. A amostra de cada busca são os
+      anúncios de maior impressão; "anúncios ativos na Biblioteca" é o total informado pela Biblioteca da Meta para o termo no país.</p>
+  </section>
+
   <section id="tab-sugestoes" hidden>
     <p class="hint">Lojas encontradas nas <b>buscas por palavra-chave</b> que ainda não são monitoradas, ordenadas por sinais
       de escala: produtos escalando, crescimento de anúncios, presença em várias palavras-chave e volume na amostra.
@@ -297,6 +360,10 @@
 </div>
 
 <div id="pop" role="tooltip"></div>
+<dialog id="nicheDlg" class="form" style="width:min(640px, calc(100vw - 32px))">
+  <div class="f" id="niche-body"></div>
+</dialog>
+
 <dialog id="addDlg" class="form">
   <form class="f" id="addForm" method="dialog">
     <h2>Adicionar em <span class="segname"></span></h2>
@@ -381,9 +448,12 @@ function useSeg(id, push) {
   if (push) { try { history.replaceState(null, "", "#" + seg.id); localStorage.setItem("seg", seg.id); } catch (e) {} }
   $("#segs").innerHTML = SEGS.length > 1 ? SEGS.map(x => `<button class="seg ${x.id === segId ? "on" : ""}" role="tab" aria-selected="${x.id === segId}" data-seg="${esc(x.id)}">${esc(x.nome)}${x.products.length ? `<span class="n">${(x.all || x.products).length}</span>` : ""}</button>`).join("") : "";
   document.title = `Monitor de anúncios · ${seg.nome}`;
-  header(); if (seg.stores.some(s => !s.pending)) render();
+  if (state.tab === "mercado" && !seg.market) state.tab = "produtos";
+  if (!seg.stores.some(s => !s.pending) && seg.market) state.tab = "mercado";   // segmento só com mercado
+  state.mkcc = "";
+  header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { tab: "produtos", store: "", perfil: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -411,10 +481,15 @@ function header() {
   $("#sub").textContent = done.length ? `Atualizado com a coleta de ${br(last)} · amostra dos anúncios de maior impressão de cada loja e palavra-chave`
     : DATA.stores.length ? "Aguardando a primeira coleta deste segmento" : "";
   $("#seg-empty").hidden = DATA.stores.length > 0;
-  $("#seg-empty").innerHTML = DATA.stores.length ? "" : segEmpty(seg);
+  $("#seg-empty").innerHTML = DATA.stores.length ? "" : seg.market
+    ? `Este segmento ainda não tem lojas nem palavras-chave monitoradas diariamente (use <b>＋ Adicionar</b>). O estudo de mercado está na aba <b>Mercado</b>.`
+    : segEmpty(seg);
+  $("#seg-empty").classList.toggle("compact", !!seg.market);
   $("#b-run").hidden = !DATA.stores.length;
-  $("#mainbar").hidden = !done.length;
-  ["produtos", "evolucao", "sugestoes"].forEach(t => { if (!done.length) $("#tab-" + t).hidden = true; });
+  const M = seg.market;
+  $("#mainbar").hidden = !done.length && !M;
+  $("#t-mercado").hidden = !M;
+  ["produtos", "evolucao", "sugestoes", "mercado"].forEach(t => { if (!done.length && !M) $("#tab-" + t).hidden = true; });
   document.querySelectorAll(".segname").forEach(e => e.textContent = seg.nome);
   $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""}"><button class="rm" data-rm="${esc(s.name)}" title="Parar de monitorar" aria-label="Parar de monitorar ${esc(s.name)}">×</button><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
     ${s.kind === "keyword" ? `<span class="q">palavra-chave: “${esc(s.query)}”</span><br>` : ""}
@@ -425,9 +500,11 @@ function header() {
   const used = new Set(Object.values(DATA.profiles || {}).map(x => x.profile));
   $("#f-prof").innerHTML = `<option value="">Todos os perfis</option>` + Object.entries(DATA.profile_names || {})
     .filter(([k]) => used.has(k)).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join("");
+  const mk = M ? M.niches.filter(n => !n.pending) : [];
   $("#f-store").innerHTML = `<option value="">Todas as lojas e palavras-chave</option>` +
     (lojas.length ? `<optgroup label="Lojas">${lojas.map(opt).join("")}</optgroup>` : "") +
-    (kws.length ? `<optgroup label="Palavras-chave">${kws.map(opt).join("")}</optgroup>` : "");
+    (kws.length ? `<optgroup label="Palavras-chave">${kws.map(opt).join("")}</optgroup>` : "") +
+    (mk.length ? `<optgroup label="Mercado">${mk.map(n => `<option value="${esc(n.store)}">📊 ${esc(n.niche)}${(M.countries || []).length > 1 ? " · " + esc(n.cc) : ""}</option>`).join("")}</optgroup>` : "");
 }
 
 // etiquetas 🔁 📄 ⏳ (detalhe ao passar o mouse ou tocar)
@@ -675,8 +752,19 @@ function render() {
   $("#tab-sugestoes").hidden = state.tab !== "sugestoes";
   $("#tab-produtos").hidden = state.tab !== "produtos";
   $("#tab-evolucao").hidden = state.tab !== "evolucao";
+  $("#tab-mercado").hidden = state.tab !== "mercado";
+  const M = curSeg().market;
+  $("#n-mercado").textContent = M ? new Set(M.niches.map(n => n.niche)).size : "";
   document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
-  if (state.tab === "produtos") renderTable(); else if (state.tab === "evolucao") renderEvolucao(); else renderSugestoes();
+  // nicho do mercado selecionado: faixa para voltar ao Mercado
+  const mn = M && M.niches.find(n => n.store === state.store);
+  $("#mk-back").hidden = !(mn && state.tab !== "mercado");
+  if (mn) $("#mk-back").innerHTML = `📊 Mercado › <b>${esc(mn.niche)}</b>${(M.countries || []).length > 1 ? ` · ${flag(mn.cc)} ${esc(mn.cc)}` : ""} · “${esc(mn.term)}”
+    <button class="btn ghost" data-backmk>← Voltar ao Mercado</button>`;
+  $(".bar .spacer").hidden = state.tab === "mercado";
+  ["#f-store", "#f-prof", "#f-q"].forEach(x => $(x).hidden = state.tab === "mercado");
+  if (state.tab === "produtos") renderTable(); else if (state.tab === "evolucao") renderEvolucao();
+  else if (state.tab === "mercado") renderMercado(); else renderSugestoes();
 }
 
 const pop = $("#pop"); let popFor = null, popTimer = null, popAt = 0, lastTouch = 0;
@@ -786,9 +874,152 @@ document.addEventListener("click", (ev) => {
   else if (t.id === "m-close") { $("#modal").close(); }
 });
 $("#modal").addEventListener("click", (ev) => { if (ev.target === $("#modal")) $("#modal").close(); });
-$("#f-store").addEventListener("change", (ev) => { state.store = ev.target.value; render(); });
+$("#f-store").addEventListener("change", async (ev) => {
+  const v = ev.target.value, seg = curSeg();
+  if (seg.market && seg.market.niches.some(n => n.store === v)) { try { await ensureMarket(seg); } catch (e) { alert(e.message); } }
+  state.store = v; render();
+});
 $("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value; render(); });
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
+
+// ---------- aba Mercado ----------
+const kfmt = (n) => n == null ? "—" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " mi" : n >= 1e4 ? Math.round(n / 1e3) + " mil"
+  : n >= 1e3 ? (n / 1e3).toFixed(1).replace(".", ",") + " mil" : String(n);
+const growth = (n) => n.total != null && n.total_prev ? (n.total - n.total_prev) / n.total_prev * 100 : null;
+const MK = {
+  total: { v: n => n.total, fmt: n => kfmt(n.total) },
+  growth: { v: n => growth(n), fmt: n => growth(n) == null ? "—" : (growth(n) > 0 ? "+" : "") + growth(n).toFixed(0) + "%" },
+  drop_pct: { v: n => n.drop_pct, fmt: n => n.drop_pct == null ? "—" : n.drop_pct + "%" },
+  scaling: { v: n => n.scaling, fmt: n => n.scaling == null ? "—" : String(n.scaling) },
+  hosts: { v: n => n.hosts, fmt: n => n.hosts == null ? "—" : String(n.hosts) },
+};
+const libSearch = (n) => "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=" + encodeURIComponent(n.cc) +
+  "&q=" + encodeURIComponent(n.term) + "&search_type=keyword_unordered&media_type=all";
+function deltaLine(n) {
+  const g = growth(n);
+  if (g == null) return n.sweeps > 1 ? `<span class="d flat">=</span>` : `<span class="d flat">1ª varredura</span>`;
+  const cls = g > 0.5 ? "up" : g < -0.5 ? "down" : "flat";
+  return `<span class="d ${cls}">${g > 0.5 ? "▲ +" : g < -0.5 ? "▼ " : ""}${Math.abs(g) < 0.5 ? "=" : g.toFixed(0) + "%"}</span>`;
+}
+function renderMercado() {
+  const seg = curSeg(), M = seg.market, multi = (M.countries || []).length > 1;
+  const pend = M.niches.filter(n => n.pending).length, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);
+  $("#mk-info").innerHTML = `Varredura a cada <b>${M.interval} dias</b> · ` +
+    (M.last ? `última: <b>${br(M.last)}</b> · próxima: <b>${br(M.next)}</b>` : `<b>primeira varredura na próxima coleta diária</b>`) +
+    ` · ${M.sample_first} anúncios na 1ª varredura de cada nicho, depois ${M.sample}` +
+    (pend && M.last ? ` · ${pend} busca${pend > 1 ? "s" : ""} nova${pend > 1 ? "s" : ""} entra${pend > 1 ? "m" : ""} na próxima varredura` : "");
+  $("#b-sweep").title = `Varrer agora os ${M.niches.length} nichos deste segmento (~${est} créditos)`;
+  $("#mk-metric").value = state.mkmetric;
+  const view = multi ? (state.mkview || "matrix") : "list";
+  $("#mk-view").hidden = !multi; $("#mk-view").value = view;
+  $("#mk-cc").hidden = !multi || view === "matrix";
+  $("#mk-cc").innerHTML = `<option value="">Todos os países</option>` + (M.countries || []).map(c => `<option value="${c}" ${state.mkcc === c ? "selected" : ""}>${flag(c)} ${c}</option>`).join("");
+  const met = MK[state.mkmetric], done = M.niches.filter(n => !n.pending);
+  const vals = done.map(n => met.v(n)).filter(v => v != null);
+  const hi = Math.max(...vals, 0), lo = state.mkmetric === "growth" ? Math.min(...vals, 0) : 0;
+  const shade = (n) => { const v = met.v(n); return v == null || hi === lo ? 0 : Math.max(0, (v - lo) / (hi - lo)); };
+  const cell = (n) => !n ? `<span class="cell pend">—</span>` : n.pending ? `<span class="cell pend" title="Entra na próxima varredura">aguardando</span>`
+    : `<button class="cell" data-niche="${esc(n.store)}" style="--v:${shade(n).toFixed(2)}" title="${esc(n.niche)} · ${esc(n.cc)} · “${esc(n.term)}”">
+        <span class="v">${met.fmt(n)}</span>${state.mkmetric === "total" ? deltaLine(n) : ""}</button>`;
+  const nameCell = (n, withTerm) => `<td class="nn">${esc(n.niche)}${n.base ? "" : `<span class="own" title="Nicho próprio deste segmento">próprio</span>`}${withTerm ? `<span class="tt">“${esc(n.term)}”${multi ? ` · ${flag(n.cc)} ${esc(n.cc)}` : ""}</span>` : ""}</td>`;
+  if (view === "matrix") {
+    const niches = [...new Map(M.niches.map(n => [n.niche, n])).keys()];
+    const at = (niche, cc) => M.niches.find(n => n.niche === niche && n.cc === cc);
+    const score = (niche) => { const xs = M.countries.map(c => at(niche, c)).filter(n => n && !n.pending).map(n => met.v(n)).filter(v => v != null);
+      return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : -Infinity; };
+    niches.sort((a, b) => score(b) - score(a));
+    $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${M.countries.map(c => `<th>${flag(c)} ${c}</th>`).join("")}</tr></thead><tbody>` +
+      niches.map(ni => { const any = M.niches.find(n => n.niche === ni);
+        return `<tr>${nameCell(any, false)}${M.countries.map(c => `<td>${cell(at(ni, c))}</td>`).join("")}</tr>`; }).join("") + `</tbody></table>`;
+  } else {
+    const rows = M.niches.filter(n => !state.mkcc || n.cc === state.mkcc)
+      .sort((a, b) => (met.v(b) ?? -Infinity) - (met.v(a) ?? -Infinity) || (a.ord - b.ord));
+    $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th><th>Anúncios ativos na Biblioteca</th><th>Lojas na amostra</th>
+      <th>🛒 Dropshipping</th><th>🚀 Escalando</th><th class="hosts">Principais lojas</th></tr></thead><tbody>` +
+      rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="5" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
+        : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shade(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span>${deltaLine(n)}</button></td>
+          <td>${n.hosts}</td><td>${n.drop_pct}%</td><td>${n.scaling}</td>
+          <td class="hosts">${n.top_hosts.slice(0, 3).map(h => `${(profOf(h.host) || {}).icon || ""} ${esc(h.host)} (${h.ads})`).join(" · ")}</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+}
+function tchart(hist) {          // total de anúncios ativos na Biblioteca por varredura
+  if (hist.length < 2) return `<p class="hint">O gráfico de evolução aparece a partir da 2ª varredura.</p>`;
+  const W = 560, H = 120, L = 52, R = 12, T = 10, B = 22, n = hist.length;
+  const vs = hist.map(h => h.total || 0), max = Math.max(...vs) * 1.1, min = Math.min(...vs) * 0.9;
+  const x = (i) => L + i * (W - L - R) / (n - 1), y = (v) => T + (H - T - B) * (1 - (v - min) / ((max - min) || 1));
+  let g = [min, (min + max) / 2, max].map(v => `<line class="grid-line" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${kfmt(Math.round(v))}</text>`).join("");
+  for (let i = 1; i < n; i++) g += `<line x1="${x(i - 1)}" y1="${y(vs[i - 1])}" x2="${x(i)}" y2="${y(vs[i])}" stroke="${vs[i] > vs[i - 1] ? "var(--up)" : vs[i] < vs[i - 1] ? "var(--down)" : "var(--muted)"}" stroke-width="2.2"/>`;
+  g += hist.map((h, i) => `<circle cx="${x(i)}" cy="${y(vs[i])}" r="3.2" fill="var(--surface)" stroke="var(--text)" stroke-width="1.4"><title>${br(h.date)}: ${(h.total || 0).toLocaleString("pt-BR")}</title></circle>`).join("");
+  g += `<text class="axis" x="${L}" y="${H - 4}">${brs(hist[0].date)}</text><text class="axis" x="${W - R}" y="${H - 4}" text-anchor="end">${brs(hist[n - 1].date)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução do total de anúncios">${g}</svg>`;
+}
+function openNiche(store) {
+  const M = curSeg().market, n = M.niches.find(x => x.store === store);
+  if (!n) return;
+  const multi = (M.countries || []).length > 1, g = growth(n);
+  $("#niche-body").innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2>${esc(n.niche)}${multi ? ` · ${flag(n.cc)} ${esc(n.cc)}` : ""}</h2><p>Busca: “${esc(n.term)}” · ${n.sweeps} varredura${n.sweeps > 1 ? "s" : ""} · última em ${br(n.date)}</p></div>
+      <button class="btn ghost" data-close aria-label="Fechar">×</button></div>
+    <div class="nstats">
+      <div><b>${kfmt(n.total)}</b><span>anúncios ativos na Biblioteca${g != null ? ` · <span style="color:var(${g >= 0 ? "--up" : "--down"})">${g >= 0 ? "+" : ""}${g.toFixed(0)}%</span>` : ""}</span></div>
+      <div><b>${n.hosts}</b><span>lojas na amostra de ${n.sample}</span></div>
+      <div><b>${n.drop_pct}%</b><span>🛒 dos anúncios são de lojas dropshipping (${n.drop_hosts} lojas)</span></div>
+      <div><b>${n.scaling}</b><span>🚀 produtos escalando de ${n.products}</span></div>
+    </div>
+    ${tchart(n.history)}
+    <h3>Principais lojas na amostra</h3>
+    <ul class="nlist">${n.top_hosts.map(h => { const pr = profOf(h.host);
+      return `<li><span class="h">${pr ? `<button class="prof has-tip" data-tip="${esc(pr.icon + " " + pr.label + (pr.reasons.length ? "\n• " + pr.reasons.join("\n• ") : ""))}">${pr.icon}</button>` : ""}<a href="https://${esc(h.host)}" target="_blank" rel="noopener noreferrer">${esc(h.host)}</a></span><span>${h.ads} anúncio${h.ads > 1 ? "s" : ""}</span></li>`; }).join("")}</ul>
+    <h3>Produtos em destaque</h3>
+    <div class="nprods">${n.top_products.map(p => `<div>${thumb(p.cover)}<b>${esc(p.name)}</b><br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.scale ? " · 🚀" : ""}</div>`).join("")}</div>
+    <div class="acts">
+      <a class="btn ghost" href="${libSearch(n)}" target="_blank" rel="noopener noreferrer">Abrir na Biblioteca ↗</a>
+      <button class="btn solid" data-nprod="${esc(n.store)}">Ver os ${n.products} produtos</button>
+    </div>`;
+  $("#nicheDlg").showModal();
+}
+const loadedMk = new Set();
+async function ensureMarket(seg) {
+  if (!seg.market || loadedMk.has(seg.id)) return;
+  const r = await fetch(seg.market.file, { cache: "no-cache" });
+  if (!r.ok) throw new Error("não consegui carregar " + seg.market.file);
+  const { products } = await r.json();
+  products.forEach(p => { p.kind = "keyword"; p.market = true; p.keywords = []; });
+  seg.products.push(...products);
+  loadedMk.add(seg.id);
+}
+async function showMarketProducts(store) {
+  const seg = curSeg();
+  $("#nicheDlg").open && $("#nicheDlg").close();
+  try { await ensureMarket(seg); } catch (e) { alert(e.message + ". Recarregue a página."); return; }
+  if (seg.id !== curSeg().id) return;
+  state.store = store; state.tab = "produtos"; $("#f-store").value = store; render();
+  window.scrollTo({ top: $("#mainbar").offsetTop - 8, behavior: "smooth" });
+}
+$("#mk-metric").addEventListener("change", (ev) => { state.mkmetric = ev.target.value; renderMercado(); });
+$("#mk-view").addEventListener("change", (ev) => { state.mkview = ev.target.value; renderMercado(); });
+$("#mk-cc").addEventListener("change", (ev) => { state.mkcc = ev.target.value; renderMercado(); });
+document.addEventListener("click", (ev) => {
+  const c = ev.target.closest("[data-niche]"); if (c) { openNiche(c.dataset.niche); return; }
+  const p = ev.target.closest("[data-nprod]"); if (p) { showMarketProducts(p.dataset.nprod); return; }
+  if (ev.target.closest("[data-backmk]")) { state.store = ""; $("#f-store").value = ""; state.tab = "mercado"; render(); }
+  const x = ev.target.closest("#nicheDlg [data-close]"); if (x) $("#nicheDlg").close();
+});
+$("#nicheDlg").addEventListener("click", (ev) => { if (ev.target === $("#nicheDlg")) $("#nicheDlg").close(); });
+$("#b-sweep").addEventListener("click", async () => {
+  if (needToken()) return;
+  const seg = curSeg(), M = seg.market, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);
+  const nNew = M.niches.filter(n => n.pending).length;
+  if (!confirm(`Varrer agora o mercado de ${seg.nome}?\n\n${M.niches.length} buscas (${nNew} com ${M.sample_first} anúncios, ${M.niches.length - nNew} com ${M.sample}) · cerca de ${est} créditos.\nA próxima varredura automática passa a contar ${M.interval} dias a partir de hoje.\nA planilha se atualiza sozinha quando terminar (pode levar 30–60 min).`)) return;
+  const b = $("#b-sweep"); b.disabled = true;
+  try {
+    await GH.api("/actions/workflows/monitor.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mercado: seg.id } }) });
+    b.textContent = "🔭 Varredura iniciada ✓";
+    if (confirm("Varredura iniciada. Quer abrir o andamento no GitHub?")) window.open(`https://github.com/${GH.repo()}/actions/workflows/monitor.yml`, "_blank", "noopener");
+  } catch (e) { alert("Não iniciou: " + e.message); }
+  setTimeout(() => { b.disabled = false; b.textContent = "🔭 Varrer agora"; }, 8000);
+});
 
 // ---------- gerenciar lojas pela planilha (API do GitHub) ----------
 const GH = {
