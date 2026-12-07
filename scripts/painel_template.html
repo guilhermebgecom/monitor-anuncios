@@ -159,6 +159,14 @@
   .sug .prods { display: flex; gap: 8px; margin-bottom: 8px; }
   .sug .prods .thumb { width: 64px; height: 64px; }
   .sug .pl { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .mk-h { margin: 26px 0 4px; font-size: 17px; }
+  .chip-s { display: inline-block; font-size: 11.5px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin: 0 3px 3px 0; }
+  .cprods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .cprods button { display: flex; gap: 8px; align-items: center; text-align: left; font: inherit; font-size: 12px; color: var(--text);
+                   background: none; border: 1px solid var(--border); border-radius: 8px; padding: 5px; cursor: pointer; min-width: 0; }
+  .cprods button:hover { border-color: var(--accent); }
+  .cprods button span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .cprods .thumb { width: 44px; height: 44px; flex: none; }
   .sug .pl b { color: var(--text); font-weight: 600; }
   .sug .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .sug .first { color: var(--muted); font-size: 12px; padding: 8px 0 4px; }
@@ -354,7 +362,7 @@
       <select id="mk-metric" aria-label="Métrica">
         <option value="total">Anúncios ativos na Biblioteca</option>
         <option value="growth">Crescimento desde a varredura anterior</option>
-        <option value="drop_pct">🛒 % dos anúncios de lojas dropshipping</option>
+        <option value="drop_pct">🛒 % dos anúncios de lojas dropshipping (sinais fortes)</option>
         <option value="scaling">🚀 Produtos escalando</option>
         <option value="hosts">Lojas na amostra</option>
       </select>
@@ -364,6 +372,13 @@
     <div class="panel scroll"><div id="mk-body"></div></div>
     <p class="hint" style="margin-top:10px">Clique num nicho para ver as principais lojas e produtos. A amostra de cada busca são os
       anúncios de maior impressão; "anúncios ativos na Biblioteca" é o total informado pela Biblioteca da Meta para o termo no país.</p>
+    <div id="mk-cands-wrap" hidden>
+      <h3 class="mk-h">🎯 Lojas candidatas ao monitor</h3>
+      <p class="hint">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
+        aparecem em 3+ buscas (testam vários produtos) ou têm produto escalado (3+ anúncios rodando há 30+ dias).
+        <b>＋ Monitorar</b> adiciona a loja à coleta diária deste segmento.</p>
+      <div class="grid sgrid" id="mk-cands"></div>
+    </div>
   </section>
 
   <section id="tab-sugestoes" hidden>
@@ -952,7 +967,29 @@ function deltaLine(n) {
   const cls = g > 0.5 ? "up" : g < -0.5 ? "down" : "flat";
   return `<span class="d ${cls}">${g > 0.5 ? "▲ +" : g < -0.5 ? "▼ " : ""}${Math.abs(g) < 0.5 ? "=" : g.toFixed(0) + "%"}</span>`;
 }
-function renderMercado() {
+function renderMercado() { renderMercadoBody(); renderCands(); }
+// lojas candidatas ao monitor diário, achadas nas buscas do mercado
+function renderCands() {
+  const M = curSeg().market, C = (M && M.candidates) || [];
+  $("#mk-cands-wrap").hidden = !C.length;
+  const multi = (M && (M.countries || []).length > 1);
+  $("#mk-cands").innerHTML = C.map((c, i) => {
+    const pr = profOf(c.host);
+    return `<div class="card sug">
+      <span class="rk">#${i + 1}</span>
+      ${profIcons({ lojas: [{ host: c.host }] })}<a class="host" href="https://${esc(c.host)}" target="_blank" rel="noopener noreferrer">${esc(c.host)}</a>
+      <div class="kws">${c.ads} anúncio${c.ads > 1 ? "s" : ""} na amostra · ${c.n_searches} busca${c.n_searches > 1 ? "s" : ""}</div>
+      <div class="also" style="margin:0 0 8px">${c.searches.map(x => `<span class="chip-s">${esc(x.niche || "")}${multi ? ` · ${flag(x.cc)} ${esc(x.cc)}` : ""}</span>`).join("")}</div>
+      <ul>${c.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="cprods">${c.products.map(p => `<button data-cprod="${esc(p.store)}|${esc(p.key)}" title="Ver os anúncios">${thumb(p.cover)}<span><b>${esc(p.name)}</b><br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.oldest != null ? ` · ${p.oldest} dias` : ""}</span></button>`).join("")}</div>
+      <div class="actions">
+        <button class="btn solid" data-cand="${esc(c.host)}" data-cc="${esc(c.cc || "")}">＋ Monitorar</button>
+        <a class="btn" href="https://${esc(c.host)}" target="_blank" rel="noopener noreferrer">Abrir loja ↗</a>
+      </div>
+    </div>`;
+  }).join("");
+}
+function renderMercadoBody() {
   const seg = curSeg(), M = seg.market, multi = (M.countries || []).length > 1;
   const pend = M.niches.filter(n => n.pending).length, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);
   $("#mk-info").innerHTML = `Varredura toda <b>${esc(M.weekday)}</b> · ` +
@@ -1015,12 +1052,12 @@ function openNiche(store) {
     <div class="nstats">
       <div><b>${kfmt(n.total)}</b><span>anúncios ativos na Biblioteca${g != null ? ` · <span style="color:var(${g >= 0 ? "--up" : "--down"})">${g >= 0 ? "+" : ""}${g.toFixed(0)}%</span>` : ""}</span></div>
       <div><b>${n.hosts}</b><span>lojas na amostra de ${n.sample}</span></div>
-      <div><b>${n.drop_pct}%</b><span>🛒 dos anúncios são de lojas dropshipping (${n.drop_hosts} lojas)</span></div>
+      <div><b>${n.drop_pct}%</b><span>🛒 dos anúncios são de lojas dropshipping com sinais fortes (${n.drop_hosts} lojas)</span></div>
       <div><b>${n.scaling}</b><span>🚀 produtos escalando de ${n.products}</span></div>
     </div>
     ${tchart(n.history)}
     <h3>Principais lojas dropshipping na amostra</h3>
-    ${n.top_hosts.length ? "" : `<p style="color:var(--muted);font-size:13px">Nenhuma loja com o perfil 🛒 Dropshipping nesta amostra.</p>`}
+    ${n.top_hosts.length ? "" : `<p style="color:var(--muted);font-size:13px">Nenhuma loja 🛒 dropshipping com sinais fortes nesta amostra.</p>`}
     <ul class="nlist">${n.top_hosts.map(h => { const pr = profOf(h.host);
       return `<li><span class="h">${pr ? `<button class="prof has-tip" data-tip="${esc(pr.icon + " " + pr.label + (pr.reasons.length ? "\n• " + pr.reasons.join("\n• ") : ""))}">${pr.icon}</button>` : ""}<a href="https://${esc(h.host)}" target="_blank" rel="noopener noreferrer">${esc(h.host)}</a></span><span>${h.ads} anúncio${h.ads > 1 ? "s" : ""}</span></li>`; }).join("")}</ul>
     <h3>Produtos em destaque</h3>
@@ -1057,6 +1094,12 @@ document.addEventListener("click", (ev) => {
   const c = ev.target.closest("[data-niche]"); if (c) { openNiche(c.dataset.niche); return; }
   const p = ev.target.closest("[data-nprod]"); if (p) { showMarketProducts(p.dataset.nprod); return; }
   const w = ev.target.closest("[data-nsweep]"); if (w) { sweepOne(w, w.dataset.nsweep); return; }
+  const cp = ev.target.closest("[data-cprod]");
+  if (cp) { (async () => { const seg = curSeg();
+      try { await ensureMarket(seg); } catch (e) { alert(e.message + ". Recarregue a página."); return; }
+      const v = cp.dataset.cprod, i = v.lastIndexOf("|"), pr = findProd(v.slice(0, i), v.slice(i + 1)); if (!pr) return;
+      state.modal = pr; state.msort = "rank"; renderModal(); $("#modal").showModal(); })(); return; }
+  const cd = ev.target.closest("[data-cand]"); if (cd) { openAdd({ site: cd.dataset.cand, cc: cd.dataset.cc }); return; }
   if (ev.target.closest("[data-backmk]")) { state.store = ""; $("#f-store").value = ""; state.tab = "mercado"; render(); }
   const x = ev.target.closest("#nicheDlg [data-close]"); if (x) $("#nicheDlg").close();
 });
@@ -1161,14 +1204,20 @@ function syncAddForm() {
 // ("m.alessntials.com" → "Alessntials"); palavra-chave = a própria palavra ("car gadget free shipping" → "Car gadget free shipping")
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const nameFor = (kw, val) => kw ? cap(val) : cap(val.replace(/^(m|shop|store|try|go|get)\./, "").split(".")[0]);
-$("#b-add").addEventListener("click", () => {
+$("#b-add").addEventListener("click", () => openAdd());
+function openAdd(pre) {
   if (needToken()) return;
   const seg = curSeg(), ccs = seg.paises && seg.paises.length ? seg.paises : ["US", "BR", "DE", "FR", "IT", "ES", "NL", "GB"];
   $("#a-cc").innerHTML = ccs.map(c => `<option value="${c}">${flag(c)} ${c}${SEG_CCS[c] ? " · " + SEG_CCS[c] : ""}</option>`).join("");
   $("#a-cc").disabled = ccs.length === 1;
   $("#addForm").reset(); syncAddForm(); setMsg("#a-msg", "");
+  if (pre && pre.site) {                 // vindo de "＋ Monitorar" (lojas candidatas do mercado)
+    document.querySelector('input[name=tipo][value=site]').checked = true; syncAddForm();
+    $("#a-val").value = pre.site;
+    if (pre.cc && [...$("#a-cc").options].some(o => o.value === pre.cc)) $("#a-cc").value = pre.cc;
+  }
   $("#a-save").disabled = false; $("#addDlg").showModal(); $("#a-val").focus();
-});
+}
 document.querySelectorAll("input[name=tipo]").forEach(r => r.addEventListener("change", syncAddForm));
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 $("#addForm").addEventListener("submit", async (ev) => {

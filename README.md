@@ -70,6 +70,10 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 | Fixora | 12 | ~160 | ~100 |
 | **Total** | **124** | **~1.610** | **~1.000** (≈ 4.300/mês) |
 
+**Perfil 🛒 em dois níveis:** **🛒 Dropshipping (sinais fortes)** exige indícios reais (funil/advertorial, produto vendido por outras lojas, várias páginas, página de produto de loja virtual — Shopify `/products/`, Nuvemshop/Yampi `/produtos/` — botão de compra, copy de oferta). O resto sem sinais de marca/marketplace vira **🛍️ Provável dropshipping**. O "% dropshipping" e as "principais lojas" do Mercado usam só o nível forte.
+
+**🎯 Lojas candidatas ao monitor** (fim da aba Mercado): lojas 🛒 com sinais fortes, ainda não monitoradas, que aparecem em 3+ buscas ou têm produto escalado (3+ anúncios rodando há 30+ dias). **＋ Monitorar** abre o formulário de adicionar já preenchido.
+
 **Produto em várias buscas:** quando o mesmo produto aparece em outra busca do segmento (outro nicho ou, na Europa, outro país), ele ganha a linha "🧭 também em: …"; clicar abre os anúncios dele naquela busca. Liga quando há link ou anúncio em comum, ou criativo/nome quase igual na mesma loja (ex.: links traduzidos). Marketplaces, redes sociais e encurtadores (Temu, Shein, WhatsApp, fb.me...) ficam de fora, porque usam o mesmo link genérico para tudo.
 
 **Marketplaces e redes sociais ficam de fora:** produtos anunciados só por Temu, Shein, AliExpress, Amazon, Walmart, perfis do Instagram/Facebook, WhatsApp, lojas de apps e encurtadores (fb.me, bit.ly...) não aparecem na planilha das palavras-chave nem na aba Mercado (listas `NOT_STORES`, `BIG_RETAIL` e `APP_HOSTS` no `monitor.py`; inclui grandes varejistas como Target, Home Depot, IKEA, MediaMarkt, Mercado Livre e links de afiliado da Amazon). Os dados continuam no banco.

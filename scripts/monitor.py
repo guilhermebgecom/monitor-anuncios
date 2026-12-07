@@ -1527,12 +1527,15 @@ def report_store(con, st, a, csv_rows):
 
 # ---------------- sugestões de lojas (a partir das palavras-chave) ----------------
 
-NOT_STORES = ("amazon.", "walmart.", "temu.", "aliexpress.", "alibaba.", "ebay.", "etsy.", "target.com", "bestbuy.",
+NOT_STORES = ("amazon.", "link.amazon", "amzn.to", "walmart.", "temu.", "aliexpress.", "alibaba.", "ebay.", "etsy.", "target.com", "bestbuy.",
               "facebook.", "fb.me", "fb.com", "instagram.", "messenger.", "whatsapp.", "wa.me", "threads.", "youtube.",
               "youtu.be", "tiktok.", "google.", "apple.com", "apps.apple", "play.google", "linktr.ee", "bit.ly",
               "shein.", "wish.com", "costco.", "homedepot.", "lowes.", "kickstarter.", "indiegogo.", "gofundme.",
               "urlgeni.us", "tinyurl.", "rebrand.ly", "cutt.ly", "shorturl.", "lnk.to", "linkin.bio", "beacons.ai",
-              "goo.gl", "bl.ink", "short.io")
+              "goo.gl", "bl.ink", "short.io",
+              # rastreadores e redirecionamentos (não são loja)
+              "doubleclick.net", "googleadservices.", "googlesyndication.", "adobe.com", "lambda-url.",
+              "clickbank.net", "go2cloud.org", "linksynergy.", "awin1.com", "impact.com", "sjv.io")
 
 
 def is_platform_row(r):
@@ -1555,7 +1558,8 @@ def suggestion_name(host):
 # ---------------- perfil da loja (dropshipping x marca x outros) ----------------
 
 PROFILES = {
-    "dropshipping": ("🛒", "Dropshipping / venda direta"),
+    "dropshipping": ("🛒", "Dropshipping (sinais fortes)"),
+    "provavel": ("🛍️", "Provável dropshipping (sem sinais fortes)"),
     "marca": ("🏷️", "Marca / e-commerce próprio"),
     "marketplace": ("🏬", "Marketplace / grande varejo"),
     "app": ("📱", "App"),
@@ -1578,6 +1582,8 @@ OFFER_TXT = re.compile(r"\d+\s?%|\bfree shipping\b|\bbuy \d get \d\b|\bsale\b|\b
                        r"livraison gratuite|promo|soldes|sconto|spedizione gratuita|descuento|env[ií]o gratis|"
                        r"korting|frete gr[aá]tis|desconto|oferta|nur heute|today only|limited", re.I)
 PERSON = re.compile(r"^[A-Z][a-zà-ÿ]{2,}\s[A-Z][a-zà-ÿ]{2,}$")
+PRODUCT_PATH = re.compile(r"/(products|produtos|produto|product|prodotto|produkt|producto|produit)/", re.I)
+SHOP_CTA = {"SHOP_NOW", "BUY_NOW", "ORDER_NOW"}
 APP_CTA = {"INSTALL_MOBILE_APP", "INSTALL_APP", "USE_APP", "PLAY_GAME", "DOWNLOAD"}
 LEAD_CTA = {"SIGN_UP", "GET_QUOTE", "APPLY_NOW", "BOOK_TRAVEL", "BOOK_NOW", "CONTACT_US", "SUBSCRIBE",
             "GET_OFFER", "REQUEST_TIME", "MESSAGE_PAGE", "WHATSAPP_MESSAGE", "SEND_MESSAGE", "CALL_NOW"}
@@ -1591,7 +1597,7 @@ def host_profiles(con, shared_hosts=()):
     {host: {"profile", "icon", "label", "reasons": [...]}}. É uma classificação por pontos:
     os motivos ficam visíveis para o usuário julgar."""
     H = defaultdict(lambda: {"ads": 0, "funnel": 0, "offer": 0, "prodpage": 0, "pages": set(), "app": 0,
-                             "lead": 0, "info": 0, "likes": 0})
+                             "lead": 0, "info": 0, "likes": 0, "shop": 0})
     for r in (x for c in cons for x in c.execute("SELECT data_json, title, body FROM ads")):
         d = json.loads(r["data_json"] or "{}")
         s = d.get("snapshot") or {}
@@ -1603,12 +1609,13 @@ def host_profiles(con, shared_hosts=()):
         h = H[host]
         h["ads"] += 1
         h["funnel"] += any(FUNNEL_PATH.search(urlparse(l).path) for l in links)
-        h["prodpage"] += any("/products/" in urlparse(l).path for l in links)
+        h["prodpage"] += any(PRODUCT_PATH.search(urlparse(l).path) for l in links)
         txt = " ".join(filter(None, [r["title"], r["body"]]))
         h["offer"] += bool(OFFER_TXT.search(txt))
         if d.get("pageName") or s.get("pageName"):
             h["pages"].add(d.get("pageName") or s.get("pageName"))
         cta = (s.get("ctaType") or "").upper()
+        h["shop"] += cta in SHOP_CTA
         h["app"] += cta in APP_CTA or bool(APP_HOSTS.search(" ".join(links)))
         h["lead"] += cta in LEAD_CTA
         h["info"] += bool(INFO_HOSTS.search(" ".join(links))) or bool(
@@ -1658,13 +1665,25 @@ def host_profiles(con, shared_hosts=()):
                 br += 1; reasons.append(f"página com o nome da loja ({matching_pages[0]})")
             if len(pages) == 1 and host not in shared_hosts and not h["funnel"]:
                 br += 1; reasons.append("uma única página, sem funil e sem produtos em comum com outras lojas")
-            # marca só com evidência forte; todo o resto conta como dropshipping
+            # marca só com evidência forte
             if br >= 3 and br > dr:
                 prof = "marca"
             else:
-                prof = "dropshipping"
-                if dr < 3:
-                    reasons.insert(0, "sem sinais de marca, marketplace ou outro segmento (dropshipping por padrão)")
+                # força do dropshipping: além dos sinais acima, página de produto de loja virtual
+                # (Shopify /products/, Nuvemshop/Yampi /produtos/) e botão de compra. Validado na 1ª varredura
+                # de mercado: só ~8% das lojas "dropshipping por padrão" tinham sinais reais.
+                ds = dr
+                if h["prodpage"] / n >= 0.5:
+                    ds += 2; reasons.append(f"página de produto de loja virtual ({h['prodpage']} de {n})")
+                if h["shop"] / n >= 0.5:
+                    ds += 1; reasons.append(f"botão de compra ({h['shop']} de {n})")
+                if h["likes"] >= 200000:
+                    ds -= 1
+                if ds >= 4:
+                    prof = "dropshipping"
+                else:
+                    prof = "provavel"
+                    reasons.insert(0, "sem sinais fortes de dropshipping, marca, marketplace ou outro segmento")
         icon, name = PROFILES[prof]
         out[host] = {"profile": prof, "icon": icon, "label": name, "reasons": reasons}
     return out
@@ -1943,6 +1962,53 @@ def link_market(rows, niches):
         rows[i]["also"] = also
 
 
+def market_candidates(M, rows, profiles, monitored, top=24):
+    """Lojas candidatas a entrar no monitor diário, achadas nas buscas do mercado: dropshipping com sinais
+    fortes que aparecem em várias buscas (loja generalista testando produtos) ou com produto escalado
+    (3+ anúncios na amostra, rodando há 30+ dias). Lojas já monitoradas no segmento ficam de fora."""
+    niches = {n["store"]: n for n in M["niches"]}
+    H = defaultdict(lambda: {"ads": set(), "searches": {}, "products": []})
+    for r in rows:
+        for l in r.get("lojas") or []:
+            h = l["host"]
+            if is_platform_host(h) or (profiles.get(h) or {}).get("profile") != "dropshipping":
+                continue
+            if any(h == d or h.endswith("." + d) or d.endswith("." + h) for d in monitored):
+                continue
+            x = H[h]
+            x["ads"] |= {a["id"] for a in r["ads"] if a.get("loja", h) == h} or {a["id"] for a in r["ads"]}
+            N = niches.get(r["store"], {})
+            x["searches"][r["store"]] = {"niche": N.get("niche"), "cc": N.get("cc")}
+            x["products"].append(r)
+    out = []
+    for h, x in H.items():
+        scaled = [p for p in x["products"] if p["active"] >= 3 and (p.get("oldest") or 0) >= 30]
+        ns = len(x["searches"])
+        if ns < 3 and not scaled:
+            continue
+        reasons = []
+        if ns >= 3:
+            reasons.append(f"aparece em {ns} buscas (testa vários produtos)")
+        if scaled:
+            reasons.append(f"{len(scaled)} produto{'s' if len(scaled) > 1 else ''} com 3+ anúncios rodando há 30+ dias")
+        dups = sum(a.get("dup") or 1 for p in x["products"] for a in p["ads"])
+        if dups >= 2 * len(x["ads"]) and len(x["ads"]) >= 3:
+            reasons.append(f"criativos duplicados {dups}×")
+        prods = sorted({(p["store"], p["key"]): p for p in x["products"]}.values(),
+                       key=lambda p: (-(p in scaled), -p["active"]))[:4]
+        ccs = defaultdict(int)
+        for v in x["searches"].values():
+            ccs[v["cc"]] += 1
+        out.append({"host": h, "ads": len(x["ads"]), "n_searches": ns, "n_scaled": len(scaled), "reasons": reasons,
+                    "cc": max(ccs, key=ccs.get) if ccs else None,
+                    "searches": sorted(x["searches"].values(), key=lambda v: (v["niche"] or "", v["cc"] or "")),
+                    "products": [{"name": p["name"], "active": p["active"], "oldest": p.get("oldest"), "cover": p.get("cover"),
+                                  "store": p["store"], "key": p["key"]} for p in prods],
+                    "score": 3 * len(scaled) + 2 * ns + len(x["ads"]) / 3})
+    out.sort(key=lambda c: -c["score"])
+    return out[:top]
+
+
 def market_summary(M, rows_all, profiles):
     """Por nicho×país: lojas, % de anúncios de lojas dropshipping, principais lojas e produtos."""
     for N in M["niches"]:
@@ -2033,6 +2099,8 @@ def cmd_painel(con, a):
     # perfil de cada site (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...) com os motivos
     mrows = [r for rows in market_rows.values() for r in rows]
     shared = {l["host"] for D in data["segments"] for r in D["all"] if len(r["lojas"]) > 1 for l in r["lojas"]}
+    shared |= {l["host"] for rows in market_rows.values() for r in rows if len(r.get("lojas") or []) > 1
+               for l in r["lojas"]}      # mesmo produto vendido por outras lojas nas buscas do mercado
     shared |= {l["host"] for r in mrows if len(r["lojas"]) > 1 for l in r["lojas"]}
     profiles = host_profiles([con] + ([mcon] if mcon else []), shared)
     hosts_used = {l["host"] for D in data["segments"] for r in D["products"] + D["all"] for l in r["lojas"]}
@@ -2042,6 +2110,10 @@ def cmd_painel(con, a):
     for D in data["segments"]:            # resumo de cada nicho (precisa dos perfis das lojas)
         if D.get("market"):
             market_summary(D["market"], market_rows[D["id"]], profiles)
+            monitored = {d.removeprefix("m.").removeprefix("www.")          # monitoradas em qualquer segmento
+                         for st in con.execute("SELECT domains FROM stores WHERE coalesce(active,1)=1 AND coalesce(market,0)=0")
+                         for d in json.loads(st["domains"] or "[]")}
+            D["market"]["candidates"] = market_candidates(D["market"], market_rows[D["id"]], profiles, monitored)
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     os.makedirs(a.out, exist_ok=True)
