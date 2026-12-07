@@ -35,7 +35,7 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 240        # a varredura de mercado (~1.600 chamadas na 1ª vez) pode levar 1–2 h
+    timeout-minutes: 60
     env:
       ADS_MONITOR_DIR: dados
       PAINEL_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
@@ -73,11 +73,6 @@ jobs:
           EXTRA=""; [ "${{ github.event_name }}" = "schedule" ] && EXTRA="--skip-today"
           python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions $EXTRA ${SEGMENTO:+--segment "$SEGMENTO"}
 
-      - name: Varredura de mercado (toda segunda-feira; nicho novo 150 anúncios, demais 100)
-        if: env.SO_PLANILHA != 'true' && env.SEGMENTO == ''
-        continue-on-error: true
-        run: python scripts/monitor.py mercado --file mercado.json --source scrapecreators --sort impressions ${MERCADO:+--now "$MERCADO"}
-
       - name: Reagrupar produtos do histórico (regras atuais)
         run: python scripts/monitor.py rekey
 
@@ -100,7 +95,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados relatorios criativos
-          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)${SEGMENTO:+ ($SEGMENTO)}${MERCADO:+ (mercado: $MERCADO)}"
+          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F)${SEGMENTO:+ ($SEGMENTO)}"
           # o lojas.json pode ter sido alterado pela planilha durante a coleta: junta antes de enviar
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
@@ -122,3 +117,72 @@ jobs:
       - name: Publicar planilha no GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+  # Etapa 2: varredura de mercado (toda segunda-feira ou "🔭 Varrer agora"). Começa depois que a coleta
+  # diária já foi salva e publicada, então um problema aqui não afeta a coleta do dia.
+  mercado:
+    needs: publicar
+    if: ${{ github.event_name != 'push' && inputs.so_planilha != true && !inputs.segmento }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300        # a 1ª varredura (~1.600 chamadas) pode levar 1–2 h
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    env:
+      ADS_MONITOR_DIR: dados
+      SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+      MERCADO: ${{ inputs.mercado }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main                 # inclui o que a etapa 1 acabou de salvar
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Há varredura pendente hoje?
+        id: check
+        run: python scripts/monitor.py mercado --file mercado.json --check ${MERCADO:+--now "$MERCADO"}
+
+      - name: Instalar Pillow (miniaturas das capas)
+        if: steps.check.outputs.due == 'true'
+        run: pip install --quiet pillow
+
+      - name: Varredura de mercado (toda segunda-feira; nicho novo 150 anúncios, demais 100)
+        if: steps.check.outputs.due == 'true'
+        continue-on-error: true
+        run: python scripts/monitor.py mercado --file mercado.json --source scrapecreators --sort impressions ${MERCADO:+--now "$MERCADO"}
+
+      - name: Salvar no repositório
+        if: always() && steps.check.outputs.due == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados criativos
+          git diff --cached --quiet || git commit -m "Mercado $(date -u +%F)${MERCADO:+ ($MERCADO)}"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+
+      - name: Gerar planilha interativa (com o Mercado atualizado)
+        if: steps.check.outputs.due == 'true'
+        run: python scripts/monitor.py painel --out site
+
+      - name: Preparar publicação
+        if: steps.check.outputs.due == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: github-pages-mercado
+
+  publicar-mercado:
+    needs: mercado
+    if: ${{ needs.mercado.outputs.due == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar planilha no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-mercado

@@ -968,6 +968,12 @@ def cmd_mercado(con, a):
                   f"{'VARRER' if due else 'próxima em ' + next_sweep(today, wd, done_today).isoformat()}", file=sys.stderr)
             if due:
                 targets.append(sid)
+    if a.check:        # só informa (para o workflow decidir se roda a etapa de varredura)
+        print(f"Varredura pendente: {targets or 'nenhuma'}", file=sys.stderr)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"due={'true' if targets else 'false'}\n")
+        return
     if not targets:
         print("Nenhum segmento com varredura de mercado pendente.", file=sys.stderr)
         return
@@ -2026,6 +2032,7 @@ def main():
     sp.add_argument("--file", default="mercado.json")
     sp.add_argument("--sync-only", action="store_true", help="só registra os nichos (não gasta créditos)")
     sp.add_argument("--now", help="varre agora este segmento (id) ou 'todos', sem esperar o intervalo")
+    sp.add_argument("--check", action="store_true", help="só diz se há varredura pendente (due=true/false)")
     sp.add_argument("--keep-days", type=int, default=120, help="dias de histórico do mercado (padrão 120)")
     sp.add_argument("--as-of", help=argparse.SUPPRESS)
     sp.add_argument("--covers-dir", default=os.environ.get("ADS_COVERS_DIR", "criativos"))

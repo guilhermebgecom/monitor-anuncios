@@ -54,7 +54,8 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 - `segmentos.<id>.nichos`: nichos próprios do segmento (a Fixora usa só os próprios: ferramentas e automotivo).
 - Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
 
-**Quando roda:** **toda segunda-feira**, junto com a coleta diária das 07:23 (todos os nichos de todos os segmentos na mesma janela). O dia fica em `"dia_semana"` no `mercado.json`.
+**Quando roda:** **toda segunda-feira**, logo depois da coleta diária das 07:23 (todos os nichos de todos os segmentos na mesma janela). O dia fica em `"dia_semana"` no `mercado.json`.
+- **Duas etapas:** a coleta diária das lojas é publicada primeiro (planilha atualizada em ~5–10 min); só depois começa a varredura de mercado, que leva mais tempo e republica a planilha com a aba Mercado ao terminar. Assim a varredura nunca atrasa o monitor diário, e se ela falhar a coleta do dia já está salva.
 - 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima segunda e entra com 150.
 - Nas comparações entre varreduras, conta só o top 100 de cada uma (a 1ª, com 150, não distorce a evolução).
 - **🔭 Varrer agora** (na aba Mercado) faz uma varredura extra do segmento na hora; a automática de segunda continua igual. Se uma segunda falhar (ex.: créditos esgotados), não há repescagem automática: use o Varrer agora. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`).
@@ -194,6 +195,7 @@ Em *Actions → Monitor de anúncios → Run workflow*, marque **"Só atualizar 
 
 Em `.github/workflows/monitor.yml`:
 - Horário: linhas `cron:` (horário UTC). A principal é `23 10 * * *` (07:23 em Brasília); `23 13` (10:23) e `23 17` (14:23) são **reservas**, porque o GitHub às vezes atrasa execuções agendadas em horas ou as descarta. Os disparos agendados pulam as lojas já coletadas no dia (`--skip-today`), então os reservas não gastam créditos à toa; a varredura de mercado também só roda uma vez por segunda-feira.
+- Estrutura do workflow: `coletar` → `publicar` (coleta diária no ar) → `mercado` (verifica se há varredura pendente; se não, termina em segundos) → `publicar-mercado` (só quando houve varredura).
 - Amostra: `--max-ads 150` (use sempre o mesmo valor; mudar distorce a comparação entre dias).
 
 ## Analisar com o Claude
