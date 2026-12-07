@@ -1529,7 +1529,9 @@ def report_store(con, st, a, csv_rows):
 NOT_STORES = ("amazon.", "walmart.", "temu.", "aliexpress.", "alibaba.", "ebay.", "etsy.", "target.com", "bestbuy.",
               "facebook.", "fb.me", "fb.com", "instagram.", "messenger.", "whatsapp.", "wa.me", "threads.", "youtube.",
               "youtu.be", "tiktok.", "google.", "apple.com", "apps.apple", "play.google", "linktr.ee", "bit.ly",
-              "shein.", "wish.com", "costco.", "homedepot.", "lowes.", "kickstarter.", "indiegogo.", "gofundme.")
+              "shein.", "wish.com", "costco.", "homedepot.", "lowes.", "kickstarter.", "indiegogo.", "gofundme.",
+              "urlgeni.us", "tinyurl.", "rebrand.ly", "cutt.ly", "shorturl.", "lnk.to", "linkin.bio", "beacons.ai",
+              "goo.gl", "bl.ink", "short.io")
 
 
 def suggestion_name(host):
@@ -1878,11 +1880,14 @@ def market_summary(M, rows_all, profiles):
             for l in r["lojas"]:
                 per_host[l["host"]] += l["active"]
         n_ads = sum(per_host.values()) or 1
-        drop = sum(n for h, n in per_host.items() if (profiles.get(h) or {}).get("profile") == "dropshipping")
+        is_drop = lambda h: ((profiles.get(h) or {}).get("profile") == "dropshipping"
+                             and not any(x in h for x in NOT_STORES))   # links curtos/redes sociais não são loja
+        drop = sum(n for h, n in per_host.items() if is_drop(h))
         N["hosts"] = len(per_host)
-        N["drop_hosts"] = sum(1 for h in per_host if (profiles.get(h) or {}).get("profile") == "dropshipping")
+        N["drop_hosts"] = sum(1 for h in per_host if is_drop(h))
         N["drop_pct"] = round(100 * drop / n_ads)
-        N["top_hosts"] = [{"host": h, "ads": n} for h, n in sorted(per_host.items(), key=lambda x: -x[1])[:5]]
+        N["top_hosts"] = [{"host": h, "ads": n} for h, n in sorted(per_host.items(), key=lambda x: -x[1])
+                          if is_drop(h)][:5]
         N["top_products"] = [{"name": r["name"], "active": r["active"], "cover": r["cover"], "key": r["key"],
                               "scale": bool(r["scale"])}
                              for r in sorted(rows, key=lambda r: (-(r["scale"] is not None), -r["active"]))[:3]]

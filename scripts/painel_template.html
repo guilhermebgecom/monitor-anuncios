@@ -775,7 +775,7 @@ function showPop(btn) {
     pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>`;
     return placePop(btn);
   }
-  const [s, k] = btn.dataset.lojas.split("|");
+  const v = btn.dataset.lojas, i = v.lastIndexOf("|"), s = v.slice(0, i), k = v.slice(i + 1);
   const p = findProd(s, k); if (!p) return;
   const pathOf = (u) => { try { const x = new URL(u); return (x.pathname + x.search) || "/"; } catch (e) { return u; } };
   const plural = (n) => `${n} anúncio${n === 1 ? "" : "s"}`;
@@ -867,7 +867,7 @@ document.addEventListener("click", (ev) => {
   else if (t.dataset.k) { const k = t.dataset.k;
     state.dir = state.sort === k ? -state.dir : (k === "name" || k === "loja" || k === "since" ? 1 : -1);
     state.sort = k; renderTable(); }
-  else if (t.dataset.open) { const [s, k] = t.dataset.open.split("|");
+  else if (t.dataset.open) { const i = t.dataset.open.lastIndexOf("|"), s = t.dataset.open.slice(0, i), k = t.dataset.open.slice(i + 1);   // nome das buscas do mercado também tem "|"
     state.modal = findProd(s, k); state.msort = "rank";
     renderModal(); $("#modal").showModal(); }
   else if (t.dataset.msort) { state.msort = t.dataset.msort; renderModal(); }
@@ -883,7 +883,7 @@ $("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
 
 // ---------- aba Mercado ----------
-const kfmt = (n) => n == null ? "—" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " mi" : n >= 1e4 ? Math.round(n / 1e3) + " mil"
+const kfmt = (n) => n == null ? "—" : n > 50000 ? "+50 mil" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " mi" : n >= 1e4 ? Math.round(n / 1e3) + " mil"
   : n >= 1e3 ? (n / 1e3).toFixed(1).replace(".", ",") + " mil" : String(n);
 const growth = (n) => n.total != null && n.total_prev ? (n.total - n.total_prev) / n.total_prev * 100 : null;
 const MK = {
@@ -968,7 +968,8 @@ function openNiche(store) {
       <div><b>${n.scaling}</b><span>🚀 produtos escalando de ${n.products}</span></div>
     </div>
     ${tchart(n.history)}
-    <h3>Principais lojas na amostra</h3>
+    <h3>Principais lojas dropshipping na amostra</h3>
+    ${n.top_hosts.length ? "" : `<p style="color:var(--muted);font-size:13px">Nenhuma loja com o perfil 🛒 Dropshipping nesta amostra.</p>`}
     <ul class="nlist">${n.top_hosts.map(h => { const pr = profOf(h.host);
       return `<li><span class="h">${pr ? `<button class="prof has-tip" data-tip="${esc(pr.icon + " " + pr.label + (pr.reasons.length ? "\n• " + pr.reasons.join("\n• ") : ""))}">${pr.icon}</button>` : ""}<a href="https://${esc(h.host)}" target="_blank" rel="noopener noreferrer">${esc(h.host)}</a></span><span>${h.ads} anúncio${h.ads > 1 ? "s" : ""}</span></li>`; }).join("")}</ul>
     <h3>Produtos em destaque</h3>
