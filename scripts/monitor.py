@@ -724,7 +724,8 @@ def collect(store, a, max_ads=None):
     return ads, total, ok, capped
 
 
-MARKET_COVERS = 25        # mercado: capas só dos 25 produtos com mais anúncios de cada busca
+MARKET_COVERS = None      # mercado: capa de todos os produtos (anúncio mais bem colocado de cada um); um número limita
+MARKET_COVERS_DIR = os.path.join("criativos", "mercado")   # no GitHub fica no ramo capas-mercado (sem histórico)
 
 
 def run_store(con, st, a, now, max_ads=None, market=False):
@@ -792,7 +793,7 @@ def run_store(con, st, a, now, max_ads=None, market=False):
     if status == "ok" and ads and not capped:
         con.execute(f"""UPDATE ads SET is_active=0 WHERE store_id=? AND is_active=1
                         AND ad_id NOT IN ({','.join('?' * len(ads))})""", (st["id"], *ads.keys()))
-    if market:      # mercado: só a capa dos produtos principais (anúncio mais bem colocado de cada um)
+    if market:      # mercado: uma capa por produto (anúncio mais bem colocado de cada um)
         per = defaultdict(list)
         for i, (ad, keys) in ads.items():
             if keys:
@@ -1861,6 +1862,14 @@ def market_state(mcon, sg):
             M["niches"].append(N)
             continue
         rows = [r for r in rows_for(st, S) if not is_platform_row(r)]
+        for r in rows:          # capa que não está no disco (ex.: removida na limpeza) não vai para a planilha
+            if r.get("cover") and not os.path.exists(r["cover"]):
+                r["cover"] = None
+            for ad in r["ads"]:
+                if ad.get("cover") and not os.path.exists(ad["cover"]):
+                    ad["cover"] = None
+            if not r.get("cover"):
+                r["cover"] = next((ad["cover"] for ad in r["ads"] if ad.get("cover")), None)
         for r in rows:
             r["store"] = st["name"]
             r["kind"] = "market"
@@ -2036,6 +2045,21 @@ def cmd_painel(con, a):
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     os.makedirs(a.out, exist_ok=True)
+    covers = {c for c in covers if os.path.exists(c)}
+    if a.prune_market_covers and os.path.isdir(MARKET_COVERS_DIR):
+        # capas do mercado de produtos que saíram da planilha: apaga (o ramo capas-mercado é recriado sem histórico)
+        used = {os.path.normpath(c) for c in covers}
+        gone = 0
+        for root, _, files in os.walk(MARKET_COVERS_DIR):
+            if os.sep + ".git" in root + os.sep or root.endswith(".git"):
+                continue
+            for f in files:
+                pth = os.path.normpath(os.path.join(root, f))
+                if f.endswith(".jpg") and pth not in used:
+                    os.remove(pth)
+                    gone += 1
+        print(f"Capas do mercado: {len([c for c in used if c.startswith(MARKET_COVERS_DIR)])} em uso, "
+              f"{gone} de produtos que saíram apagadas.", file=sys.stderr)
     for c in covers:                                          # só as capas usadas na planilha
         dst = os.path.join(a.out, c)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -2096,6 +2120,8 @@ def main():
     sp.add_argument("--source", choices=["scrapecreators", "browser"])
     sp = sub.add_parser("painel", help="gera a planilha interativa (site para o GitHub Pages)")
     sp.add_argument("--out", default="site")
+    sp.add_argument("--prune-market-covers", action="store_true",
+                    help="apaga de criativos/mercado as capas que não estão mais na planilha")
     sp = sub.add_parser("rekey", help="reagrupa produtos de todo o histórico com as regras atuais")
     sp.add_argument("--store", action="append", default=[])
     sp = sub.add_parser("sync")

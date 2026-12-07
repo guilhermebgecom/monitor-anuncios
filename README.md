@@ -74,7 +74,9 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 
 **Marketplaces e redes sociais ficam de fora:** produtos anunciados só por Temu, Shein, AliExpress, Amazon, Walmart, perfis do Instagram/Facebook, WhatsApp, lojas de apps e encurtadores (fb.me, bit.ly...) não aparecem na planilha das palavras-chave nem na aba Mercado (listas `NOT_STORES`, `BIG_RETAIL` e `APP_HOSTS` no `monitor.py`; inclui grandes varejistas como Target, Home Depot, IKEA, MediaMarkt, Mercado Livre e links de afiliado da Amazon). Os dados continuam no banco.
 
-**Armazenamento:** o mercado fica em `dados/mercado.db`, separado do monitor diário, com anúncios em formato enxuto e capa só dos 25 produtos principais de cada busca. Varreduras com mais de 120 dias são apagadas automaticamente.
+**Armazenamento:** o mercado fica em `dados/mercado.db`, separado do monitor diário, com anúncios em formato enxuto. Varreduras com mais de 120 dias são apagadas automaticamente.
+
+**Capas do mercado:** todo produto ganha capa (a do anúncio mais bem colocado, 200 px). Elas ficam no ramo **`capas-mercado`**, não no `main`: a cada varredura o ramo é recriado só com as capas dos produtos que estão na planilha, sem histórico. Capa de produto que saiu é apagada e não ocupa espaço. As capas da coleta diária continuam em `criativos/` no `main`.
 
 ## Adicionar, remover e coletar pela planilha
 
