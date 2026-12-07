@@ -193,7 +193,7 @@ Em *Actions → Monitor de anúncios → Run workflow*, marque **"Só atualizar 
 ## Mudar horário ou tamanho da amostra
 
 Em `.github/workflows/monitor.yml`:
-- Horário: linha `cron: "23 10 * * *"` (horário UTC; 10:23 UTC = 07:23 em Brasília). O GitHub pode atrasar execuções agendadas em alguns minutos.
+- Horário: linhas `cron:` (horário UTC). A principal é `23 10 * * *` (07:23 em Brasília); `23 13` (10:23) e `23 17` (14:23) são **reservas**, porque o GitHub às vezes atrasa execuções agendadas em horas ou as descarta. Os disparos agendados pulam as lojas já coletadas no dia (`--skip-today`), então os reservas não gastam créditos à toa; a varredura de mercado também só roda uma vez por segunda-feira.
 - Amostra: `--max-ads 150` (use sempre o mesmo valor; mudar distorce a comparação entre dias).
 
 ## Analisar com o Claude

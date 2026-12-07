@@ -1,8 +1,10 @@
 name: Monitor de anúncios
 
 on:
-  schedule:
-    - cron: "23 10 * * *"   # todo dia às 10:23 UTC (07:23 em Brasília)
+  schedule:                  # o GitHub pode atrasar (horas) ou descartar disparos agendados:
+    - cron: "23 10 * * *"   # 07:23 em Brasília (principal)
+    - cron: "23 13 * * *"   # 10:23 em Brasília (reserva: só coleta o que ainda não foi coletado hoje)
+    - cron: "23 17 * * *"   # 14:23 em Brasília (reserva)
   workflow_dispatch:         # botão "Run workflow" (ou "Coletar agora" na planilha)
     inputs:
       so_planilha:
@@ -66,7 +68,10 @@ jobs:
 
       - name: Coletar anúncios (150 de maior impressão por loja)
         if: env.SO_PLANILHA != 'true' && env.MERCADO == ''
-        run: python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions ${SEGMENTO:+--segment "$SEGMENTO"}
+        run: |
+          # disparos agendados pulam o que já foi coletado hoje (os reservas não gastam créditos à toa)
+          EXTRA=""; [ "${{ github.event_name }}" = "schedule" ] && EXTRA="--skip-today"
+          python scripts/monitor.py run --source scrapecreators --max-ads 150 --sort impressions $EXTRA ${SEGMENTO:+--segment "$SEGMENTO"}
 
       - name: Varredura de mercado (toda segunda-feira; nicho novo 150 anúncios, demais 100)
         if: env.SO_PLANILHA != 'true' && env.SEGMENTO == ''

@@ -818,6 +818,16 @@ def cmd_run(con, a):
     if not stores:
         sys.exit("Nenhuma loja cadastrada. Use: monitor.py add ...")
     now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if a.skip_today:   # disparo reserva: não coleta de novo o que já foi coletado hoje (não gasta créditos)
+        done = [st for st in stores if con.execute(
+            "SELECT 1 FROM runs WHERE store_id=? AND substr(run_at,1,10)=? AND status IN ('ok','partial')",
+            (st["id"], now[:10])).fetchone()]
+        if done:
+            print(f"Já coletadas hoje (puladas): {[st['name'] for st in done]}", file=sys.stderr)
+        stores = [st for st in stores if st not in done]
+        if not stores:
+            print("Tudo já foi coletado hoje; nada a fazer.", file=sys.stderr)
+            return
     for st in stores:
         run_store(con, st, a, now)
     n = slim_stored(con)
@@ -2005,6 +2015,7 @@ def main():
     sp = sub.add_parser("run")
     sp.add_argument("--store", action="append", default=[], help="só estas lojas (padrão: todas)")
     sp.add_argument("--segment", action="append", default=[], help="só lojas destes segmentos (id)")
+    sp.add_argument("--skip-today", action="store_true", help="pula lojas que já têm coleta hoje (disparo reserva)")
     sp.add_argument("--as-of", help=argparse.SUPPRESS)  # data simulada, para testes
     sp.add_argument("--covers-dir", default=os.environ.get("ADS_COVERS_DIR", "criativos"),
                     help="pasta das imagens de capa (padrão: criativos)")
