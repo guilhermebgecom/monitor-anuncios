@@ -1866,7 +1866,57 @@ def market_state(mcon, sg):
                   "_rows": rows})
         M["niches"].append(N)
         rows_all += rows
+    link_market(rows_all, {n["store"]: n for n in M["niches"]})
     return M, rows_all
+
+
+def link_market(rows, niches):
+    """Marca, em cada produto do mercado, as outras buscas do mesmo segmento (outro nicho ou outro país)
+    em que o mesmo produto aparece. Liga só pares diretos (sem encadear): link ou anúncio em comum, ou
+    same_product entre produtos da mesma loja (ex.: a mesma loja na Alemanha e na França com links
+    traduzidos). Marketplaces, redes sociais e encurtadores ficam de fora (link genérico para tudo)."""
+    is_store = lambda h: not any(x in h for x in NOT_STORES)
+    ok = [i for i, r in enumerate(rows)
+          if any(is_store(l["host"]) for l in (r.get("lojas") or [{"host": r["key"].split("/")[0]}]))]
+    pairs = set()
+    by_token = defaultdict(list)
+    for i in ok:
+        r = rows[i]
+        for k in (r.get("keys") or [r["key"]]):
+            by_token["k:" + k].append(i)
+        for ad in r["ads"]:
+            by_token["a:" + ad["id"]].append(i)
+    by_host = defaultdict(list)
+    for i in ok:
+        for l in rows[i].get("lojas") or []:
+            if is_store(l["host"]):
+                by_host[l["host"]].append(i)
+    for idx in list(by_token.values()) + list(by_host.values()):
+        if len(idx) > 80:         # loja enorme (muitos produtos): só link/anúncio em comum
+            continue
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                i, j = sorted((idx[x], idx[y]))
+                if rows[i]["store"] != rows[j]["store"]:
+                    pairs.add((i, j))
+    tok = [set(rows[i].get("keys") or [rows[i]["key"]]) | {a["id"] for a in rows[i]["ads"]} for i in range(len(rows))]
+    links = defaultdict(list)
+    for i, j in pairs:
+        if tok[i] & tok[j] or same_product(rows[i], rows[j]):
+            links[i].append(j)
+            links[j].append(i)
+    for i, js in links.items():
+        best = {}
+        for j in js:                 # uma entrada por busca (a de mais anúncios)
+            st = rows[j]["store"]
+            if st not in best or rows[j]["active"] > rows[best[st]]["active"]:
+                best[st] = j
+        also = []
+        for st, j in sorted(best.items(), key=lambda x: -rows[x[1]]["active"]):
+            N = niches.get(st, {})
+            also.append({"store": st, "key": rows[j]["key"], "niche": N.get("niche"), "cc": N.get("cc"),
+                         "term": N.get("term"), "active": rows[j]["active"]})
+        rows[i]["also"] = also
 
 
 def market_summary(M, rows_all, profiles):
