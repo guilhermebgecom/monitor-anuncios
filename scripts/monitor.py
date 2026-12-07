@@ -1538,7 +1538,12 @@ def is_platform_row(r):
     """Produto anunciado só por marketplaces, redes sociais, apps ou encurtadores (Temu, Shein, WhatsApp,
     fb.me...): não é loja, então sai da planilha das palavras-chave e do mercado (o banco guarda tudo)."""
     hosts = [l["host"] for l in (r.get("lojas") or [])] or [r["key"].split("/")[0]]
-    return all(any(x in h for x in NOT_STORES) for h in hosts)
+    return all(is_platform_host(h) for h in hosts)
+
+
+def is_platform_host(h):
+    """Marketplace, grande varejo, rede social, loja de apps ou encurtador (não é uma loja independente)."""
+    return any(x in h for x in NOT_STORES) or bool(BIG_RETAIL.search(h)) or bool(APP_HOSTS.search(h))
 
 
 def suggestion_name(host):
@@ -1560,8 +1565,11 @@ PROFILES = {
 BIG_RETAIL = re.compile(r"(^|\.)(amazon|amzn|amzlink|walmart|temu|aliexpress|alibaba|ebay|etsy|target|bestbuy|otto|"
                         r"kaufland|mediamarkt|saturn|ikea|lidl|aldi|zalando|shein|wish|cdiscount|fnac|carrefour|"
                         r"leroymerlin|bol|coolblue|elcorteingles|unieuro|mercadolivre|magazineluiza|americanas|"
-                        r"shopee|tchibo|hornbach|obi|bauhaus|decathlon|costco|homedepot|lowes|wayfair)\.", re.I)
-APP_HOSTS = re.compile(r"apps\.apple\.com|play\.google\.com|itunes\.apple\.com|onelink\.me|app\.link|adj\.st", re.I)
+                        r"shopee|tchibo|hornbach|obi|bauhaus|decathlon|costco|homedepot|lowes|wayfair|whatnot|vinted|depop|poshmark|"
+                        r"mercari|markable|shopltk|liketoknow|kohls|macys|samsclub|tiktokshop|allegro|bol\.com|"
+                        r"walmart\.com|aliexpress\.us)\.", re.I)
+APP_HOSTS = re.compile(r"apps\.apple\.com|play\.google\.com|itunes\.apple\.com|onelink\.me|app\.link|adj\.st|"
+                       r"app\.adjust\.com|appstack\.link|apps\.microsoft\.com", re.I)
 INFO_HOSTS = re.compile(r"hotmart|kiwify|eduzz|monetizze|clickbank|teachable|kajabi|thinkific|udemy|digistore24|"
                         r"systeme\.io|clickfunnels|samcart|thrivecart", re.I)
 FUNNEL_PATH = re.compile(r"/funnel/|/pages/|news-|listicle|advertorial|/lp/|/vsl|-cp-\d|/article", re.I)
@@ -1882,7 +1890,7 @@ def link_market(rows, niches):
     em que o mesmo produto aparece. Liga só pares diretos (sem encadear): link ou anúncio em comum, ou
     same_product entre produtos da mesma loja (ex.: a mesma loja na Alemanha e na França com links
     traduzidos). Marketplaces, redes sociais e encurtadores ficam de fora (link genérico para tudo)."""
-    is_store = lambda h: not any(x in h for x in NOT_STORES)
+    is_store = lambda h: not is_platform_host(h)
     ok = [i for i, r in enumerate(rows)
           if any(is_store(l["host"]) for l in (r.get("lojas") or [{"host": r["key"].split("/")[0]}]))]
     pairs = set()
@@ -1938,7 +1946,7 @@ def market_summary(M, rows_all, profiles):
                 per_host[l["host"]] += l["active"]
         n_ads = sum(per_host.values()) or 1
         is_drop = lambda h: ((profiles.get(h) or {}).get("profile") == "dropshipping"
-                             and not any(x in h for x in NOT_STORES))   # links curtos/redes sociais não são loja
+                             and not is_platform_host(h))   # links curtos/redes sociais não são loja
         drop = sum(n for h, n in per_host.items() if is_drop(h))
         N["hosts"] = len(per_host)
         N["drop_hosts"] = sum(1 for h in per_host if is_drop(h))
