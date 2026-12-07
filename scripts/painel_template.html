@@ -975,6 +975,7 @@ function openNiche(store) {
     <div class="nprods">${n.top_products.map(p => `<div>${thumb(p.cover)}<b>${esc(p.name)}</b><br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.scale ? " · 🚀" : ""}</div>`).join("")}</div>
     <div class="acts">
       <a class="btn ghost" href="${libSearch(n)}" target="_blank" rel="noopener noreferrer">Abrir na Biblioteca ↗</a>
+      <button class="btn ghost" data-nsweep="${esc(n.store)}" title="Refaz só esta busca agora (gasta créditos)">🔭 Varrer só esta busca</button>
       <button class="btn solid" data-nprod="${esc(n.store)}">Ver os ${n.products} produtos</button>
     </div>`;
   $("#nicheDlg").showModal();
@@ -1003,10 +1004,23 @@ $("#mk-cc").addEventListener("change", (ev) => { state.mkcc = ev.target.value; r
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest("[data-niche]"); if (c) { openNiche(c.dataset.niche); return; }
   const p = ev.target.closest("[data-nprod]"); if (p) { showMarketProducts(p.dataset.nprod); return; }
+  const w = ev.target.closest("[data-nsweep]"); if (w) { sweepOne(w, w.dataset.nsweep); return; }
   if (ev.target.closest("[data-backmk]")) { state.store = ""; $("#f-store").value = ""; state.tab = "mercado"; render(); }
   const x = ev.target.closest("#nicheDlg [data-close]"); if (x) $("#nicheDlg").close();
 });
 $("#nicheDlg").addEventListener("click", (ev) => { if (ev.target === $("#nicheDlg")) $("#nicheDlg").close(); });
+async function sweepOne(b, store) {
+  if (needToken()) return;
+  const seg = curSeg(), M = seg.market, n = M.niches.find(x => x.store === store);
+  if (!n) return;
+  const m = n.pending ? M.sample_first : M.sample, est = n.pending ? 13 : 8;
+  if (!confirm(`Varrer agora só esta busca?\n\n${n.niche}${(M.countries || []).length > 1 ? " · " + n.cc : ""} · “${n.term}”\n${m} anúncios · cerca de ${est} créditos.\nA coleta diária das lojas não roda junto, e a varredura automática de toda ${M.weekday} continua igual.\nA planilha se atualiza sozinha quando terminar (uns 5–10 min).`)) return;
+  b.disabled = true;
+  try {
+    await GH.api("/actions/workflows/monitor.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mercado: `${seg.id}:${store}` } }) });
+    b.textContent = "🔭 Varredura iniciada ✓";
+  } catch (e) { alert("Não iniciou: " + e.message); b.disabled = false; }
+}
 $("#b-sweep").addEventListener("click", async () => {
   if (needToken()) return;
   const seg = curSeg(), M = seg.market, est = M.niches.reduce((t, n) => t + (n.pending ? 13 : 8), 0);

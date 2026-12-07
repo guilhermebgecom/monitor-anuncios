@@ -58,7 +58,7 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 - **Duas etapas:** a coleta diária das lojas é publicada primeiro (planilha atualizada em ~5–10 min); só depois começa a varredura de mercado, que leva mais tempo e republica a planilha com a aba Mercado ao terminar. Assim a varredura nunca atrasa o monitor diário, e se ela falhar a coleta do dia já está salva.
 - 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima segunda e entra com 150.
 - Nas comparações entre varreduras, conta só o top 100 de cada uma (a 1ª, com 150, não distorce a evolução).
-- **🔭 Varrer agora** (na aba Mercado) faz uma varredura extra do segmento na hora; a automática de segunda continua igual. Se uma segunda falhar (ex.: créditos esgotados), não há repescagem automática: use o Varrer agora. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`). Para refazer só uma busca (ex.: uma que falhou): `fixora:woodworking tools` (segmento:termo).
+- **🔭 Varrer agora** (na aba Mercado) faz uma varredura extra do segmento na hora; a automática de segunda continua igual. Se uma segunda falhar (ex.: créditos esgotados), não há repescagem automática: use o Varrer agora. Também dá para rodar pelo Actions: *Run workflow* → campo `mercado` = `europa` (ou `todos`). Para refazer só uma busca (ex.: uma que falhou): na planilha, abra o nicho e clique em **🔭 Varrer só esta busca**; ou no Actions, campo `mercado` = `fixora:woodworking tools` (segmento:termo). Roda sem a coleta diária e custa ~8 créditos (13 se for a 1ª vez).
 
 **Custo aproximado por varredura** (1 crédito por chamada; 150 anúncios ≈ 13 chamadas, 100 ≈ 8):
 

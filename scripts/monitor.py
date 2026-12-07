@@ -955,7 +955,8 @@ def cmd_mercado(con, a):
     only = None        # "--now fixora:woodworking tools" → só as buscas daquele segmento cujo termo contém o texto
     if a.now and ":" in a.now:
         a.now, only = (x.strip() for x in a.now.split(":", 1))
-        only = re.sub(r"[^a-z0-9]+", "-", only.lower()).strip("-")
+        if "|" not in only:    # nome completo da busca (botão da planilha) ou só o termo
+            only = re.sub(r"[^a-z0-9]+", "-", only.lower()).strip("-")
     if a.now:
         targets = seg_ids if a.now == "todos" else [a.now]
         bad = [t for t in targets if t not in seg_ids]
@@ -986,7 +987,11 @@ def cmd_mercado(con, a):
         sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
                            "ORDER BY mord, country", (sid,)).fetchall()
         if only:
-            sts = [st for st in sts if only in st["name"].split("|")[-1]]
+            if "|" in only:
+                sts = [st for st in sts if st["name"] == only]
+            else:
+                exact = [st for st in sts if st["name"].split("|")[-1] == only]
+                sts = exact or [st for st in sts if only in st["name"].split("|")[-1]]
             if not sts:
                 sys.exit(f"Nenhuma busca de {sid} com o termo '{only}'.")
         plan = [(st, normal if mcon.execute("SELECT 1 FROM runs WHERE store_id=? AND status IN ('ok','partial') AND n_ads > 0",
