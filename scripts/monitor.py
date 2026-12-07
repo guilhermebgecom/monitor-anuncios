@@ -952,6 +952,10 @@ def cmd_mercado(con, a):
     if a.sync_only:
         return
     today = datetime.fromisoformat(a.as_of[:10]).date() if a.as_of else datetime.now(timezone.utc).date()
+    only = None        # "--now fixora:woodworking tools" → só as buscas daquele segmento cujo termo contém o texto
+    if a.now and ":" in a.now:
+        a.now, only = (x.strip() for x in a.now.split(":", 1))
+        only = re.sub(r"[^a-z0-9]+", "-", only.lower()).strip("-")
     if a.now:
         targets = seg_ids if a.now == "todos" else [a.now]
         bad = [t for t in targets if t not in seg_ids]
@@ -981,6 +985,10 @@ def cmd_mercado(con, a):
     for sid in targets:
         sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
                            "ORDER BY mord, country", (sid,)).fetchall()
+        if only:
+            sts = [st for st in sts if only in st["name"].split("|")[-1]]
+            if not sts:
+                sys.exit(f"Nenhuma busca de {sid} com o termo '{only}'.")
         plan = [(st, normal if mcon.execute("SELECT 1 FROM runs WHERE store_id=? AND status IN ('ok','partial') AND n_ads > 0",
                                             (st["id"],)).fetchone() else first) for st in sts]
         est = sum(13 if m >= 150 else (8 if m >= 100 else max(1, 1 + (m - 30 + 9) // 10)) for _, m in plan)
@@ -2031,7 +2039,7 @@ def main():
     sp = sub.add_parser("mercado", help="varredura de mercado por segmento (mercado.json)")
     sp.add_argument("--file", default="mercado.json")
     sp.add_argument("--sync-only", action="store_true", help="só registra os nichos (não gasta créditos)")
-    sp.add_argument("--now", help="varre agora este segmento (id) ou 'todos', sem esperar o intervalo")
+    sp.add_argument("--now", help="varre agora este segmento (id) ou 'todos', sem esperar o intervalo; 'seg:termo' varre só as buscas daquele termo")
     sp.add_argument("--check", action="store_true", help="só diz se há varredura pendente (due=true/false)")
     sp.add_argument("--keep-days", type=int, default=120, help="dias de histórico do mercado (padrão 120)")
     sp.add_argument("--as-of", help=argparse.SUPPRESS)

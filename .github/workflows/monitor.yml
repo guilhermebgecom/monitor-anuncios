@@ -16,7 +16,7 @@ on:
         type: string
         default: ""
       mercado:
-        description: "Varrer o mercado agora deste segmento (id) ou 'todos' (sem a coleta diária). Vazio = automático toda segunda-feira"
+        description: "Varrer o mercado agora deste segmento (id) ou 'todos'; 'fixora:woodworking tools' varre só aquela busca (sem a coleta diária). Vazio = automático toda segunda-feira"
         type: string
         default: ""
   push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
