@@ -133,6 +133,8 @@
     input[type=search] { min-width: 0; flex: 1 1 100%; }
     .bar .spacer { display: none; }
     #f-store, #f-prof { flex: 1 1 40%; min-width: 0; max-width: none; }
+    #f-prof .menu { max-width: calc(100vw - 32px); }
+    #f-prof .menu label { white-space: normal; }
     .ad .pos { width: 24px; }
     .ad .thumb { width: 44px; height: 44px; }
   }
@@ -190,7 +192,19 @@
   .prof { font: inherit; background: none; border: 0; padding: 0 4px 0 0; cursor: help; line-height: 1; }
   .sug .plabel { display: block; color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
   .sug .host { padding-right: 34px; }
-  #f-prof { max-width: 250px; }
+  /* perfil: múltipla escolha */
+  .msel { position: relative; max-width: 250px; display: inline-flex; }
+  .msel > button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+                   border-radius: 8px; padding: 8px 30px 8px 10px; cursor: pointer; text-align: left; width: 100%;
+                   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  .msel > button::after { content: "▾"; position: absolute; right: 10px; color: var(--muted); }
+  .msel > button.on { border-color: var(--accent); }
+  .msel .menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 240px; padding: 6px;
+                background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); }
+  .msel .menu label { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .msel .menu label:hover { background: var(--accent-soft); }
+  .msel .menu .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--border); margin-top: 4px; padding: 6px 4px 2px; }
+  .msel .menu .foot button { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 2px 4px; }
   /* segmentos (Fixora, EUA, Europa, Brasil...) */
   .segs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }
   .seg { font: inherit; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
@@ -304,7 +318,7 @@
     </div>
     <span class="spacer"></span>
     <select id="f-store" aria-label="Loja"></select>
-    <select id="f-prof" aria-label="Perfil da loja"></select>
+    <div class="msel" id="f-prof"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Perfil da loja">Todos os perfis</button><div class="menu" hidden></div></div>
     <input type="search" id="f-q" placeholder="Buscar produto…" aria-label="Buscar produto">
   </div>
 
@@ -447,7 +461,7 @@ function useSeg(id, push) {
   const seg = SEGS.find(x => x.id === id) || SEGS[0];
   segId = seg.id;
   Object.assign(DATA, { stores: seg.stores, products: seg.products, all: seg.all, suggestions: seg.suggestions });
-  state.store = ""; state.perfil = ""; state.q = ""; $("#f-q").value = "";
+  state.store = ""; state.perfil = new Set(); state.q = ""; $("#f-q").value = "";
   if (push) { try { history.replaceState(null, "", "#" + seg.id); localStorage.setItem("seg", seg.id); } catch (e) {} }
   $("#segs").innerHTML = SEGS.length > 1 ? SEGS.map(x => `<button class="seg ${x.id === segId ? "on" : ""}" role="tab" aria-selected="${x.id === segId}" data-seg="${esc(x.id)}">${esc(x.nome)}${x.products.length ? `<span class="n">${(x.all || x.products).length}</span>` : ""}</button>`).join("") : "";
   document.title = `Monitor de anúncios · ${seg.nome}`;
@@ -456,7 +470,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: "", q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -501,8 +515,11 @@ function header() {
   const opt = (s) => `<option value="${esc(s.name)}">${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi ? " · " + esc(s.country) : ""}</option>`;
   const lojas = done.filter(s => s.kind !== "keyword"), kws = done.filter(s => s.kind === "keyword");
   const used = new Set(Object.values(DATA.profiles || {}).map(x => x.profile));
-  $("#f-prof").innerHTML = `<option value="">Todos os perfis</option>` + Object.entries(DATA.profile_names || {})
-    .filter(([k]) => used.has(k)).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join("");
+  const profOpts = Object.entries(DATA.profile_names || {}).filter(([k]) => used.has(k));
+  state.perfil = new Set([...state.perfil].filter(k => used.has(k)));
+  $("#f-prof .menu").innerHTML = profOpts.map(([k, v]) => `<label><input type="checkbox" value="${k}" ${state.perfil.has(k) ? "checked" : ""}> ${v.icon} ${esc(v.label)}</label>`).join("")
+    + `<div class="foot"><button type="button" data-pall>Marcar todos</button><button type="button" data-pnone>Limpar</button></div>`;
+  profLabel();
   const mk = M ? M.niches.filter(n => !n.pending) : [];
   $("#f-store").innerHTML = `<option value="">Todas as lojas e palavras-chave</option>` +
     (lojas.length ? `<optgroup label="Lojas">${lojas.map(opt).join("")}</optgroup>` : "") +
@@ -558,7 +575,8 @@ const profIcons = (p) => {
   return [...seen.values()].map(({ pr, hosts }) => `<button class="prof has-tip" data-tip="${esc(`${pr.icon} ${pr.label}` +
     (hosts.length > 1 || (p.lojas || []).length > 1 ? `\n${hosts.join(", ")}` : "") + (pr.reasons.length ? `\n• ${pr.reasons.join("\n• ")}` : ""))}">${pr.icon}</button>`).join("");
 };
-const matchProf = (p) => !state.perfil || (p.lojas || []).some(l => (profOf(l.host) || {}).profile === state.perfil);
+// perfil (múltipla escolha): produto entra se alguma loja dele tem um dos perfis marcados
+const matchProf = (p) => !state.perfil.size || (p.lojas || []).some(l => state.perfil.has((profOf(l.host) || {}).profile));
 
 function filtered() {
   const q = compact(state.q);
@@ -716,7 +734,7 @@ function sugFiltered() {
   const sel = DATA.stores.find(s => s.name === state.store);
   if (sel && sel.kind !== "keyword") return null;          // loja monitorada selecionada: não se aplica
   const q = compact(state.q);
-  return (DATA.suggestions || []).filter(x => (!state.perfil || (profOf(x.host) || {}).profile === state.perfil) &&
+  return (DATA.suggestions || []).filter(x => (!state.perfil.size || state.perfil.has((profOf(x.host) || {}).profile)) &&
     (!state.store || x.keywords.includes(state.store)) &&
     (!q || compact(x.host).includes(q) || x.products.some(p => compact(p.name).includes(q))));
 }
@@ -892,7 +910,27 @@ $("#f-store").addEventListener("change", async (ev) => {
   if (seg.market && seg.market.niches.some(n => n.store === v)) { try { await ensureMarket(seg); } catch (e) { alert(e.message); } }
   state.store = v; render();
 });
-$("#f-prof").addEventListener("change", (ev) => { state.perfil = ev.target.value; render(); });
+function profLabel() {
+  const names = DATA.profile_names || {}, sel = [...state.perfil];
+  const b = $("#f-prof > button");
+  b.textContent = !sel.length ? "Todos os perfis" : sel.length === 1 ? `${names[sel[0]].icon} ${names[sel[0]].label}`
+    : `${sel.map(k => names[k].icon).join(" ")} ${sel.length} perfis`;
+  b.title = sel.map(k => names[k].icon + " " + names[k].label).join(", ");
+  b.classList.toggle("on", sel.length > 0);
+}
+$("#f-prof > button").addEventListener("click", () => {
+  const m = $("#f-prof .menu"); m.hidden = !m.hidden; $("#f-prof > button").setAttribute("aria-expanded", String(!m.hidden));
+});
+$("#f-prof .menu").addEventListener("change", (ev) => {
+  const k = ev.target.value; ev.target.checked ? state.perfil.add(k) : state.perfil.delete(k); profLabel(); render();
+});
+$("#f-prof .menu").addEventListener("click", (ev) => {
+  const all = ev.target.closest("[data-pall]"), none = ev.target.closest("[data-pnone]");
+  if (!all && !none) return;
+  $("#f-prof .menu").querySelectorAll("input").forEach(i => { i.checked = !!all; all ? state.perfil.add(i.value) : state.perfil.delete(i.value); });
+  profLabel(); render();
+});
+document.addEventListener("click", (ev) => { if (!ev.target.closest("#f-prof")) { $("#f-prof .menu").hidden = true; $("#f-prof > button").setAttribute("aria-expanded", "false"); } });
 $("#f-q").addEventListener("input", (ev) => { state.q = ev.target.value; render(); });
 
 // ---------- aba Mercado ----------
