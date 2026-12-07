@@ -72,6 +72,8 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 
 **Produto em várias buscas:** quando o mesmo produto aparece em outra busca do segmento (outro nicho ou, na Europa, outro país), ele ganha a linha "🧭 também em: …"; clicar abre os anúncios dele naquela busca. Liga quando há link ou anúncio em comum, ou criativo/nome quase igual na mesma loja (ex.: links traduzidos). Marketplaces, redes sociais e encurtadores (Temu, Shein, WhatsApp, fb.me...) ficam de fora, porque usam o mesmo link genérico para tudo.
 
+**Marketplaces e redes sociais ficam de fora:** produtos anunciados só por Temu, Shein, AliExpress, Amazon, Walmart, perfis do Instagram/Facebook, WhatsApp, lojas de apps e encurtadores (fb.me, bit.ly...) não aparecem na planilha das palavras-chave nem na aba Mercado (a lista fica em `NOT_STORES` no `monitor.py`). Os dados continuam no banco.
+
 **Armazenamento:** o mercado fica em `dados/mercado.db`, separado do monitor diário, com anúncios em formato enxuto e capa só dos 25 produtos principais de cada busca. Varreduras com mais de 120 dias são apagadas automaticamente.
 
 ## Adicionar, remover e coletar pela planilha

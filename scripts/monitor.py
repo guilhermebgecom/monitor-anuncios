@@ -1534,6 +1534,13 @@ NOT_STORES = ("amazon.", "walmart.", "temu.", "aliexpress.", "alibaba.", "ebay."
               "goo.gl", "bl.ink", "short.io")
 
 
+def is_platform_row(r):
+    """Produto anunciado só por marketplaces, redes sociais, apps ou encurtadores (Temu, Shein, WhatsApp,
+    fb.me...): não é loja, então sai da planilha das palavras-chave e do mercado (o banco guarda tudo)."""
+    hosts = [l["host"] for l in (r.get("lojas") or [])] or [r["key"].split("/")[0]]
+    return all(any(x in h for x in NOT_STORES) for h in hosts)
+
+
 def suggestion_name(host):
     base = re.sub(r"^(www|m|shop|store|us|try|get|go|buy)\.", "", host).split(".")[0]
     return base[:1].upper() + base[1:]
@@ -1845,7 +1852,7 @@ def market_state(mcon, sg):
             N["pending"] = True
             M["niches"].append(N)
             continue
-        rows = rows_for(st, S)
+        rows = [r for r in rows_for(st, S) if not is_platform_row(r)]
         for r in rows:
             r["store"] = st["name"]
             r["kind"] = "market"
@@ -1964,6 +1971,8 @@ def cmd_painel(con, a):
                                     "query": ", ".join(kws), "country": st["country"], "pending": True})
                 continue
             rows = rows_for(st, S)
+            if is_kw:
+                rows = [r for r in rows if not is_platform_row(r)]
             D["stores"].append({"name": st["name"], "kind": "keyword" if is_kw else "store", "query": ", ".join(kws),
                                 "country": st["country"], "date": S["cur"]["run_at"][:10],
                                 "prev": S["prev"]["run_at"][:10] if S["prev"] else None,
