@@ -981,7 +981,7 @@ def cmd_mercado(con, a):
     for sid in targets:
         sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
                            "ORDER BY mord, country", (sid,)).fetchall()
-        plan = [(st, normal if mcon.execute("SELECT 1 FROM runs WHERE store_id=? AND status IN ('ok','partial')",
+        plan = [(st, normal if mcon.execute("SELECT 1 FROM runs WHERE store_id=? AND status IN ('ok','partial') AND n_ads > 0",
                                             (st["id"],)).fetchone() else first) for st in sts]
         est = sum(13 if m >= 150 else (8 if m >= 100 else max(1, 1 + (m - 30 + 9) // 10)) for _, m in plan)
         print(f"== Varredura de mercado: {sid} · {len(plan)} buscas "
