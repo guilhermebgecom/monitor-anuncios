@@ -1036,7 +1036,7 @@ function renderCands() {
     return `<div class="card sug">
       <span class="rk">#${i + 1}</span>
       ${profIcons({ lojas: [{ host: c.host }] })}<a class="host" href="https://${esc(c.host)}" target="_blank" rel="noopener noreferrer">${esc(c.host)}</a>
-      ${c.total != null ? `<div class="ctot" title="Busca pelo domínio na Biblioteca de Anúncios, verificada em ${br(c.total_date)}"><b>~${c.total.toLocaleString("pt-BR")}</b> anúncios ativos na Biblioteca <span>· ${br(c.total_date)}</span></div>` : ""}
+      ${c.total != null ? `<div class="ctot" title="Busca pelo domínio na Biblioteca de Anúncios, verificada em ${br(c.total_date)}"><b>${c.total > 50000 ? "+50 mil" : "~" + c.total.toLocaleString("pt-BR")}</b> anúncios ativos na Biblioteca <span>· ${br(c.total_date)}</span></div>` : ""}
       <div class="kws">${c.ads} anúncio${c.ads > 1 ? "s" : ""} na amostra · ${c.n_searches} busca${c.n_searches > 1 ? "s" : ""}</div>
       <div class="also" style="margin:0 0 8px">${c.searches.map(x => `<span class="chip-s">${esc(x.niche || "")}${multi ? ` · ${flag(x.cc)} ${esc(x.cc)}` : ""}</span>`).join("")}</div>
       <ul>${c.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
