@@ -276,7 +276,9 @@
   .cell .d { font-size: 11.5px; font-weight: 600; display: block; }
   .cell .d.up { color: var(--up); } .cell .d.down { color: var(--down); } .cell .d.flat { color: var(--muted); }
   .cell.pend { background: none; color: var(--muted); font-size: 12px; cursor: default; }
-  .mx .hosts { text-align: left; white-space: normal; font-size: 12.5px; color: var(--muted); min-width: 200px; }
+  .mx .hosts { text-align: left; white-space: nowrap; font-size: 12.5px; color: var(--muted); width: 1%; }
+  .mx.ml th, .mx.ml td { padding-left: 22px; padding-right: 22px; }
+  .mx .gr .d { font-size: 13px; font-weight: 600; } .mx .gr .d.up { color: var(--up); } .mx .gr .d.down { color: var(--down); } .mx .gr .d.flat { color: var(--muted); font-weight: 400; }
   .mk-back { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 12px;
              background: var(--accent-soft); border-radius: 10px; font-size: 13px; }
   .mk-back .btn { padding: 3px 10px; }
@@ -1099,7 +1101,7 @@ function renderMercadoBody() {
   $("#mk-view").hidden = !multi; $("#mk-view").value = view;
   // "Ordenar e colorir por" só em segmentos com vários países; com 1 país ordena-se pelo título das colunas
   ["#mk-lbl", "#mk-metric", "#mk-dir"].forEach(s => { $(s).hidden = !multi; });
-  if (!multi && !["total", "hosts", "drop_pct", "scaling"].includes(state.mkmetric)) { state.mkmetric = "total"; state.mkdir = -1; }
+  if (!multi && !["total", "hosts", "drop_pct", "scaling", "growth"].includes(state.mkmetric)) { state.mkmetric = "total"; state.mkdir = -1; }
   $("#mk-cc").hidden = !multi || view === "matrix";
   $("#mk-cc").innerHTML = `<option value="">Todos os países</option>` + (M.countries || []).map(c => `<option value="${c}" ${state.mkcc === c ? "selected" : ""}>${flag(c)} ${c}</option>`).join("");
   const met = MK[state.mkmetric], done = M.niches.filter(n => !n.pending);
@@ -1124,12 +1126,12 @@ function renderMercadoBody() {
       .sort((a, b) => cmpv(a.pending ? null : met.v(a), b.pending ? null : met.v(b)) || (a.ord - b.ord));
     const tmax = Math.max(...done.map(n => n.total || 0), 0), shadeT = (n) => tmax ? (n.total || 0) / tmax : 0;   // cor = total da própria célula
     const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
-    $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${sh("total", "Anúncios ativos na Biblioteca")}${sh("hosts", "Lojas na amostra")}
-      ${sh("drop_pct", "🛒 Dropshipping")}${sh("scaling", "🚀 Escalando")}<th class="hosts">Principais lojas</th></tr></thead><tbody>` +
-      rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="5" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
-        : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shadeT(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span>${deltaLine(n)}</button></td>
-          <td>${n.hosts}</td><td>${n.drop_pct}%</td><td>${n.scaling}</td>
-          <td class="hosts">${n.top_hosts.slice(0, 3).map(h => `${(profOf(h.host) || {}).icon || ""} ${esc(h.host)} (${h.ads})`).join(" · ")}</td></tr>`).join("") +
+    $("#mk-body").innerHTML = `<table class="mx ml"><thead><tr><th>Nicho</th>${sh("total", "Anúncios ativos na Biblioteca")}${sh("hosts", "Lojas na amostra")}
+      ${sh("drop_pct", "🛒 Dropshipping")}${sh("scaling", "🚀 Escalando")}${sh("growth", "📈 Crescimento")}<th class="hosts">Principais lojas</th></tr></thead><tbody>` +
+      rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="6" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
+        : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shadeT(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span></button></td>
+          <td>${n.hosts}</td><td>${n.drop_pct}%</td><td>${n.scaling}</td><td class="gr">${deltaLine(n)}</td>
+          <td class="hosts">${n.top_hosts.slice(0, 3).map(h => `<div>${(profOf(h.host) || {}).icon || ""} ${esc(h.host)} (${h.ads})</div>`).join("")}</td></tr>`).join("") +
       `</tbody></table>`;
   }
 }
