@@ -25,7 +25,8 @@
       "paises": ["DE", "FR", "IT", "ES", "NL"],
       "lojas": [
         {"nome": "Freudewing", "site": "freudewing.de", "pais": "DE"},
-        {"nome": "Fotostudi", "site": "fotostudi.de", "pais": "DE"}
+        {"nome": "Fotostudi", "site": "fotostudi.de", "pais": "DE"},
+        {"nome": "Schickort", "site": "schickort.de", "pais": "DE"}
       ]
     },
     {
