@@ -2079,12 +2079,14 @@ KW_CATS = [
     ("🛡️ Garantia", r"\b(warranty|guarantee|money back|refund|returns?|garantia|garantie|garanzia|garant[íi]a|rimbors\w*|"
                     r"devoluci[óo]n|rembours\w*|geld terug|zur[üu]ck|niet goed)\b|\bX (day|days|dias|tage|jours|giorni|d[íi]as|dagen)\b"),
     ("⏳ Urgência", r"\b(limited|today|ends|last|lasts|hurry|hoje|[úu]ltim\w*|heute|nur noch|letzte\w*|aujourd'hui|derni\w*|oggi|hoy|"
-                    r"vandaag|laatste|stock|estoque|lager|scorte|esgot\w*|ausverkauft|while supplies)\b"),
+                    r"vandaag|laatste|stock|estoque|lager|scorte|esgot\w*|ausverkauft|while supplies)\b|"
+                    r"\b(don'?t miss|n[ãa]o perca|nicht verpassen|ne manquez|non perdere|no te pierdas|mis (het )?niet)\b"),
     ("⭐ Prova social", r"\b(customers?|reviews?|rated|bestsellers?|best ?seller|clientes|avalia\w*|kunden|bewertung\w*|clients|avis|"
                        r"clienti|recension\w*|klanten|tevreden|beoordel\w*)\b"),
 ]
 
 
+KW_UPTO = {"hasta", "tot", "fino", "jusqu'à", "bis", "até", "upto", "contra"}   # "até 50%" sozinho não diz nada
 KW_EDGE = {"off", "korting", "rabatt", "sconto", "descuento", "guarantee", "warranty", "garantie"}
 KW_FREE = {"free", "gratis", "grátis", "gratuit", "gratuite", "gratuita", "kostenlos"}
 
@@ -2129,13 +2131,21 @@ def market_keywords(mcon, sg, profiles, top=30):
         g["kw"] |= {" ".join(_kw_norm(t.lower()) for t in KW_TOK.findall(json.loads(r["keywords"] or '[""]')[0]))}
         toks = [t.lower() for t in KW_TOK.findall(f"{r['title'] or ''} \n {r['body'] or ''}")]
         norm = [_kw_norm(t) for t in toks]
+        for j in range(len(norm) - 1, 0, -1):                   # "50 %" = "50%"
+            if norm[j] == "%" and norm[j - 1] == "X":
+                norm[j - 1:j + 1] = ["X%"]; toks[j - 1:j + 1] = [toks[j - 1] + toks[j]]
         grams = {}
         for n in (1, 2, 3, 4):
             for i in range(len(norm) - n + 1):
                 w = norm[i:i + n]
-                if not any(_kw_content(x) for x in w) or w[0] in KW_STOP or w[-1] in KW_STOP:
+                if not any(_kw_content(x) for x in w) or w[0] in KW_STOP or w[-1] in KW_STOP or w[-1] in KW_UPTO:
                     continue
-                if n == 1 and len(w[0]) < 4:
+                # direcionado: 2+ palavras com sentido ("envío gratis", "geld terug") ou 1 palavra junto de um número
+                # de oferta ("X% korting", "X+X gratis", "$ X off"); palavra solta ("entrega", "pago") ou número com
+                # unidade ("X day", "X sekunden") é genérico demais para uma busca na Biblioteca
+                nc = sum(1 for x in w if _kw_content(x))
+                if nc < 2 and not (nc == 1 and any(x in ("X%", "X+X", "%", "$", "€", "£") for x in w)
+                                   and not any(x in KW_UPTO for x in w)):
                     continue
                 # pedaço entre duas frases ("50% OFF + FREE SHIPPING" → "off free"): descarta
                 if n > 1 and (w[0] in KW_EDGE or (w[-1] in KW_FREE and (w[-2] in KW_EDGE or w[-2].endswith("%")))):
@@ -2159,7 +2169,8 @@ def market_keywords(mcon, sg, profiles, top=30):
                 continue
             lift = (c / max(g["nd"], 1)) / ((g["other"][x] + 1) / (g["no"] + 1))
             cat = next((name for name, rx in KW_CATS if re.search(rx, x)), None)
-            if lift < 2 or (not cat and (len(x.split()) == 1 and lift < 6)):
+            # só oferta e persuasão: frases sem categoria ("every time", "elke dag") são texto solto ou do produto
+            if lift < 2 or not cat:
                 continue
             res[x] = {"nh": nh, "nn": nn, "lift": round(lift, 1), "ads": c, "cat": cat}
         for x in list(res):        # trecho coberto por expressão maior usada por quase as mesmas lojas
