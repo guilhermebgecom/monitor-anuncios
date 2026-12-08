@@ -534,7 +534,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mkdir: -1, mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkdir: -1, kwsort: "", kwdir: -1, mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -1071,9 +1071,12 @@ function renderKws() {
       <td class="act"><div>${acts}</div></td></tr>`;
   };
   const table = (title, list) => !list.length ? "" : `${title ? `<h3 class="mk-h" style="margin-top:14px">${title}</h3>` : ""}
-    <div class="panel scroll"><table class="kw-t"><thead><tr><th>Termo</th><th class="hide-m">Tipo</th><th class="num">Lojas</th>
-    <th class="num hide-m">Nichos</th><th class="num hide-m">× outras lojas</th><th class="ex">Lojas que usam</th><th></th></tr></thead>
-    <tbody>${list.map(row).join("")}</tbody></table></div>`;
+    <div class="panel scroll"><table class="kw-t"><thead><tr><th>Termo</th><th class="hide-m">Tipo</th>${ksh("hosts", "Lojas", "num")}
+    ${ksh("niches", "Nichos", "num hide-m")}${ksh("lift", "× outras lojas", "num hide-m")}<th class="ex">Lojas que usam</th><th></th></tr></thead>
+    <tbody>${ksort(list).map(row).join("")}</tbody></table></div>`;
+  // ordenar por Lojas / Nichos / × outras lojas (sem escolha: a ordem de relevância calculada)
+  const ksh = (k, label, cls) => `<th class="sort ${cls}" data-kwsort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.kwsort === k ? `<span class="arrow">${state.kwdir < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
+  const ksort = (list) => !state.kwsort ? list : [...list].sort((a, b) => (a[state.kwsort] - b[state.kwsort]) * state.kwdir || b.score - a.score);
   const off = V.terms.filter(t => t.cat), other = V.terms.filter(t => !t.cat).slice(0, 12);
   $("#kw-body").innerHTML = `<p class="kw-meta">Base: ${V.drop_ads} anúncios de ${V.drop_hosts} lojas 🛒 dropshipping${cc !== "*" ? ` em ${flag(cc)} ${cc}` : ""}, comparados com ${V.other_ads} anúncios das outras lojas.
       ${V.drop_hosts < 30 ? " <b>Amostra pequena: use os termos com cautela.</b>" : ""}</p>` +
@@ -1188,6 +1191,8 @@ $("#mk-cc").addEventListener("change", (ev) => { state.mkcc = ev.target.value; r
 $("#mk-dir").addEventListener("click", () => { state.mkdir = -state.mkdir; renderMercado(); });
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest("[data-niche]"); if (c) { openNiche(c.dataset.niche); return; }
+  const ks = ev.target.closest("[data-kwsort]");
+  if (ks) { const k = ks.dataset.kwsort; if (state.kwsort === k) state.kwdir = -state.kwdir; else { state.kwsort = k; state.kwdir = -1; } renderKws(); return; }
   const ms = ev.target.closest("[data-mksort]");
   if (ms) { const k = ms.dataset.mksort; if (state.mkmetric === k) state.mkdir = -state.mkdir; else { state.mkmetric = k; state.mkdir = -1; } renderMercado(); return; }
   const p = ev.target.closest("[data-nprod]"); if (p) { showMarketProducts(p.dataset.nprod); return; }
