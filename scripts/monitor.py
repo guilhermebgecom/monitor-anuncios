@@ -270,11 +270,18 @@ def canonical_keys(keys, known):
     return {k: v for k, v in alias.items() if k in keys and k != v}
 
 
+GENERIC_LAST = re.compile(r"^(adv|advertorial|adv\d*|lander|lp|landing|index|offer|page|pages|presell|pre|checkout|order|"
+                          r"step\d*|v\d+|\d+|[a-c]|sale|promo|special|go|start|home|quiz|survey)([-_]?\d+)?$", re.I)
+
+
 def label_from_key(key):
     host, _, path = key.partition("/")
     seg = [s for s in path.split("?")[0].split("/") if s]
     if not seg:
         return f"Página inicial ({host})"
+    # último trecho genérico ("…/flexisoin/adv", "…/produto-x/lander"): o nome vem do trecho anterior
+    while len(seg) > 1 and GENERIC_LAST.match(seg[-1].replace(".html", "")):
+        seg = seg[:-1]
     words = seg[-1].replace(".html", "").replace("_", "-").split("-")
     words = [w.upper() if w in ACRONYMS else w for w in words if w]
     name = " ".join(words)
@@ -1982,20 +1989,22 @@ def market_candidates(M, rows, profiles, monitored, top=24):
             x["products"].append(r)
     out = []
     for h, x in H.items():
+        x["products"] = merge_candidate_products(x["products"], h)
         scaled = [p for p in x["products"] if p["active"] >= 3 and (p.get("oldest") or 0) >= 30]
         ns = len(x["searches"])
         if ns < 3 and not scaled:
             continue
         reasons = []
-        if ns >= 3:
-            reasons.append(f"aparece em {ns} buscas (testa vários produtos)")
+        if ns >= 3 and len(x["products"]) >= 2:
+            reasons.append(f"aparece em {ns} buscas com {len(x['products'])} produtos (testa vários produtos)")
+        elif ns >= 3:
+            reasons.append(f"o mesmo produto aparece em {ns} buscas")
         if scaled:
             reasons.append(f"{len(scaled)} produto{'s' if len(scaled) > 1 else ''} com 3+ anúncios rodando há 30+ dias")
         dups = sum(a.get("dup") or 1 for p in x["products"] for a in p["ads"])
         if dups >= 2 * len(x["ads"]) and len(x["ads"]) >= 3:
             reasons.append(f"criativos duplicados {dups}×")
-        prods = sorted({(p["store"], p["key"]): p for p in x["products"]}.values(),
-                       key=lambda p: (-(p in scaled), -p["active"]))[:4]
+        prods = sorted(x["products"], key=lambda p: (-(p in scaled), -p["active"]))[:4]
         ccs = defaultdict(int)
         for v in x["searches"].values():
             ccs[v["cc"]] += 1
@@ -2007,6 +2016,44 @@ def market_candidates(M, rows, profiles, monitored, top=24):
                     "score": 3 * len(scaled) + 2 * ns + len(x["ads"]) / 3})
     out.sort(key=lambda c: -c["score"])
     return out[:top]
+
+
+def merge_candidate_products(prods, host):
+    """Junta o mesmo produto de uma loja visto em buscas diferentes (mesmo link, "também em" ou
+    same_product), contando cada anúncio da loja uma vez. O clique abre a busca com mais anúncios."""
+    prods = list({(p["store"], p["key"]): p for p in prods}.values())
+    n = len(prods)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    ids = {(p["store"], p["key"]): i for i, p in enumerate(prods)}
+    for i, p in enumerate(prods):
+        for x in p.get("also") or []:
+            j = ids.get((x["store"], x["key"]))
+            if j is not None:
+                parent[find(i)] = find(j)
+    for i in range(n):
+        for j in range(i + 1, n):
+            same_title = (prods[i].get("name") or "").strip().lower() == (prods[j].get("name") or "").strip().lower()
+            if find(i) != find(j) and (prods[i]["key"] == prods[j]["key"] or same_title or same_product(prods[i], prods[j])):
+                parent[find(i)] = find(j)
+    groups = defaultdict(list)
+    for i in range(n):
+        groups[find(i)].append(prods[i])
+    out = []
+    for mem in groups.values():
+        best = max(mem, key=lambda p: p["active"])
+        ads = {a["id"]: a for p in mem for a in p["ads"] if a.get("loja", host) == host} or \
+              {a["id"]: a for p in mem for a in p["ads"]}
+        olds = [p.get("oldest") for p in mem if p.get("oldest") is not None]
+        m = dict(best, ads=list(ads.values()), active=len(ads), oldest=max(olds) if olds else None,
+                 cover=best.get("cover") or next((p["cover"] for p in mem if p.get("cover")), None))
+        out.append(m)
+    return out
 
 
 def market_summary(M, rows_all, profiles):
