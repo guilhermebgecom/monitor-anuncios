@@ -59,8 +59,6 @@
   th.sort { cursor: pointer; user-select: none; }
   th.sort:hover { color: var(--text); }
   th .arrow { font-size: 10px; margin-left: 3px; }
-  th .arrow.idle { opacity: .45; }
-  table.mx th.sort { white-space: normal; line-height: 1.3; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr:last-child td { border-bottom: 0; }
   .thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--surface-2); display: block; }
@@ -262,7 +260,7 @@
   .mk-sub .n { font-weight: 500; color: var(--muted); margin-left: 2px; }
   @media (max-width: 640px) { .mk-sub { width: 100%; margin: 0 0 4px; max-width: 100%; overflow-x: auto; }
     .mk-sub button { flex: 1 0 auto; padding: 7px 8px; font-size: 13px; } .mk-sub .lg { display: none; } }
-  .mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; }
+  .mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; table-layout: auto; }
   .mx th, .mx td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   .mx th:first-child, .mx td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
   .mx thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: var(--surface-2); }
@@ -1077,7 +1075,7 @@ function renderKws() {
     ${ksh("niches", "Nichos", "num hide-m")}${ksh("lift", "× outras lojas", "num hide-m")}<th class="ex">Lojas que usam</th><th></th></tr></thead>
     <tbody>${ksort(list).map(row).join("")}</tbody></table></div>`;
   // ordenar por Lojas / Nichos / × outras lojas (sem escolha: a ordem de relevância calculada)
-  const ksh = (k, label, cls) => `<th class="sort ${cls}" data-kwsort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.kwsort === k ? `<span class="arrow">${state.kwdir < 0 ? "▼" : "▲"}</span>` : `<span class="arrow idle">↕</span>`}</th>`;
+  const ksh = (k, label, cls) => `<th class="sort ${cls}" data-kwsort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.kwsort === k ? `<span class="arrow">${state.kwdir < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
   const ksort = (list) => !state.kwsort ? list : [...list].sort((a, b) => (a[state.kwsort] - b[state.kwsort]) * state.kwdir || b.score - a.score);
   const off = V.terms.filter(t => t.cat), other = V.terms.filter(t => !t.cat).slice(0, 12);
   $("#kw-body").innerHTML = `<p class="kw-meta">Base: ${V.drop_ads} anúncios de ${V.drop_hosts} lojas 🛒 dropshipping${cc !== "*" ? ` em ${flag(cc)} ${cc}` : ""}, comparados com ${V.other_ads} anúncios das outras lojas.
@@ -1125,7 +1123,7 @@ function renderMercadoBody() {
     const rows = M.niches.filter(n => !state.mkcc || n.cc === state.mkcc)
       .sort((a, b) => cmpv(a.pending ? null : met.v(a), b.pending ? null : met.v(b)) || (a.ord - b.ord));
     const tmax = Math.max(...done.map(n => n.total || 0), 0), shadeT = (n) => tmax ? (n.total || 0) / tmax : 0;   // cor = total da própria célula
-    const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : `<span class="arrow idle">↕</span>`}</th>`;
+    const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
     $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${sh("total", "Anúncios ativos na Biblioteca")}${sh("hosts", "Lojas na amostra")}
       ${sh("drop_pct", "🛒 Dropshipping")}${sh("scaling", "🚀 Escalando")}<th class="hosts">Principais lojas</th></tr></thead><tbody>` +
       rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="5" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
