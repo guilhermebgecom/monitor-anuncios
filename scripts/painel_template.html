@@ -59,6 +59,8 @@
   th.sort { cursor: pointer; user-select: none; }
   th.sort:hover { color: var(--text); }
   th .arrow { font-size: 10px; margin-left: 3px; }
+  th .arrow.idle { opacity: .45; }
+  table.mx th.sort { white-space: normal; line-height: 1.3; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr:last-child td { border-bottom: 0; }
   .thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--surface-2); display: block; }
@@ -396,7 +398,7 @@
         <button data-mksub="cands" role="tab">🎯 Lojas<span class="lg"> candidatas</span> <span class="n" id="n-cands"></span></button>
         <button data-mksub="kws" role="tab">🔎 Palavras-chave<span class="lg"> candidatas</span> <span class="n" id="n-kws"></span></button>
       </div>
-      <span class="lbl mk-nich">Ordenar e colorir por</span>
+      <span class="lbl mk-nich" id="mk-lbl">Ordenar e colorir por</span>
       <select id="mk-metric" class="mk-nich" aria-label="Métrica">
         <option value="total">Anúncios ativos na Biblioteca</option>
         <option value="growth">Crescimento desde a varredura anterior</option>
@@ -1028,7 +1030,7 @@ function renderCands() {
   if (state.mksub === "kws") renderKws();
   document.querySelectorAll("[data-mksub]").forEach(b => b.classList.toggle("on", b.dataset.mksub === state.mksub));
   // #mk-view e #mk-cc: visibilidade definida por renderMercadoBody (só em segmentos com vários países)
-  document.querySelectorAll("#tab-mercado .mk-nich").forEach(e => { if (cands) e.hidden = true; else if (e.id !== "mk-view" && e.id !== "mk-cc") e.hidden = false; });
+  document.querySelectorAll("#tab-mercado .mk-nich").forEach(e => { if (cands) e.hidden = true; else if (!["mk-view", "mk-cc", "mk-lbl", "mk-metric", "mk-dir"].includes(e.id)) e.hidden = false; });
   $("#mk-cands-wrap").hidden = state.mksub !== "cands";
   $("#mk-cands-empty").hidden = state.mksub !== "cands" || C.length > 0;
   const multi = (M && (M.countries || []).length > 1);
@@ -1075,7 +1077,7 @@ function renderKws() {
     ${ksh("niches", "Nichos", "num hide-m")}${ksh("lift", "× outras lojas", "num hide-m")}<th class="ex">Lojas que usam</th><th></th></tr></thead>
     <tbody>${ksort(list).map(row).join("")}</tbody></table></div>`;
   // ordenar por Lojas / Nichos / × outras lojas (sem escolha: a ordem de relevância calculada)
-  const ksh = (k, label, cls) => `<th class="sort ${cls}" data-kwsort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.kwsort === k ? `<span class="arrow">${state.kwdir < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
+  const ksh = (k, label, cls) => `<th class="sort ${cls}" data-kwsort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.kwsort === k ? `<span class="arrow">${state.kwdir < 0 ? "▼" : "▲"}</span>` : `<span class="arrow idle">↕</span>`}</th>`;
   const ksort = (list) => !state.kwsort ? list : [...list].sort((a, b) => (a[state.kwsort] - b[state.kwsort]) * state.kwdir || b.score - a.score);
   const off = V.terms.filter(t => t.cat), other = V.terms.filter(t => !t.cat).slice(0, 12);
   $("#kw-body").innerHTML = `<p class="kw-meta">Base: ${V.drop_ads} anúncios de ${V.drop_hosts} lojas 🛒 dropshipping${cc !== "*" ? ` em ${flag(cc)} ${cc}` : ""}, comparados com ${V.other_ads} anúncios das outras lojas.
@@ -1097,6 +1099,9 @@ function renderMercadoBody() {
   const cmpv = (a, b) => a == null && b == null ? 0 : a == null ? 1 : b == null ? -1 : (a - b) * D;
   const view = multi ? (state.mkview || "matrix") : "list";
   $("#mk-view").hidden = !multi; $("#mk-view").value = view;
+  // "Ordenar e colorir por" só em segmentos com vários países; com 1 país ordena-se pelo título das colunas
+  ["#mk-lbl", "#mk-metric", "#mk-dir"].forEach(s => { $(s).hidden = !multi; });
+  if (!multi && !["total", "hosts", "drop_pct", "scaling"].includes(state.mkmetric)) { state.mkmetric = "total"; state.mkdir = -1; }
   $("#mk-cc").hidden = !multi || view === "matrix";
   $("#mk-cc").innerHTML = `<option value="">Todos os países</option>` + (M.countries || []).map(c => `<option value="${c}" ${state.mkcc === c ? "selected" : ""}>${flag(c)} ${c}</option>`).join("");
   const met = MK[state.mkmetric], done = M.niches.filter(n => !n.pending);
@@ -1119,11 +1124,12 @@ function renderMercadoBody() {
   } else {
     const rows = M.niches.filter(n => !state.mkcc || n.cc === state.mkcc)
       .sort((a, b) => cmpv(a.pending ? null : met.v(a), b.pending ? null : met.v(b)) || (a.ord - b.ord));
-    const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
+    const tmax = Math.max(...done.map(n => n.total || 0), 0), shadeT = (n) => tmax ? (n.total || 0) / tmax : 0;   // cor = total da própria célula
+    const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : `<span class="arrow idle">↕</span>`}</th>`;
     $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${sh("total", "Anúncios ativos na Biblioteca")}${sh("hosts", "Lojas na amostra")}
       ${sh("drop_pct", "🛒 Dropshipping")}${sh("scaling", "🚀 Escalando")}<th class="hosts">Principais lojas</th></tr></thead><tbody>` +
       rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="5" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
-        : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shade(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span>${deltaLine(n)}</button></td>
+        : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shadeT(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span>${deltaLine(n)}</button></td>
           <td>${n.hosts}</td><td>${n.drop_pct}%</td><td>${n.scaling}</td>
           <td class="hosts">${n.top_hosts.slice(0, 3).map(h => `${(profOf(h.host) || {}).icon || ""} ${esc(h.host)} (${h.ads})`).join(" · ")}</td></tr>`).join("") +
       `</tbody></table>`;
