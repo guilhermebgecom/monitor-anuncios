@@ -24,7 +24,8 @@
       "nome": "Europa 🇪🇺",
       "paises": ["DE", "FR", "IT", "ES", "NL"],
       "lojas": [
-        {"nome": "Freudewing", "site": "freudewing.de", "pais": "DE"}
+        {"nome": "Freudewing", "site": "freudewing.de", "pais": "DE"},
+        {"nome": "Fotostudi", "site": "fotostudi.de", "pais": "DE"}
       ]
     },
     {
