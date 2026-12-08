@@ -404,6 +404,7 @@
         <option value="scaling">🚀 Produtos escalando</option>
         <option value="hosts">Lojas na amostra</option>
       </select>
+      <button id="mk-dir" class="btn mk-nich" type="button" title="Inverter a ordem"></button>
       <select id="mk-view" class="mk-nich" aria-label="Visão"><option value="matrix">Visão: nichos × países</option><option value="list">Visão: lista</option></select>
       <select id="mk-cc" class="mk-nich" aria-label="País"></select>
     </div>
@@ -533,7 +534,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkdir: -1, mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -1088,6 +1089,9 @@ function renderMercadoBody() {
     (pend && M.last ? ` · ${pend} busca${pend > 1 ? "s" : ""} nova${pend > 1 ? "s" : ""} entra${pend > 1 ? "m" : ""} na próxima varredura` : "");
   $("#b-sweep").title = `Varrer agora os ${M.niches.length} nichos deste segmento (~${est} créditos)`;
   $("#mk-metric").value = state.mkmetric;
+  $("#mk-dir").textContent = state.mkdir < 0 ? "▼ Maior primeiro" : "▲ Menor primeiro";
+  const D = state.mkdir;                       // -1 = maior primeiro; 1 = menor primeiro (sem valor vai sempre para o fim)
+  const cmpv = (a, b) => a == null && b == null ? 0 : a == null ? 1 : b == null ? -1 : (a - b) * D;
   const view = multi ? (state.mkview || "matrix") : "list";
   $("#mk-view").hidden = !multi; $("#mk-view").value = view;
   $("#mk-cc").hidden = !multi || view === "matrix";
@@ -1105,15 +1109,16 @@ function renderMercadoBody() {
     const at = (niche, cc) => M.niches.find(n => n.niche === niche && n.cc === cc);
     const score = (niche) => { const xs = M.countries.map(c => at(niche, c)).filter(n => n && !n.pending).map(n => met.v(n)).filter(v => v != null);
       return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : -Infinity; };
-    niches.sort((a, b) => score(b) - score(a));
+    niches.sort((a, b) => { const x = score(a), y = score(b); return cmpv(x === -Infinity ? null : x, y === -Infinity ? null : y); });
     $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${M.countries.map(c => `<th>${flag(c)} ${c}</th>`).join("")}</tr></thead><tbody>` +
       niches.map(ni => { const any = M.niches.find(n => n.niche === ni);
         return `<tr>${nameCell(any, false)}${M.countries.map(c => `<td>${cell(at(ni, c))}</td>`).join("")}</tr>`; }).join("") + `</tbody></table>`;
   } else {
     const rows = M.niches.filter(n => !state.mkcc || n.cc === state.mkcc)
-      .sort((a, b) => (met.v(b) ?? -Infinity) - (met.v(a) ?? -Infinity) || (a.ord - b.ord));
-    $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th><th>Anúncios ativos na Biblioteca</th><th>Lojas na amostra</th>
-      <th>🛒 Dropshipping</th><th>🚀 Escalando</th><th class="hosts">Principais lojas</th></tr></thead><tbody>` +
+      .sort((a, b) => cmpv(a.pending ? null : met.v(a), b.pending ? null : met.v(b)) || (a.ord - b.ord));
+    const sh = (k, label) => `<th class="sort" data-mksort="${k}" title="Ordenar (clique de novo para inverter)">${label}${state.mkmetric === k ? `<span class="arrow">${D < 0 ? "▼" : "▲"}</span>` : ""}</th>`;
+    $("#mk-body").innerHTML = `<table class="mx"><thead><tr><th>Nicho</th>${sh("total", "Anúncios ativos na Biblioteca")}${sh("hosts", "Lojas na amostra")}
+      ${sh("drop_pct", "🛒 Dropshipping")}${sh("scaling", "🚀 Escalando")}<th class="hosts">Principais lojas</th></tr></thead><tbody>` +
       rows.map(n => n.pending ? `<tr>${nameCell(n, true)}<td colspan="5" style="text-align:left;color:var(--muted)">aguardando a próxima varredura</td></tr>`
         : `<tr>${nameCell(n, true)}<td><button class="cell" data-niche="${esc(n.store)}" style="--v:${shade(n).toFixed(2)}"><span class="v">${kfmt(n.total)}</span>${deltaLine(n)}</button></td>
           <td>${n.hosts}</td><td>${n.drop_pct}%</td><td>${n.scaling}</td>
@@ -1177,11 +1182,14 @@ async function showMarketProducts(store) {
   state.store = store; state.tab = "produtos"; $("#f-store").value = store; render();
   window.scrollTo({ top: $("#mainbar").offsetTop - 8, behavior: "smooth" });
 }
-$("#mk-metric").addEventListener("change", (ev) => { state.mkmetric = ev.target.value; renderMercado(); });
+$("#mk-metric").addEventListener("change", (ev) => { state.mkmetric = ev.target.value; state.mkdir = -1; renderMercado(); });
 $("#mk-view").addEventListener("change", (ev) => { state.mkview = ev.target.value; renderMercado(); });
 $("#mk-cc").addEventListener("change", (ev) => { state.mkcc = ev.target.value; renderMercado(); });
+$("#mk-dir").addEventListener("click", () => { state.mkdir = -state.mkdir; renderMercado(); });
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest("[data-niche]"); if (c) { openNiche(c.dataset.niche); return; }
+  const ms = ev.target.closest("[data-mksort]");
+  if (ms) { const k = ms.dataset.mksort; if (state.mkmetric === k) state.mkdir = -state.mkdir; else { state.mkmetric = k; state.mkdir = -1; } renderMercado(); return; }
   const p = ev.target.closest("[data-nprod]"); if (p) { showMarketProducts(p.dataset.nprod); return; }
   const w = ev.target.closest("[data-nsweep]"); if (w) { sweepOne(w, w.dataset.nsweep); return; }
   const cp = ev.target.closest("[data-cprod]");
