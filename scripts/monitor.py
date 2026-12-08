@@ -26,7 +26,7 @@ import sqlite3
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -2056,6 +2056,136 @@ def merge_candidate_products(prods, host):
     return out
 
 
+# ---------------- palavras-chave candidatas (termos recorrentes nos anúncios dropshipping) ----------------
+
+KW_STOP = set("""a an the and or but if of to in on at by for with from as is are was were be been being it its it's this that these those i me my we our you your he she her his they them their there here what which who how why when
+so not no yes do does did done have has had can could will would should may might just than then too very more most also only all any each some such own same up down out over under again about into
+through during before after above below once both few other nor now get got go one two
+o os as um uma uns umas e ou mas se de do da dos das no na nos nas em por para com sem sob sobre que quem qual como quando onde é são foi ser ter tem isso isto esse essa este esta seu sua seus suas meu minha você vocês ele ela eles elas eu nós já não sim mais muito muita também só até ao aos à às pelo pela pelos pelas
+der die das den dem des ein eine einer einen einem eines und oder aber wenn von zu im in am an auf für mit aus bei nach vor über unter um durch ist sind war waren sein hat haben wird werden kann können ich du er sie es wir ihr mein meine dein deine seine ihre unser dass nicht kein keine auch nur noch schon so wie was wer wo als da dieser diese dieses diesem diesen jetzt hier sich man habe hatte
+le la les un une des du de et ou mais si à au aux en dans sur sous par pour avec sans que qui quoi comment quand où est sont était être avoir ont je tu il elle nous vous ils elles mon ma mes ton ta tes son sa ses notre votre leur ce cet cette ces ne pas plus aussi très tout tous toute toutes ça y j'ai n'est suis
+il lo la i gli le un uno una e o ma se di da del della dei delle degli al alla ai alle in nel nella sulla con per su tra fra che chi come quando dove è sono era essere avere ha hanno io tu lui lei noi voi loro mio mia tuo tua suo sua non più anche molto tutto tutti questo questa quello quella ci si ne
+el la los las un una unos unas y o pero si de del al en con por para sin sobre que quien como cuando donde es son era ser estar tener tiene yo tú él ella nosotros vosotros ellos mi mis tu tus su sus no más también muy todo toda todos todas este esta ese esa lo le les se ya hace
+de het een en of maar als van te in op aan met voor door bij uit naar om over onder is zijn was waren hebben heeft kan kunnen wordt worden ik jij je hij zij ze wij we jullie mijn jouw haar ons onze dat dit die deze niet geen ook nog al zo hoe wat wie waar er dan s""".split())
+KW_TOK = re.compile(r"\d+(?:[.,]\d{3})*(?:\+\d+)?%?|[a-zà-ÿß]+(?:['’][a-zà-ÿ]+)?|[%$€£]", re.I)
+# categorias de "oferta e persuasão" (em todos os idiomas dos segmentos)
+KW_CATS = [
+    ("💳 Pagamento", r"\b(pague|pagamento|na entrega|cash on delivery|contrassegno|contra ?reembolso|contrareembolso|nachnahme|"
+                    r"auf rechnung|paiement|pago|betaal|achteraf|klarna|paypal|parcel|sem juros)"),
+    ("🚚 Frete", r"\b(shipping|delivery|frete|entrega|versand|lieferung|livraison|spedizione|consegna|env[ií]o|verzending|bezorg)|\b\d+ ?h\b|\bX h\b|horas\b"),
+    ("🎁 Brinde / leve mais", r"\b(free|gratis|gr[áa]tis|gratuit\w*|kostenlos|gifts?|brinde|regalo|cadeau|geschenk|omaggio|leve|compre)\b|\bbuy\b.*\bget\b|X\+X"),
+    ("💸 Desconto", r"%|\b(off|sale|discount|desconto|rabatt|r[ée]duction|promo\w*|sconto|descuento|korting|deal|outlet|soldes|cupom|"
+                   r"coupon|code|codice|c[óo]digo|gutschein|aktion|sparen|save|saving|black friday|cyber monday)\b"),
+    ("🛡️ Garantia", r"\b(warranty|guarantee|money back|refund|returns?|garantia|garantie|garanzia|garant[íi]a|rimbors\w*|"
+                    r"devoluci[óo]n|rembours\w*|geld terug|zur[üu]ck|niet goed)\b|\bX (day|days|dias|tage|jours|giorni|d[íi]as|dagen)\b"),
+    ("⏳ Urgência", r"\b(limited|today|ends|last|lasts|hurry|hoje|[úu]ltim\w*|heute|nur noch|letzte\w*|aujourd'hui|derni\w*|oggi|hoy|"
+                    r"vandaag|laatste|stock|estoque|lager|scorte|esgot\w*|ausverkauft|while supplies)\b"),
+    ("⭐ Prova social", r"\b(customers?|reviews?|rated|bestsellers?|best ?seller|clientes|avalia\w*|kunden|bewertung\w*|clients|avis|"
+                       r"clienti|recension\w*|klanten|tevreden|beoordel\w*)\b"),
+]
+
+
+KW_EDGE = {"off", "korting", "rabatt", "sconto", "descuento", "guarantee", "warranty", "garantie"}
+KW_FREE = {"free", "gratis", "grátis", "gratuit", "gratuite", "gratuita", "kostenlos"}
+
+
+def _kw_norm(tok):
+    if re.fullmatch(r"\d+(?:[.,]\d{3})*(?:\+\d+)?%?", tok):
+        if "+" in tok:
+            return "X+X"
+        return "X%" if tok.endswith("%") else ("X.000" if re.search(r"[.,]\d{3}", tok) else "X")
+    return tok
+
+
+def _kw_content(t):
+    return t not in KW_STOP and t not in ("X", "X.000") and len(t) >= 2
+
+
+def market_keywords(mcon, sg, profiles, top=30):
+    """Termos que se repetem nos textos dos anúncios de lojas 🛒 dropshipping (sinais fortes) das buscas do
+    segmento — por país quando o segmento tem vários. Conta expressões de 1 a 4 palavras (números viram X:
+    "50% off" e "40% off" = "X% off") que aparecem em 3+ lojas e 3+ nichos (genéricas, não do produto),
+    pelo menos 2× mais comuns que nos anúncios das outras lojas, e que não são o termo da própria busca."""
+    rows = mcon.execute("""SELECT s.country cc, s.niche, s.keywords, a.ad_id, a.title, a.body, a.data_json
+        FROM runs r JOIN stores s ON s.id=r.store_id JOIN sightings si ON si.run_id=r.id
+        JOIN ads a ON a.ad_id=si.ad_id AND a.store_id=s.id
+        WHERE s.segment=? AND s.market=1 AND coalesce(s.active,1)=1
+          AND r.id IN (SELECT max(id) FROM runs WHERE status IN ('ok','partial') GROUP BY store_id)""", (sg["id"],)).fetchall()
+    multi = len({r["cc"] for r in rows}) > 1
+    G = defaultdict(lambda: {"hosts": defaultdict(set), "niches": defaultdict(set), "n": Counter(), "other": Counter(),
+                             "raw": defaultdict(Counter), "nd": 0, "no": 0, "kw": set(), "dh": set()})
+    seen = set()
+    for r in rows:
+        cc = r["cc"] if multi else "*"
+        if (cc, r["ad_id"]) in seen:
+            continue
+        seen.add((cc, r["ad_id"]))
+        links = product_links(json.loads(r["data_json"] or "{}"))
+        host = (urlparse(links[0]).hostname or "").removeprefix("www.") if links else ""
+        if not host or is_platform_host(host):
+            continue
+        g = G[cc]
+        g["kw"] |= {" ".join(_kw_norm(t.lower()) for t in KW_TOK.findall(json.loads(r["keywords"] or '[""]')[0]))}
+        toks = [t.lower() for t in KW_TOK.findall(f"{r['title'] or ''} \n {r['body'] or ''}")]
+        norm = [_kw_norm(t) for t in toks]
+        grams = {}
+        for n in (1, 2, 3, 4):
+            for i in range(len(norm) - n + 1):
+                w = norm[i:i + n]
+                if not any(_kw_content(x) for x in w) or w[0] in KW_STOP or w[-1] in KW_STOP:
+                    continue
+                if n == 1 and len(w[0]) < 4 and "%" not in w[0]:
+                    continue
+                # pedaço entre duas frases ("50% OFF + FREE SHIPPING" → "off free"): descarta
+                if n > 1 and (w[0] in KW_EDGE or (w[-1] in KW_FREE and (w[-2] in KW_EDGE or w[-2].endswith("%")))):
+                    continue
+                grams[" ".join(w)] = " ".join(toks[i:i + n])
+        if (profiles.get(host) or {}).get("profile") == "dropshipping":
+            g["nd"] += 1
+            g["dh"].add(host)
+            for x, raw in grams.items():
+                g["n"][x] += 1; g["hosts"][x].add(host); g["niches"][x].add(r["niche"]); g["raw"][x][raw] += 1
+        else:
+            g["no"] += 1
+            for x in grams:
+                g["other"][x] += 1
+    out = {}
+    for cc, g in G.items():
+        res = {}
+        for x, c in g["n"].items():
+            nh, nn = len(g["hosts"][x]), len(g["niches"][x])
+            if nh < 3 or nn < 3 or x in g["kw"] or any(f" {x} " in f" {k} " for k in g["kw"]):
+                continue
+            lift = (c / max(g["nd"], 1)) / ((g["other"][x] + 1) / (g["no"] + 1))
+            cat = next((name for name, rx in KW_CATS if re.search(rx, x)), None)
+            if lift < 2 or (not cat and (len(x.split()) == 1 and lift < 6)):
+                continue
+            res[x] = {"nh": nh, "nn": nn, "lift": round(lift, 1), "ads": c, "cat": cat}
+        for x in list(res):        # trecho coberto por expressão maior usada por quase as mesmas lojas
+            for y in res:
+                if y != x and f" {x} " in f" {y} " and res[y]["nh"] >= 0.7 * res[x]["nh"]:
+                    res.pop(x, None)
+                    break
+        bi = lambda t: {" ".join(t.split()[i:i + 2]) for i in range(len(t.split()) - 1)}
+        for x in sorted(res, key=lambda t: (len(t.split()), res[t]["nh"])):     # "X day money back" × "day money back guarantee"
+            for y in res:
+                if y != x and bi(x) & bi(y):
+                    hx, hy = g["hosts"][x], g["hosts"][y]
+                    if len(hx & hy) >= 0.8 * len(hx) and len(y.split()) >= len(x.split()):
+                        res.pop(x, None)
+                        break
+        items = []
+        for x, v in res.items():
+            example = g["raw"][x].most_common(1)[0][0]
+            items.append({"term": x.replace("X+X", "X+X"), "example": example, "cat": v["cat"], "hosts": v["nh"],
+                          "niches": v["nn"], "lift": v["lift"], "ads": v["ads"],
+                          "stores": sorted(g["hosts"][x], key=lambda h: h)[:6],
+                          "score": v["nh"] * min(v["lift"], 8) * (1 + 0.3 * (len(x.split()) - 1)) * (1.5 if v["cat"] else 1)})
+        items.sort(key=lambda i: -i["score"])
+        out[cc] = {"drop_ads": g["nd"], "drop_hosts": len(g["dh"]), "other_ads": g["no"], "terms": items[:top]}
+    return out
+
+
 def market_summary(M, rows_all, profiles):
     """Por nicho×país: lojas, % de anúncios de lojas dropshipping, principais lojas e produtos."""
     for N in M["niches"]:
@@ -2161,6 +2291,7 @@ def cmd_painel(con, a):
                          for st in con.execute("SELECT domains FROM stores WHERE coalesce(active,1)=1 AND coalesce(market,0)=0")
                          for d in json.loads(st["domains"] or "[]")}
             D["market"]["candidates"] = market_candidates(D["market"], market_rows[D["id"]], profiles, monitored)
+            D["market"]["keywords"] = market_keywords(mcon, {"id": D["id"]}, profiles)
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     os.makedirs(a.out, exist_ok=True)

@@ -160,6 +160,30 @@
   .sug .prods .thumb { width: 64px; height: 64px; }
   .sug .pl { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .mk-h { margin: 26px 0 4px; font-size: 17px; }
+  .kw-cc { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+  .kw-cc button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+                  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .kw-cc button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .kw-meta { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+  .kw-t { width: 100%; border-collapse: collapse; min-width: 0; table-layout: auto; }
+  .kw-t th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .kw-t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13.5px; }
+  .kw-t .term { font-weight: 700; font-size: 14.5px; }
+  .kw-t .pat { color: var(--muted); font-size: 12px; }
+  .kw-t .num { text-align: right; white-space: nowrap; }
+  .kw-t .ex { color: var(--muted); font-size: 12px; max-width: 230px; }
+  .kw-t .act { text-align: right; width: 1%; }
+  .kw-t .act > div, .kw-t .mact { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .kw-t .act .btn, .kw-t .mact .btn { padding: 5px 10px; font-size: 12.5px; white-space: nowrap; text-align: center; }
+  .kw-t .mmeta, .kw-t .mact { display: none; }
+  details.kw-more > summary { cursor: pointer; color: var(--muted); font-weight: 600; margin: 18px 0 8px; }
+  .kw-cat { display: inline-block; font-size: 12px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .kw-t th:not(:first-child), .kw-t td:not(:first-child) { display: none; }
+    .kw-t td { padding: 10px 12px; }
+    .kw-t .mmeta { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .kw-t .mact { display: flex; flex-direction: row; gap: 8px; margin-top: 8px; }
+  }
   .chip-s { display: inline-block; font-size: 11.5px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin: 0 3px 3px 0; }
   .cprods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
   .cprods button { display: flex; gap: 8px; align-items: center; text-align: left; font: inherit; font-size: 12px; color: var(--text);
@@ -227,12 +251,14 @@
   .mk-head .hint { margin: 0; flex: 1 1 420px; }
   .mk-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
   .mk-ctl .lbl { color: var(--muted); font-size: 12.5px; }
+  .mk-ctl select { max-width: 100%; }
   .mk-sub { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; margin-right: 6px; }
   .mk-sub button { font: inherit; font-weight: 600; font-size: 13.5px; color: var(--muted); background: none; border: 0;
                    border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
   .mk-sub button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
   .mk-sub .n { font-weight: 500; color: var(--muted); margin-left: 2px; }
-  @media (max-width: 640px) { .mk-sub { width: 100%; margin: 0 0 4px; } .mk-sub button { flex: 1; padding: 7px 6px; } }
+  @media (max-width: 640px) { .mk-sub { width: 100%; margin: 0 0 4px; max-width: 100%; overflow-x: auto; }
+    .mk-sub button { flex: 1 0 auto; padding: 7px 8px; font-size: 13px; } .mk-sub .lg { display: none; } }
   .mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; }
   .mx th, .mx td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   .mx th:first-child, .mx td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
@@ -366,7 +392,8 @@
     <div class="mk-ctl">
       <div class="mk-sub" role="tablist">
         <button class="on" data-mksub="nichos" role="tab">📊 Nichos</button>
-        <button data-mksub="cands" role="tab">🎯 Lojas candidatas <span class="n" id="n-cands"></span></button>
+        <button data-mksub="cands" role="tab">🎯 Lojas<span class="lg"> candidatas</span> <span class="n" id="n-cands"></span></button>
+        <button data-mksub="kws" role="tab">🔎 Palavras-chave<span class="lg"> candidatas</span> <span class="n" id="n-kws"></span></button>
       </div>
       <span class="lbl mk-nich">Ordenar e colorir por</span>
       <select id="mk-metric" class="mk-nich" aria-label="Métrica">
@@ -382,6 +409,14 @@
     <div class="panel scroll mk-nich"><div id="mk-body"></div></div>
     <p class="hint mk-nich" style="margin-top:10px">Clique num nicho para ver as principais lojas e produtos. A amostra de cada busca são os
       anúncios de maior impressão; "anúncios ativos na Biblioteca" é o total informado pela Biblioteca da Meta para o termo no país.</p>
+    <div id="mk-kws-wrap" hidden>
+      <p class="hint" style="margin-top:0">Termos que se repetem nos <b>textos dos anúncios</b> das lojas 🛒 dropshipping (sinais fortes)
+        encontradas nas buscas deste segmento — não são os termos das buscas. Entram expressões usadas por 3+ lojas em 3+ nichos
+        diferentes (genéricas, não do produto) e pelo menos 2× mais comuns que nos anúncios das outras lojas. Números viram X
+        ("50% off" e "40% off" contam juntos). <b>＋ Monitorar</b> adiciona o termo como palavra-chave da coleta diária.</p>
+      <div class="kw-cc" id="kw-cc"></div>
+      <div id="kw-body"></div>
+    </div>
     <div id="mk-cands-wrap" hidden>
       <p class="hint" style="margin-top:0">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
         aparecem em 3+ buscas (testam vários produtos) ou têm produto escalado (3+ anúncios rodando há 30+ dias).
@@ -496,7 +531,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mksub: "nichos", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -983,12 +1018,16 @@ function renderMercado() { renderMercadoBody(); renderCands(); }
 function renderCands() {
   const M = curSeg().market, C = (M && M.candidates) || [];
   $("#n-cands").textContent = C.length;
-  const cands = state.mksub === "cands";
+  const K = (M && M.keywords) || {};
+  $("#n-kws").textContent = Object.values(K).reduce((t, v) => t + v.terms.filter(x => x.cat).length, 0) || "";
+  const cands = state.mksub !== "nichos";
+  $("#mk-kws-wrap").hidden = state.mksub !== "kws";
+  if (state.mksub === "kws") renderKws();
   document.querySelectorAll("[data-mksub]").forEach(b => b.classList.toggle("on", b.dataset.mksub === state.mksub));
   // #mk-view e #mk-cc: visibilidade definida por renderMercadoBody (só em segmentos com vários países)
   document.querySelectorAll("#tab-mercado .mk-nich").forEach(e => { if (cands) e.hidden = true; else if (e.id !== "mk-view" && e.id !== "mk-cc") e.hidden = false; });
-  $("#mk-cands-wrap").hidden = !cands;
-  $("#mk-cands-empty").hidden = !cands || C.length > 0;
+  $("#mk-cands-wrap").hidden = state.mksub !== "cands";
+  $("#mk-cands-empty").hidden = state.mksub !== "cands" || C.length > 0;
   const multi = (M && (M.countries || []).length > 1);
   $("#mk-cands").innerHTML = C.map((c, i) => {
     const pr = profOf(c.host);
@@ -1005,6 +1044,37 @@ function renderCands() {
       </div>
     </div>`;
   }).join("");
+}
+function renderKws() {
+  const M = curSeg().market, K = (M && M.keywords) || {}, ccs = Object.keys(K).filter(c => c !== "*");
+  if (ccs.length && !K[state.kwcc]) state.kwcc = ccs[0];
+  const cc = ccs.length ? state.kwcc : "*", V = K[cc];
+  $("#kw-cc").innerHTML = ccs.map(c => `<button data-kwcc="${c}" class="${c === cc ? "on" : ""}">${flag(c)} ${c} <span style="opacity:.7">${K[c].terms.filter(x => x.cat).length}</span></button>`).join("");
+  $("#kw-cc").hidden = !ccs.length;
+  if (!V) { $("#kw-body").innerHTML = `<div class="panel empty-state">Ainda não há anúncios de lojas dropshipping suficientes neste segmento.</div>`; return; }
+  const country = cc === "*" ? ((M.countries || [])[0] || "US") : cc;
+  const row = (t) => {
+    const pat = t.term !== t.example.toLowerCase() && /X/.test(t.term) ? `<div class="pat">variações: ${esc(t.term.replace(/X/g, "N"))}</div>` : "";
+    const acts = `<a class="btn" href="${libSearch({ cc: country, term: t.example })}" target="_blank" rel="noopener noreferrer" title="Ver na Biblioteca de Anúncios">Biblioteca ↗</a>
+        <button class="btn" data-kwadd="${esc(t.example)}" data-cc="${esc(country)}">＋ Monitorar</button>`;
+    return `<tr><td><div class="term">${esc(t.example)}</div>${pat}
+      <div class="mmeta">${esc(t.cat || "")}${t.cat ? " · " : ""}${t.hosts} lojas · ${t.niches} nichos · ${t.lift >= 10 ? Math.round(t.lift) : t.lift.toLocaleString("pt-BR")}× outras lojas</div>
+      <div class="mact">${acts}</div></td>
+      <td class="hide-m"><span class="kw-cat">${esc(t.cat || "—")}</span></td>
+      <td class="num"><b>${t.hosts}</b></td><td class="num hide-m">${t.niches}</td>
+      <td class="num hide-m" title="Frequência nos anúncios de lojas dropshipping ÷ frequência nos anúncios das outras lojas">${t.lift >= 10 ? Math.round(t.lift) : t.lift.toLocaleString("pt-BR")}×</td>
+      <td class="ex">${t.stores.slice(0, 4).map(esc).join(", ")}${t.hosts > 4 ? "…" : ""}</td>
+      <td class="act"><div>${acts}</div></td></tr>`;
+  };
+  const table = (title, list) => !list.length ? "" : `${title ? `<h3 class="mk-h" style="margin-top:14px">${title}</h3>` : ""}
+    <div class="panel scroll"><table class="kw-t"><thead><tr><th>Termo</th><th class="hide-m">Tipo</th><th class="num">Lojas</th>
+    <th class="num hide-m">Nichos</th><th class="num hide-m">× outras lojas</th><th class="ex">Lojas que usam</th><th></th></tr></thead>
+    <tbody>${list.map(row).join("")}</tbody></table></div>`;
+  const off = V.terms.filter(t => t.cat), other = V.terms.filter(t => !t.cat).slice(0, 12);
+  $("#kw-body").innerHTML = `<p class="kw-meta">Base: ${V.drop_ads} anúncios de ${V.drop_hosts} lojas 🛒 dropshipping${cc !== "*" ? ` em ${flag(cc)} ${cc}` : ""}, comparados com ${V.other_ads} anúncios das outras lojas.
+      ${V.drop_hosts < 30 ? " <b>Amostra pequena: use os termos com cautela.</b>" : ""}</p>` +
+    (off.length ? table("Oferta e persuasão", off) : `<div class="panel empty-state">Nenhum termo de oferta se repetiu o bastante neste ${cc !== "*" ? "país" : "segmento"}.</div>`) +
+    (other.length ? `<details class="kw-more"><summary>Outros termos recorrentes (${other.length}) — palavras que se repetem mas não são de oferta; mais ruído</summary>${table("", other)}</details>` : "");
 }
 function renderMercadoBody() {
   const seg = curSeg(), M = seg.market, multi = (M.countries || []).length > 1;
@@ -1116,6 +1186,8 @@ document.addEventListener("click", (ev) => {
       try { await ensureMarket(seg); } catch (e) { alert(e.message + ". Recarregue a página."); return; }
       const v = cp.dataset.cprod, i = v.lastIndexOf("|"), pr = findProd(v.slice(0, i), v.slice(i + 1)); if (!pr) return;
       state.modal = pr; state.msort = "rank"; renderModal(); $("#modal").showModal(); })(); return; }
+  const kc = ev.target.closest("[data-kwcc]"); if (kc) { state.kwcc = kc.dataset.kwcc; renderKws(); return; }
+  const ka = ev.target.closest("[data-kwadd]"); if (ka) { openAdd({ kw: ka.dataset.kwadd, cc: ka.dataset.cc }); return; }
   const sb = ev.target.closest("[data-mksub]"); if (sb) { state.mksub = sb.dataset.mksub; renderMercado(); return; }
   const cd = ev.target.closest("[data-cand]"); if (cd) { openAdd({ site: cd.dataset.cand, cc: cd.dataset.cc }); return; }
   if (ev.target.closest("[data-backmk]")) { state.store = ""; $("#f-store").value = ""; state.tab = "mercado"; render(); }
@@ -1229,9 +1301,9 @@ function openAdd(pre) {
   $("#a-cc").innerHTML = ccs.map(c => `<option value="${c}">${flag(c)} ${c}${SEG_CCS[c] ? " · " + SEG_CCS[c] : ""}</option>`).join("");
   $("#a-cc").disabled = ccs.length === 1;
   $("#addForm").reset(); syncAddForm(); setMsg("#a-msg", "");
-  if (pre && pre.site) {                 // vindo de "＋ Monitorar" (lojas candidatas do mercado)
-    document.querySelector('input[name=tipo][value=site]').checked = true; syncAddForm();
-    $("#a-val").value = pre.site;
+  if (pre && (pre.site || pre.kw)) {     // vindo de "＋ Monitorar" (lojas ou palavras-chave candidatas do mercado)
+    document.querySelector(`input[name=tipo][value=${pre.kw ? "kw" : "site"}]`).checked = true; syncAddForm();
+    $("#a-val").value = pre.kw || pre.site;
     if (pre.cc && [...$("#a-cc").options].some(o => o.value === pre.cc)) $("#a-cc").value = pre.cc;
   }
   $("#a-save").disabled = false; $("#addDlg").showModal(); $("#a-val").focus();
