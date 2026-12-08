@@ -227,6 +227,12 @@
   .mk-head .hint { margin: 0; flex: 1 1 420px; }
   .mk-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
   .mk-ctl .lbl { color: var(--muted); font-size: 12.5px; }
+  .mk-sub { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; margin-right: 6px; }
+  .mk-sub button { font: inherit; font-weight: 600; font-size: 13.5px; color: var(--muted); background: none; border: 0;
+                   border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .mk-sub button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .mk-sub .n { font-weight: 500; color: var(--muted); margin-left: 2px; }
+  @media (max-width: 640px) { .mk-sub { width: 100%; margin: 0 0 4px; } .mk-sub button { flex: 1; padding: 7px 6px; } }
   .mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; }
   .mx th, .mx td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   .mx th:first-child, .mx td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
@@ -358,26 +364,31 @@
       <button class="btn" id="b-sweep" title="Varrer agora todos os nichos deste segmento (gasta créditos)">🔭 Varrer agora</button>
     </div>
     <div class="mk-ctl">
-      <span class="lbl">Ordenar e colorir por</span>
-      <select id="mk-metric" aria-label="Métrica">
+      <div class="mk-sub" role="tablist">
+        <button class="on" data-mksub="nichos" role="tab">📊 Nichos</button>
+        <button data-mksub="cands" role="tab">🎯 Lojas candidatas <span class="n" id="n-cands"></span></button>
+      </div>
+      <span class="lbl mk-nich">Ordenar e colorir por</span>
+      <select id="mk-metric" class="mk-nich" aria-label="Métrica">
         <option value="total">Anúncios ativos na Biblioteca</option>
         <option value="growth">Crescimento desde a varredura anterior</option>
         <option value="drop_pct">🛒 % dos anúncios de lojas dropshipping (sinais fortes)</option>
         <option value="scaling">🚀 Produtos escalando</option>
         <option value="hosts">Lojas na amostra</option>
       </select>
-      <select id="mk-view" aria-label="Visão"><option value="matrix">Visão: nichos × países</option><option value="list">Visão: lista</option></select>
-      <select id="mk-cc" aria-label="País"></select>
+      <select id="mk-view" class="mk-nich" aria-label="Visão"><option value="matrix">Visão: nichos × países</option><option value="list">Visão: lista</option></select>
+      <select id="mk-cc" class="mk-nich" aria-label="País"></select>
     </div>
-    <div class="panel scroll"><div id="mk-body"></div></div>
-    <p class="hint" style="margin-top:10px">Clique num nicho para ver as principais lojas e produtos. A amostra de cada busca são os
+    <div class="panel scroll mk-nich"><div id="mk-body"></div></div>
+    <p class="hint mk-nich" style="margin-top:10px">Clique num nicho para ver as principais lojas e produtos. A amostra de cada busca são os
       anúncios de maior impressão; "anúncios ativos na Biblioteca" é o total informado pela Biblioteca da Meta para o termo no país.</p>
     <div id="mk-cands-wrap" hidden>
-      <h3 class="mk-h">🎯 Lojas candidatas ao monitor</h3>
-      <p class="hint">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
+      <p class="hint" style="margin-top:0">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
         aparecem em 3+ buscas (testam vários produtos) ou têm produto escalado (3+ anúncios rodando há 30+ dias).
         <b>＋ Monitorar</b> adiciona a loja à coleta diária deste segmento.</p>
       <div class="grid sgrid" id="mk-cands"></div>
+      <div class="panel empty-state" id="mk-cands-empty" hidden>Nenhuma loja candidata neste segmento ainda: elas aparecem quando
+        as buscas do mercado acham lojas dropshipping com sinais fortes em 3+ buscas ou com produto escalado.</div>
     </div>
   </section>
 
@@ -485,7 +496,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mksub: "nichos", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -971,7 +982,13 @@ function renderMercado() { renderMercadoBody(); renderCands(); }
 // lojas candidatas ao monitor diário, achadas nas buscas do mercado
 function renderCands() {
   const M = curSeg().market, C = (M && M.candidates) || [];
-  $("#mk-cands-wrap").hidden = !C.length;
+  $("#n-cands").textContent = C.length;
+  const cands = state.mksub === "cands";
+  document.querySelectorAll("[data-mksub]").forEach(b => b.classList.toggle("on", b.dataset.mksub === state.mksub));
+  // #mk-view e #mk-cc: visibilidade definida por renderMercadoBody (só em segmentos com vários países)
+  document.querySelectorAll("#tab-mercado .mk-nich").forEach(e => { if (cands) e.hidden = true; else if (e.id !== "mk-view" && e.id !== "mk-cc") e.hidden = false; });
+  $("#mk-cands-wrap").hidden = !cands;
+  $("#mk-cands-empty").hidden = !cands || C.length > 0;
   const multi = (M && (M.countries || []).length > 1);
   $("#mk-cands").innerHTML = C.map((c, i) => {
     const pr = profOf(c.host);
@@ -1099,6 +1116,7 @@ document.addEventListener("click", (ev) => {
       try { await ensureMarket(seg); } catch (e) { alert(e.message + ". Recarregue a página."); return; }
       const v = cp.dataset.cprod, i = v.lastIndexOf("|"), pr = findProd(v.slice(0, i), v.slice(i + 1)); if (!pr) return;
       state.modal = pr; state.msort = "rank"; renderModal(); $("#modal").showModal(); })(); return; }
+  const sb = ev.target.closest("[data-mksub]"); if (sb) { state.mksub = sb.dataset.mksub; renderMercado(); return; }
   const cd = ev.target.closest("[data-cand]"); if (cd) { openAdd({ site: cd.dataset.cand, cc: cd.dataset.cc }); return; }
   if (ev.target.closest("[data-backmk]")) { state.store = ""; $("#f-store").value = ""; state.tab = "mercado"; render(); }
   const x = ev.target.closest("#nicheDlg [data-close]"); if (x) $("#nicheDlg").close();
