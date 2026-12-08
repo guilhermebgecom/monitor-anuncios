@@ -2098,7 +2098,8 @@ def _kw_norm(tok):
 
 
 def _kw_content(t):
-    return t not in KW_STOP and t not in ("X", "X.000") and len(t) >= 2
+    # precisa de uma palavra de verdade: "X%", "X+X" ou "X.000" sozinhos não contam
+    return t not in KW_STOP and any(c.isalpha() and c != "X" for c in t) and len(t) >= 2
 
 
 def market_keywords(mcon, sg, profiles, top=30):
@@ -2134,7 +2135,7 @@ def market_keywords(mcon, sg, profiles, top=30):
                 w = norm[i:i + n]
                 if not any(_kw_content(x) for x in w) or w[0] in KW_STOP or w[-1] in KW_STOP:
                     continue
-                if n == 1 and len(w[0]) < 4 and "%" not in w[0]:
+                if n == 1 and len(w[0]) < 4:
                     continue
                 # pedaço entre duas frases ("50% OFF + FREE SHIPPING" → "off free"): descarta
                 if n > 1 and (w[0] in KW_EDGE or (w[-1] in KW_FREE and (w[-2] in KW_EDGE or w[-2].endswith("%")))):
