@@ -23,7 +23,9 @@
       "id": "europa",
       "nome": "Europa 🇪🇺",
       "paises": ["DE", "FR", "IT", "ES", "NL"],
-      "lojas": []
+      "lojas": [
+        {"nome": "Freudewing", "site": "freudewing.de", "pais": "DE"}
+      ]
     },
     {
       "id": "brasil",
