@@ -176,6 +176,7 @@
   .kw-t .act > div, .kw-t .mact { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
   .kw-t .act .btn, .kw-t .mact .btn { padding: 5px 10px; font-size: 12.5px; white-space: nowrap; text-align: center; }
   .kw-t .mmeta, .kw-t .mact { display: none; }
+  .ctot { font-size: 13px; margin: 2px 0 4px; } .ctot b { font-size: 15px; } .ctot span { color: var(--muted); font-size: 12px; }
   details.kw-more > summary { cursor: pointer; color: var(--muted); font-weight: 600; margin: 18px 0 8px; }
   .kw-cat { display: inline-block; font-size: 12px; white-space: nowrap; }
   @media (max-width: 640px) {
@@ -1035,6 +1036,7 @@ function renderCands() {
     return `<div class="card sug">
       <span class="rk">#${i + 1}</span>
       ${profIcons({ lojas: [{ host: c.host }] })}<a class="host" href="https://${esc(c.host)}" target="_blank" rel="noopener noreferrer">${esc(c.host)}</a>
+      ${c.total != null ? `<div class="ctot" title="Busca pelo domínio na Biblioteca de Anúncios, verificada em ${br(c.total_date)}"><b>~${c.total.toLocaleString("pt-BR")}</b> anúncios ativos na Biblioteca <span>· ${br(c.total_date)}</span></div>` : ""}
       <div class="kws">${c.ads} anúncio${c.ads > 1 ? "s" : ""} na amostra · ${c.n_searches} busca${c.n_searches > 1 ? "s" : ""}</div>
       <div class="also" style="margin:0 0 8px">${c.searches.map(x => `<span class="chip-s">${esc(x.niche || "")}${multi ? ` · ${flag(x.cc)} ${esc(x.cc)}` : ""}</span>`).join("")}</div>
       <ul>${c.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>

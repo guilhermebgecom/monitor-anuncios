@@ -19,6 +19,10 @@ on:
         description: "Varrer o mercado agora deste segmento (id) ou 'todos'; 'fixora:woodworking tools' varre só aquela busca (sem a coleta diária). Vazio = automático toda segunda-feira"
         type: string
         default: ""
+      verificar_candidatas:
+        description: "Com 'Só atualizar a planilha': consultar o total de anúncios ativos das lojas candidatas do Mercado (1 crédito por loja)"
+        type: boolean
+        default: false
   push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
     branches: [main]
     paths: [lojas.json, mercado.json]
@@ -43,6 +47,7 @@ jobs:
       SO_PLANILHA: ${{ github.event_name == 'push' || inputs.so_planilha == true }}
       SEGMENTO: ${{ inputs.segmento }}
       MERCADO: ${{ inputs.mercado }}
+      VERIF_CAND: ${{ inputs.verificar_candidatas == true }}
     steps:
       - uses: actions/checkout@v4
 
@@ -107,7 +112,18 @@ jobs:
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       - name: Gerar planilha interativa
-        run: python scripts/monitor.py painel --out site
+        run: |
+          EXTRA=""; [ "$VERIF_CAND" = "true" ] && EXTRA="--verify-candidates"
+          python scripts/monitor.py painel --out site $EXTRA
+
+      - name: Salvar totais das lojas candidatas
+        if: env.VERIF_CAND == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git diff --cached --quiet || git commit -m "Totais das lojas candidatas $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       - name: Preparar publicação
         uses: actions/upload-pages-artifact@v3
@@ -176,9 +192,20 @@ jobs:
           git diff --cached --quiet || git commit -m "Mercado $(date -u +%F)${MERCADO:+ ($MERCADO)}"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
-      - name: Gerar planilha interativa (com o Mercado atualizado)
+      # varredura completa (não a de uma busca só): consulta o total de anúncios ativos de cada loja
+      # candidata na Biblioteca (1 crédito por loja; já verificada hoje não conta de novo)
+      - name: Gerar planilha interativa (com o Mercado atualizado e o total das lojas candidatas)
         if: steps.check.outputs.due == 'true'
-        run: python scripts/monitor.py painel --out site --prune-market-covers
+        run: |
+          EXTRA="--verify-candidates"; case "$MERCADO" in *:*) EXTRA="";; esac
+          python scripts/monitor.py painel --out site --prune-market-covers $EXTRA
+
+      - name: Salvar totais das lojas candidatas
+        if: steps.check.outputs.due == 'true'
+        run: |
+          git add dados
+          git diff --cached --quiet || git commit -m "Totais das lojas candidatas $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       # capas do mercado: ramo separado recriado a cada varredura só com as capas em uso (sem histórico,
       # então capa de produto que saiu não ocupa espaço)

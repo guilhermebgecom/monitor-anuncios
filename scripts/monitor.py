@@ -1790,6 +1790,27 @@ def compute_suggestions(con, top=10, seg=None):
     return out
 
 
+def verify_store_totals(con, items):
+    """Consulta na Biblioteca o total de anúncios ativos de cada (host, país): 1 crédito por loja, só o
+    total da 1ª página da busca pelo domínio. Loja já verificada hoje não é consultada de novo."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for host, cc in dict.fromkeys(items):
+        if con.execute("SELECT 1 FROM store_totals WHERE host=? AND date=?", (host, today)).fetchone():
+            continue
+        try:
+            d = sc()._call("search/ads", {"query": host, "country": cc or "ALL", "status": "ACTIVE"})
+            con.execute("INSERT OR REPLACE INTO store_totals VALUES(?,?,?,?)",
+                        (host, today, cc, d.get("searchResultsCount")))
+            con.commit()
+        except Exception as e:
+            print(f"  não consegui verificar {host}: {e}", file=sys.stderr)
+
+
+def store_total(con, host):
+    t = con.execute("SELECT date, total FROM store_totals WHERE host=? ORDER BY date DESC LIMIT 1", (host,)).fetchone()
+    return (t["total"], t["date"]) if t else (None, None)
+
+
 def cmd_suggest(con, a):
     """Calcula as sugestões e, com --verify, consulta o total de anúncios ativos de cada loja sugerida
     na Biblioteca (1 crédito por loja, só o campo de total da 1ª página)."""
@@ -1800,17 +1821,7 @@ def cmd_suggest(con, a):
         if get_source(a) != "scrapecreators":
             print("Verificação do total exige a fonte scrapecreators; pulando.", file=sys.stderr)
         else:
-            for x in sug:
-                if con.execute("SELECT 1 FROM store_totals WHERE host=? AND date=?", (x["host"], today)).fetchone():
-                    continue                                   # já verificada hoje
-                try:
-                    d = sc()._call("search/ads", {"query": x["host"], "country": x["country"], "status": "ACTIVE"})
-                    total = d.get("searchResultsCount")
-                    con.execute("INSERT OR REPLACE INTO store_totals VALUES(?,?,?,?)",
-                                (x["host"], today, x["country"], total))
-                    con.commit()
-                except Exception as e:
-                    print(f"  não consegui verificar {x['host']}: {e}", file=sys.stderr)
+            verify_store_totals(con, [(x["host"], x["country"]) for x in sug])
             sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid)]
             print(f"Créditos ScrapeCreators usados na verificação: {_SC.credits_used if _SC else 0}", file=sys.stderr)
     for i, x in enumerate(sug, 1):
@@ -2304,6 +2315,15 @@ def cmd_painel(con, a):
                          for d in json.loads(st["domains"] or "[]")}
             D["market"]["candidates"] = market_candidates(D["market"], market_rows[D["id"]], profiles, monitored)
             D["market"]["keywords"] = market_keywords(mcon, {"id": D["id"]}, profiles)
+    cands = [x for D in data["segments"] for x in ((D.get("market") or {}).get("candidates") or [])]
+    if getattr(a, "verify_candidates", False) and cands:
+        if get_source(a) != "scrapecreators":
+            print("Verificação do total das candidatas exige a fonte scrapecreators; pulando.", file=sys.stderr)
+        else:
+            verify_store_totals(con, [(x["host"], x["cc"]) for x in cands])
+            print(f"Créditos ScrapeCreators usados nas candidatas: {_SC.credits_used if _SC else 0}", file=sys.stderr)
+    for x in cands:        # total de anúncios ativos na Biblioteca (último verificado; não gasta créditos)
+        x["total"], x["total_date"] = store_total(con, x["host"])
     data["profile_names"] = {k: {"icon": v[0], "label": v[1]} for k, v in PROFILES.items()}
     data["repo"] = os.environ.get("GITHUB_REPOSITORY", "")
     os.makedirs(a.out, exist_ok=True)
@@ -2384,6 +2404,8 @@ def main():
     sp.add_argument("--out", default="site")
     sp.add_argument("--prune-market-covers", action="store_true",
                     help="apaga de criativos/mercado as capas que não estão mais na planilha")
+    sp.add_argument("--verify-candidates", action="store_true",
+                    help="consulta o total de anúncios ativos das lojas candidatas na Biblioteca (1 crédito por loja)")
     sp = sub.add_parser("rekey", help="reagrupa produtos de todo o histórico com as regras atuais")
     sp.add_argument("--store", action="append", default=[])
     sp = sub.add_parser("sync")
