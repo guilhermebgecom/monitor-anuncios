@@ -20,7 +20,8 @@
       "lojas": [
         {"nome": "Rushbat", "site": "rushbat.com", "pais": "US"},
         {"nome": "Buy 2 get 1 free", "palavra_chave": "Buy 2 get 1 free", "pais": "US"},
-        {"nome": "Spring Sale", "palavra_chave": "Spring Sale", "pais": "US"}
+        {"nome": "Spring Sale", "palavra_chave": "Spring Sale", "pais": "US"},
+        {"nome": "Sale ends today", "palavra_chave": "Sale ends today", "pais": "US"}
       ]
     },
     {
