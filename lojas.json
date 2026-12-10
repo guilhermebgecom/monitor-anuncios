@@ -17,7 +17,9 @@
       "id": "eua",
       "nome": "EUA 🇺🇸",
       "paises": ["US"],
-      "lojas": []
+      "lojas": [
+        {"nome": "Rushbat", "site": "rushbat.com", "pais": "US"}
+      ]
     },
     {
       "id": "europa",
