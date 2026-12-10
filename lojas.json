@@ -23,7 +23,8 @@
         {"nome": "Spring Sale", "palavra_chave": "Spring Sale", "pais": "US"},
         {"nome": "Sale ends today", "palavra_chave": "Sale ends today", "pais": "US"},
         {"nome": "Free shipping", "palavra_chave": "Free shipping", "pais": "US"},
-        {"nome": "Flash sale", "palavra_chave": "Flash sale", "pais": "US"}
+        {"nome": "Flash sale", "palavra_chave": "Flash sale", "pais": "US"},
+        {"nome": "Huge sale", "palavra_chave": "Huge sale", "pais": "US"}
       ]
     },
     {
