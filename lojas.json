@@ -2,7 +2,7 @@
   "segmentos": [
     {
       "id": "fixora",
-      "nome": "Fixora 🇺🇸",
+      "nome": "🇺🇸 Fixora",
       "paises": ["US"],
       "lojas": [
         {"nome": "Alessntials", "site": "m.alessntials.com", "pais": "US"},
@@ -19,7 +19,7 @@
     },
     {
       "id": "eua",
-      "nome": "EUA 🇺🇸",
+      "nome": "🇺🇸 EUA",
       "paises": ["US"],
       "lojas": [
         {"nome": "Rushbat", "site": "rushbat.com", "pais": "US"},
@@ -33,7 +33,7 @@
     },
     {
       "id": "europa",
-      "nome": "Europa 🇪🇺",
+      "nome": "🇪🇺 Europa",
       "paises": ["DE", "FR", "IT", "ES", "NL"],
       "lojas": [
         {"nome": "Freudewing", "site": "freudewing.de", "pais": "DE"},
@@ -43,7 +43,7 @@
     },
     {
       "id": "brasil",
-      "nome": "Brasil 🇧🇷",
+      "nome": "🇧🇷 Brasil",
       "paises": ["BR"],
       "lojas": []
     }
