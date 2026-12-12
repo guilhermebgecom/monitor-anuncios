@@ -830,7 +830,7 @@ function renderSugestoes() {
       <div class="actions">
         <button class="btn solid" data-cand="${esc(x.host)}" data-cc="${esc(x.country || "")}">＋ Monitorar</button>
         <button class="btn" data-sug="${esc(x.host)}">Todos os anúncios</button>
-        <a class="btn" href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">Abrir loja ↗</a>
+        <a class="btn" href="${libSearch({ cc: x.country || "US", term: x.host })}" target="_blank" rel="noopener noreferrer" title="Anúncios ativos com o domínio da loja na Biblioteca de Anúncios">Abrir biblioteca ↗</a>
       </div>
     </div>`;
   }).join("");
@@ -1043,7 +1043,7 @@ function renderCands() {
       <div class="cprods">${c.products.map(p => `<button data-cprod="${esc(p.store)}|${esc(p.key)}" title="Ver os anúncios">${thumb(p.cover)}<span><b>${esc(p.name)}</b><br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.oldest != null ? ` · ${p.oldest} dias` : ""}</span></button>`).join("")}</div>
       <div class="actions">
         <button class="btn solid" data-cand="${esc(c.host)}" data-cc="${esc(c.cc || "")}">＋ Monitorar</button>
-        <a class="btn" href="https://${esc(c.host)}" target="_blank" rel="noopener noreferrer">Abrir loja ↗</a>
+        <a class="btn" href="${libSearch({ cc: c.cc || "US", term: c.host })}" target="_blank" rel="noopener noreferrer" title="Anúncios ativos com o domínio da loja na Biblioteca de Anúncios">Abrir biblioteca ↗</a>
       </div>
     </div>`;
   }).join("");
