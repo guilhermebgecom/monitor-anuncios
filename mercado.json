@@ -18,23 +18,6 @@
     {"nome": "Automotivo", "termos": {"US": "car accessories", "BR": "acessórios para carro", "DE": "Autozubehör", "FR": "accessoires voiture", "IT": "accessori auto", "ES": "accesorios coche", "NL": "auto accessoires"}}
   ],
   "segmentos": {
-    "fixora": {
-      "usar_base": false,
-      "nichos": [
-        {"nome": "Ferramentas elétricas", "termos": {"US": "power tools"}},
-        {"nome": "Furadeira sem fio", "termos": {"US": "cordless drill"}},
-        {"nome": "Marcenaria", "termos": {"US": "woodworking tools"}},
-        {"nome": "Organização de garagem", "termos": {"US": "garage organizer"}},
-        {"nome": "Multiferramenta", "termos": {"US": "multi tool"}},
-        {"nome": "Jogo de ferramentas", "termos": {"US": "tool set"}},
-        {"nome": "Acessórios para carro", "termos": {"US": "car accessories"}},
-        {"nome": "Limpeza automotiva", "termos": {"US": "car cleaning"}},
-        {"nome": "Scanner OBD2", "termos": {"US": "OBD2 scanner"}},
-        {"nome": "Compressor de pneu", "termos": {"US": "tire inflator"}},
-        {"nome": "Auxiliar de partida", "termos": {"US": "jump starter"}},
-        {"nome": "Organizador de carro", "termos": {"US": "car organizer"}}
-      ]
-    },
     "eua": {
       "usar_base": true,
       "nichos": [
