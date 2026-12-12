@@ -2,7 +2,7 @@
 
 📊 **Planilha interativa:** https://guilhermebgecom.github.io/monitor-anuncios/
 
-# Fixora 🇺🇸
+# 🇺🇸 Fixora
 
 ## Acssart
 
@@ -106,6 +106,21 @@ Coleta: **2026-12-12** · comparada com 2026-12-11
 - Engine catalytic converter cleaner: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 - Powerful rust remover for metal and stainless steel: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 
+## 🔎 Multi tool free shipping (palavra-chave: multi tool free shipping)
+
+Coleta: **2026-12-12**
+
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~2163 ativos)
+- **Produtos anunciados:** 73
+
+**⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
+
+- Multitool set: 19 de 19 anúncios com 30+ dias · 1 página(s) · 212 duplicações
+- Multitool lis 3: 15 de 16 anúncios com 30+ dias · 1 página(s) · 472 duplicações
+- Multi function universal socket wrench tool: 8 de 11 anúncios com 30+ dias · 4 página(s) · 28 duplicações
+- Multitool adv 1: 6 de 8 anúncios com 30+ dias · 1 página(s) · 65 duplicações
+- Built This After My 4th Rotary Cutter Died: 5 de 5 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+
 ## Sakerplus
 
 Coleta: **2026-12-12** · comparada com 2026-12-11
@@ -145,22 +160,48 @@ Coleta: **2026-12-12** · comparada com 2026-12-11
 - Raptor pro watch: 6 de 7 anúncios com 30+ dias · 4 página(s) · 8 duplicações
 - Rolling knife sharpener: 5 de 16 anúncios com 30+ dias · 2 página(s) · 16 duplicações
 
-## 💡 Lojas sugeridas para monitorar
+## 🔎 Tool set free shipping (palavra-chave: tool set free shipping)
 
-_Lojas encontradas nas buscas por palavra-chave que ainda não são monitoradas._
+Coleta: **2026-12-12**
 
-1. **alphagear.us** — ⏳ 8 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 58× · aparece em 2 palavras-chave · 57 anúncios na amostra · ~1.046 ativos na Biblioteca · anúncio mais antigo: 79 dias
-2. **spotminders.com** — ⏳ 2 produtos consolidados · 📄 anuncia por 5 páginas · 🔁 criativos duplicados 38× · aparece em 2 palavras-chave · 26 anúncios na amostra · ~5.154 ativos na Biblioteca · anúncio mais antigo: 129 dias
-3. **voguehom.com** — anúncios 13 → 16 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 464× · 16 anúncios na amostra · ~453 ativos na Biblioteca · anúncio mais antigo: 127 dias
-4. **northernknife.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 16× · 16 anúncios na amostra · ~1.154 ativos na Biblioteca · anúncio mais antigo: 51 dias
-5. **heypocket.com** — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 🔁 criativos duplicados 28× · 4 anúncios na amostra · ~1.744 ativos na Biblioteca · anúncio mais antigo: 88 dias
-6. **olvenrix.com** — anúncios 9 → 11 em 3 coletas · 🔁 criativos duplicados 23× · 11 anúncios na amostra · ~320 ativos na Biblioteca · anúncio mais antigo: 28 dias
-7. **us.solderstick.com** — ⏳ 2 produtos consolidados · aparece em 2 palavras-chave · 5 anúncios na amostra · ~505 ativos na Biblioteca · anúncio mais antigo: 114 dias
-8. **jeavercloth.com** — ⏳ 2 produtos consolidados · 🔁 criativos duplicados 12× · 8 anúncios na amostra · ~240 ativos na Biblioteca · anúncio mais antigo: 93 dias
-9. **vip.spybriefing.com** — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · ~372 ativos na Biblioteca · anúncio mais antigo: 165 dias
-10. **apebornfitness.com** — 📄 anuncia por 3 páginas · 🔁 criativos duplicados 11× · 5 anúncios na amostra · ~1.250 ativos na Biblioteca · anúncio mais antigo: 77 dias
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~7467 ativos)
+- **Produtos anunciados:** 67
 
-# EUA 🇺🇸
+**⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
+
+- Multitool set: 25 de 26 anúncios com 30+ dias · 1 página(s) · 718 duplicações
+- Create Threads Where Screws Fail: 5 de 10 anúncios com 30+ dias · 1 página(s) · 24 duplicações
+- Best of madam sew: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
+- Meta offer 2new: 4 de 16 anúncios com 30+ dias · 2 página(s) · 82 duplicações
+- Twist drill bit set power tool accessories: 4 de 5 anúncios com 30+ dias · 2 página(s) · 15 duplicações
+
+## 🔎 Woodworking tools free shipping (palavra-chave: woodworking tools free shipping)
+
+Coleta: **2026-12-12**
+
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~759 ativos)
+- **Produtos anunciados:** 41
+
+**⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
+
+- Twist drill bit set power tool accessories: 3 de 69 anúncios com 30+ dias · 39 página(s) · 152 duplicações
+
+## 🎯 Lojas candidatas ao monitor
+
+_Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
+
+1. **alphagear.us** (~1.046 ativos na Biblioteca) — ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 58× · aparece em 2 palavras-chave · 57 anúncios na amostra · anúncio mais antigo: 79 dias
+2. **toolsons.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 1540× · aparece em 2 palavras-chave · 62 anúncios na amostra · anúncio mais antigo: 212 dias
+3. **storevibee.com** — anúncios 1 → 17 em 3 coletas · 📄 anuncia por 4 páginas · 🔁 criativos duplicados 59× · aparece em 2 palavras-chave · 17 anúncios na amostra · anúncio mais antigo: 14 dias
+4. **spotminders.com** (~5.154 ativos na Biblioteca) — anúncios 27 → 28 em 3 coletas · ⏳ 2 produtos consolidados · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 41× · aparece em 4 palavras-chave · 28 anúncios na amostra · anúncio mais antigo: 129 dias
+5. **northernknife.com** (~1.154 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 20× · aparece em 2 palavras-chave · 18 anúncios na amostra · anúncio mais antigo: 51 dias
+6. **pawndify.com** — anúncios 3 → 9 em 3 coletas · 📄 anuncia por 4 páginas · 🔁 criativos duplicados 32× · 9 anúncios na amostra · anúncio mais antigo: 21 dias
+7. **hatoriknives.com** (~721 ativos na Biblioteca) — anúncios 5 → 9 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 97 dias
+8. **madamsew.com** — anúncios 1 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 168 dias
+9. **heypocket.com** (~1.744 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 🔁 criativos duplicados 28× · 4 anúncios na amostra · anúncio mais antigo: 88 dias
+10. **olvenrix.com** (~320 ativos na Biblioteca) — anúncios 9 → 11 em 3 coletas · 🔁 criativos duplicados 23× · 11 anúncios na amostra · anúncio mais antigo: 28 dias
+
+# 🇺🇸 EUA
 
 ## 🔎 Buy 2 get 1 free (palavra-chave: Buy 2 get 1 free)
 
@@ -271,22 +312,22 @@ Coleta: **2026-12-12** · comparada com 2026-12-11
 - Sea moss gel trueseamoss: 3 de 6 anúncios com 30+ dias · 1 página(s) · 8 duplicações
 - Best pillow side sleepers neck pain v1a: 3 de 3 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 
-## 💡 Lojas sugeridas para monitorar
+## 🎯 Lojas candidatas ao monitor
 
-_Lojas encontradas nas buscas por palavra-chave que ainda não são monitoradas._
+_Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **emmafy.com** — anúncios 15 → 16 em 1 coleta · ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 20× · aparece em 4 palavras-chave · 16 anúncios na amostra · ~15.900 ativos na Biblioteca · anúncio mais antigo: 487 dias
-2. **mellowsleep.com** — anúncios 5 → 6 em 1 coleta · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 62× · aparece em 4 palavras-chave · 6 anúncios na amostra · ~50.001 ativos na Biblioteca · anúncio mais antigo: 319 dias
-3. **trybronoir.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 30× · aparece em 3 palavras-chave · 9 anúncios na amostra · ~401 ativos na Biblioteca · anúncio mais antigo: 139 dias
-4. **trueseamoss.com** — anúncios 8 → 9 em 1 coleta · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 9 anúncios na amostra · ~900 ativos na Biblioteca · anúncio mais antigo: 218 dias
-5. **halara.com** — ⏳ 2 produtos consolidados · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 8 anúncios na amostra · ~6.936 ativos na Biblioteca · anúncio mais antigo: 423 dias
-6. **thatcove.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 17× · aparece em 2 palavras-chave · 11 anúncios na amostra · ~35 ativos na Biblioteca · anúncio mais antigo: 591 dias
-7. **myshieldsystem.com** — ⏳ 2 produtos consolidados · 🔁 criativos duplicados 12× · aparece em 2 palavras-chave · 10 anúncios na amostra · ~1.248 ativos na Biblioteca · anúncio mais antigo: 197 dias
-8. **comfrt.com** — 🔁 criativos duplicados 30× · aparece em 3 palavras-chave · 3 anúncios na amostra · ~7.925 ativos na Biblioteca · anúncio mais antigo: 62 dias
-9. **resilia.shop** — 📄 anuncia por 5 páginas · 🔁 criativos duplicados 13× · aparece em 3 palavras-chave · 7 anúncios na amostra · ~2.990 ativos na Biblioteca · anúncio mais antigo: 46 dias
-10. **luxeresearchlab.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 7 anúncios na amostra · ~2.942 ativos na Biblioteca · anúncio mais antigo: 66 dias
+1. **emmafy.com** (~15.900 ativos na Biblioteca) — anúncios 15 → 16 em 1 coleta · ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 20× · aparece em 4 palavras-chave · 16 anúncios na amostra · anúncio mais antigo: 487 dias
+2. **mellowsleep.com** (~50.001 ativos na Biblioteca) — anúncios 5 → 6 em 1 coleta · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 62× · aparece em 4 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 319 dias
+3. **trybronoir.com** (~401 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 30× · aparece em 3 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 139 dias
+4. **halara.com** (~6.936 ativos na Biblioteca) — ⏳ 2 produtos consolidados · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 423 dias
+5. **resilia.shop** (~2.990 ativos na Biblioteca) — 📄 anuncia por 5 páginas · 🔁 criativos duplicados 13× · aparece em 3 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 46 dias
+6. **spotminders.com** (~5.154 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 128 dias
+7. **luxarmy.store** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 15× · 9 anúncios na amostra · anúncio mais antigo: 59 dias
+8. **theuzzle.com** — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 77 dias
+9. **frostbuddy.com** — anúncios 4 → 5 em 1 coleta · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 162 dias
+10. **onuia.com** — 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 45 dias
 
-# Europa 🇪🇺
+# 🇪🇺 Europa
 
 ## Fotostudi
 
