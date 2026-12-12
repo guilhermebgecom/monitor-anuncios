@@ -356,7 +356,7 @@
     <div class="tabs" role="tablist">
       <button class="tab on" data-tab="produtos">Produtos anunciados <span class="n" id="n-produtos"></span></button>
       <button class="tab" data-tab="evolucao">Evolução <span class="n" id="n-evolucao"></span></button>
-      <button class="tab" data-tab="sugestoes">Sugestões <span class="n" id="n-sugestoes"></span></button>
+      <button class="tab" data-tab="sugestoes">🎯 Lojas candidatas <span class="n" id="n-sugestoes"></span></button>
       <button class="tab" data-tab="mercado" id="t-mercado">Mercado <span class="n" id="n-mercado"></span></button>
     </div>
     <span class="spacer"></span>
@@ -433,10 +433,10 @@
   </section>
 
   <section id="tab-sugestoes" hidden>
-    <p class="hint">Lojas encontradas nas <b>buscas por palavra-chave</b> que ainda não são monitoradas, ordenadas por sinais
-      de escala: produtos escalando, crescimento de anúncios, presença em várias palavras-chave e volume na amostra.
-      Para monitorar uma loja, clique em <b>Copiar para lojas.json</b> e cole a linha na lista <code>"lojas"</code> do segmento
-      <b class="segname"></b> no arquivo (botão <b>Editar lojas.json</b>).</p>
+    <p class="hint">Lojas 🛒 dropshipping (sinais fortes) encontradas nas <b>palavras-chave da coleta diária</b> que ainda não são
+      monitoradas — as 10 com mais sinais de escala: produtos escalando, crescimento de anúncios, produtos antigos, várias páginas,
+      criativos duplicados e presença em várias palavras-chave. O total de anúncios ativos na Biblioteca é verificado a cada coleta.
+      <b>＋ Monitorar</b> abre o formulário de adicionar já preenchido.</p>
     <div class="grid sgrid" id="sgrid"></div>
     <div class="panel empty-state" id="s-empty" hidden></div>
   </section>
@@ -810,30 +810,27 @@ function renderSugestoes() {
   const list = sugFiltered(), empty = $("#s-empty");
   if (list === null) {
     $("#sgrid").innerHTML = ""; empty.hidden = false;
-    empty.textContent = "As sugestões vêm das buscas por palavra-chave. Escolha \"Todas\" ou uma palavra-chave no filtro.";
+    empty.textContent = "As lojas candidatas vêm das buscas por palavra-chave. Escolha \"Todas\" ou uma palavra-chave no filtro.";
     return;
   }
   empty.hidden = list.length > 0;
-  empty.textContent = (DATA.suggestions || []).length ? "Nenhuma sugestão para este filtro."
-    : "Ainda não há sugestões: elas aparecem quando houver buscas por palavra-chave com lojas que você não monitora.";
-  const repo = DATA.repo;
+  empty.textContent = (DATA.suggestions || []).length ? "Nenhuma loja candidata para este filtro."
+    : "Ainda não há lojas candidatas: elas aparecem quando as palavras-chave da coleta diária trazem lojas dropshipping que você não monitora.";
   $("#sgrid").innerHTML = list.map(x => {
     const pos = DATA.suggestions.indexOf(x) + 1;
-    const prods = x.products.map(p => p.cover ? `<img class="thumb" src="${esc(p.cover)}" title="${esc(p.name)}" alt="" loading="lazy">` : "").join("");
-    const plist = x.products.map(p => `<b>${esc(p.name)}</b> (${p.active})${p.scale ? " 🚀" : ""}`).join(" · ");
     return `<div class="card sug">
       <span class="rk">#${pos}</span>
       ${profIcons({ lojas: [{ host: x.host }] })}<a class="host" href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a>
-      ${profOf(x.host) ? `<span class="plabel">${esc(profOf(x.host).label)}</span>` : ""}
-      <div class="kws">🔎 ${x.keywords.map(esc).join(" · ")}</div>
-      <ul>${x.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-      ${prods ? `<div class="prods">${prods}</div>` : ""}
-      <div class="pl">Principais produtos (${x.n_products}): ${plist}</div>
+      ${x.total != null ? `<div class="ctot" title="Busca pelo domínio na Biblioteca de Anúncios, verificada em ${br(x.total_date)}"><b>${x.total > 50000 ? "+50 mil" : "~" + x.total.toLocaleString("pt-BR")}</b> anúncios ativos na Biblioteca <span>· ${br(x.total_date)}</span></div>` : ""}
+      <div class="kws">${x.active} anúncio${x.active > 1 ? "s" : ""} na amostra · ${x.n_products} produto${x.n_products > 1 ? "s" : ""}</div>
+      <div class="also" style="margin:0 0 8px">${x.keywords.map(k => `<span class="chip-s">🔎 ${esc(k)}</span>`).join("")}</div>
+      <ul>${x.reasons.filter(r => !/na amostra/.test(r)).map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="cprods">${x.products.map(p => `<button data-open="${esc(p.store)}|${esc(p.key)}" title="Ver os anúncios">${thumb(p.cover)}<span><b>${esc(p.name)}</b>${p.scale ? " 🚀" : ""}<br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.oldest != null ? ` · ${p.oldest} dias` : ""}</span></button>`).join("")}</div>
       ${x.history.length > 1 ? chart(x.history) : `<div class="first">Gráfico de evolução a partir da 2ª coleta.</div>`}
       <div class="actions">
-        <button class="btn" data-sug="${esc(x.host)}">Anúncios</button>
-        <button class="btn" data-copy="${esc(x.host)}">Copiar para lojas.json</button>
-        ${repo ? `<a class="btn" href="https://github.com/${esc(repo)}/edit/main/lojas.json" target="_blank" rel="noopener noreferrer">Editar lojas.json ↗</a>` : ""}
+        <button class="btn solid" data-cand="${esc(x.host)}" data-cc="${esc(x.country || "")}">＋ Monitorar</button>
+        <button class="btn" data-sug="${esc(x.host)}">Todos os anúncios</button>
+        <a class="btn" href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">Abrir loja ↗</a>
       </div>
     </div>`;
   }).join("");

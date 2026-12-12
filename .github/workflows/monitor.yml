@@ -88,11 +88,6 @@ jobs:
       - name: Reagrupar produtos do histórico (regras atuais)
         run: python scripts/monitor.py rekey
 
-      - name: Sugerir lojas e verificar o total de anúncios delas (1 crédito por loja)
-        if: env.SO_PLANILHA != 'true'
-        continue-on-error: true
-        run: python scripts/monitor.py suggest --verify --top 10 --source scrapecreators
-
       - name: Gerar relatório
         if: env.SO_PLANILHA != 'true'
         run: |
@@ -111,13 +106,17 @@ jobs:
           # o lojas.json pode ter sido alterado pela planilha durante a coleta: junta antes de enviar
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
+      # coleta do dia: consulta o total de anúncios ativos das 10 lojas candidatas de cada segmento
+      # (1 crédito por loja; já verificada hoje não conta de novo)
       - name: Gerar planilha interativa
         run: |
-          EXTRA=""; [ "$VERIF_CAND" = "true" ] && EXTRA="--verify-candidates"
+          EXTRA=""
+          [ "$SO_PLANILHA" != "true" ] && EXTRA="--verify-suggestions"
+          [ "$VERIF_CAND" = "true" ] && EXTRA="$EXTRA --verify-candidates"
           python scripts/monitor.py painel --out site $EXTRA
 
       - name: Salvar totais das lojas candidatas
-        if: env.VERIF_CAND == 'true'
+        if: env.VERIF_CAND == 'true' || env.SO_PLANILHA != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

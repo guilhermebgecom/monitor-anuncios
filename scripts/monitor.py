@@ -1696,9 +1696,10 @@ def host_profiles(con, shared_hosts=()):
     return out
 
 
-def compute_suggestions(con, top=10, seg=None):
-    """Lojas que aparecem nas buscas por palavra-chave e não são monitoradas, ranqueadas por sinais
-    de escala. Não gasta créditos: usa só os dados já coletados."""
+def compute_suggestions(con, top=10, seg=None, profiles=None):
+    """Lojas candidatas da coleta diária: aparecem nas buscas por palavra-chave e não são monitoradas,
+    ranqueadas por sinais de escala. Com `profiles`, só lojas 🛒 dropshipping (sinais fortes) e sem
+    plataformas. Não gasta créditos: usa só os dados já coletados."""
     monitored = set()
     for st in con.execute("SELECT * FROM stores WHERE coalesce(active,1)=1").fetchall():
         monitored.update(json.loads(st["domains"] or "[]"))
@@ -1723,7 +1724,7 @@ def compute_suggestions(con, top=10, seg=None):
             h["keywords"].add(st["name"])
             if st["country"] not in h["countries"]:
                 h["countries"].append(st["country"])
-            h["products"].append(row)
+            h["products"].append(dict(row, store=st["name"]))
             for ad in row["ads"]:
                 h["ads"][ad["id"]] = dict(ad, loja=host)
             if row["oldest"] is not None:
@@ -1733,6 +1734,10 @@ def compute_suggestions(con, top=10, seg=None):
         if not h["ads"] or any(host == d or host.endswith("." + d) for d in monitored) \
                 or any(x in host for x in NOT_STORES):
             continue
+        if profiles is not None and (is_platform_host(host) or (profiles.get(host) or {}).get("profile") != "dropshipping"):
+            continue
+        # mesmo produto visto em palavras-chave diferentes ou com links diferentes: um só
+        h["products"] = merge_candidate_products(h["products"], host)
         dates = sorted(h["hist"])
         series = [len(h["hist"][d]) for d in dates]
         cur = len(h["ads"])
@@ -1775,19 +1780,21 @@ def compute_suggestions(con, top=10, seg=None):
                     "growth": growth if base is not None else None, "scaling": len(scaling),
                     "n_products": len(h["products"]), "oldest": h["oldest"], "has_products": has_products,
                     "history": [{"date": d, "n": n} for d, n in zip(dates, series)],
-                    "products": [{"name": p["name"], "active": p["active"], "cover": p["cover"],
-                                  "scale": bool(p["scale"])} for p in prods[:4]],
+                    "products": [{"name": p["name"], "active": p["active"], "cover": p["cover"], "oldest": p.get("oldest"),
+                                  "scale": bool(p["scale"]), "store": p["store"], "key": p["key"]} for p in prods[:4]],
                     "ads": ads})
     out.sort(key=lambda x: (-x["score"], -x["active"]))
     out = out[:top]
-    for x in out:   # total de anúncios ativos na Biblioteca (último verificado)
-        t = con.execute("SELECT date, total FROM store_totals WHERE host=? ORDER BY date DESC LIMIT 1",
-                        (x["host"],)).fetchone()
-        x["total"], x["total_date"] = (t["total"], t["date"]) if t else (None, None)
-        if x["total"]:
-            i = next((n + 1 for n, r in enumerate(x["reasons"]) if "na amostra" in r), len(x["reasons"]))
-            x["reasons"].insert(i, f"~{x['total']:,} ativos na Biblioteca".replace(",", "."))
+    for x in out:   # total de anúncios ativos na Biblioteca (último verificado; aparece em destaque no cartão)
+        x["total"], x["total_date"] = store_total(con, x["host"])
     return out
+
+
+def suggestion_profiles(con, data_dir):
+    """Perfis dos sites para filtrar as lojas candidatas fora do painel (relatório e `suggest`)."""
+    mpath = os.path.join(data_dir, "mercado.db")
+    cons = [con] + ([db_open(data_dir, "mercado.db")] if os.path.exists(mpath) else [])
+    return host_profiles(cons, set())
 
 
 def verify_store_totals(con, items):
@@ -1815,14 +1822,15 @@ def cmd_suggest(con, a):
     """Calcula as sugestões e, com --verify, consulta o total de anúncios ativos de cada loja sugerida
     na Biblioteca (1 crédito por loja, só o campo de total da 1ª página)."""
     seg_ids = [x["id"] for x in segments(con)]
-    sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid)]
+    prof = suggestion_profiles(con, a.data_dir)
+    sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid, prof)]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if a.verify and sug:
         if get_source(a) != "scrapecreators":
             print("Verificação do total exige a fonte scrapecreators; pulando.", file=sys.stderr)
         else:
             verify_store_totals(con, [(x["host"], x["country"]) for x in sug])
-            sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid)]
+            sug = [x for sid in seg_ids for x in compute_suggestions(con, a.top, sid, prof)]
             print(f"Créditos ScrapeCreators usados na verificação: {_SC.credits_used if _SC else 0}", file=sys.stderr)
     for i, x in enumerate(sug, 1):
         print(f"{i:>2}. {x['host']} · pontos {x['score']} · {' · '.join(x['reasons'])}", file=sys.stderr)
@@ -1837,6 +1845,7 @@ def cmd_report(con, a):
     if os.environ.get("PAINEL_URL"):
         lines += [f"📊 **Planilha interativa:** {os.environ['PAINEL_URL']}", ""]
     segs = segments(con)
+    prof = None
     for sg in segs:
         mine = [st for st in stores if store_segment(st, segs) == sg["id"]]
         if not mine:
@@ -1848,11 +1857,14 @@ def cmd_report(con, a):
             lines += report_store(con, st, a, csv_rows)
             for k, v in csv_rows.items():        # coluna "segmento" no começo de cada linha do CSV
                 v[before[k]:] = [{"segmento": sg["nome"], **r} for r in v[before[k]:]]
-        sug = [] if a.store else compute_suggestions(con, 10, sg["id"])
+        if not a.store and prof is None:
+            prof = suggestion_profiles(con, a.data_dir)
+        sug = [] if a.store else compute_suggestions(con, 10, sg["id"], prof)
         if sug:
-            lines += ["## 💡 Lojas sugeridas para monitorar", "",
-                      "_Lojas encontradas nas buscas por palavra-chave que ainda não são monitoradas._", ""]
-            lines += [f"{i}. **{x['host']}** — {' · '.join(x['reasons'])}" for i, x in enumerate(sug, 1)] + [""]
+            lines += ["## 🎯 Lojas candidatas ao monitor", "",
+                      "_Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._", ""]
+            lines += [f"{i}. **{x['host']}**" + (f" (~{x['total']:,} ativos na Biblioteca)".replace(",", ".") if x["total"] else "")
+                      + f" — {' · '.join(x['reasons'])}" for i, x in enumerate(sug, 1)] + [""]
     md = "\n".join(lines)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -2288,13 +2300,11 @@ def cmd_painel(con, a):
             r["store"] = "__all__"             # identifica a visão "Todas" (sources = entradas de origem)
         for r in D["products"] + D["all"]:
             r.pop("hist_ids", None)
-        D["suggestions"] = compute_suggestions(con, 10, sg["id"])
+        D["suggestions"] = []           # calculadas depois dos perfis (só lojas dropshipping)
         if mcon:
             D["market"], market_rows[sg["id"]] = market_state(mcon, sg)
             for r in market_rows[sg["id"]]:
                 covers.update(x for x in [r["cover"]] + [ad["cover"] for ad in r["ads"]] if x)
-        for x in D["suggestions"]:
-            covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
         data["segments"].append(D)
     # perfil de cada site (🛒 dropshipping, 🏷️ marca, 🏬 marketplace...) com os motivos
     mrows = [r for rows in market_rows.values() for r in rows]
@@ -2303,6 +2313,20 @@ def cmd_painel(con, a):
                for l in r["lojas"]}      # mesmo produto vendido por outras lojas nas buscas do mercado
     shared |= {l["host"] for r in mrows if len(r["lojas"]) > 1 for l in r["lojas"]}
     profiles = host_profiles([con] + ([mcon] if mcon else []), shared)
+    for D in data["segments"]:            # lojas candidatas da coleta diária (10 por segmento)
+        D["suggestions"] = compute_suggestions(con, 10, D["id"], profiles)
+    if getattr(a, "verify_suggestions", False) and any(D["suggestions"] for D in data["segments"]):
+        if get_source(a) != "scrapecreators":
+            print("Verificação do total das candidatas exige a fonte scrapecreators; pulando.", file=sys.stderr)
+        else:
+            verify_store_totals(con, [(x["host"], x["country"]) for D in data["segments"] for x in D["suggestions"]])
+            for D in data["segments"]:
+                for x in D["suggestions"]:
+                    x["total"], x["total_date"] = store_total(con, x["host"])
+            print(f"Créditos ScrapeCreators usados nas candidatas da coleta: {_SC.credits_used if _SC else 0}", file=sys.stderr)
+    for D in data["segments"]:
+        for x in D["suggestions"]:
+            covers.update(c for c in [p["cover"] for p in x["products"]] + [ad["cover"] for ad in x["ads"]] if c)
     hosts_used = {l["host"] for D in data["segments"] for r in D["products"] + D["all"] for l in r["lojas"]}
     hosts_used |= {x["host"] for D in data["segments"] for x in D["suggestions"]}
     hosts_used |= {l["host"] for r in mrows for l in r["lojas"]}
@@ -2404,6 +2428,8 @@ def main():
     sp.add_argument("--out", default="site")
     sp.add_argument("--prune-market-covers", action="store_true",
                     help="apaga de criativos/mercado as capas que não estão mais na planilha")
+    sp.add_argument("--verify-suggestions", action="store_true",
+                    help="consulta o total de anúncios ativos das lojas candidatas da coleta diária (1 crédito por loja)")
     sp.add_argument("--verify-candidates", action="store_true",
                     help="consulta o total de anúncios ativos das lojas candidatas na Biblioteca (1 crédito por loja)")
     sp = sub.add_parser("rekey", help="reagrupa produtos de todo o histórico com as regras atuais")

@@ -173,7 +173,7 @@ Além do 🚀 (aumento rápido, aba Evolução), cada produto pode ter etiquetas
 - **📄 Várias páginas** — anunciado por 3+ páginas diferentes.
 - **⏳ Consolidado** — 3+ anúncios no ar há 30+ dias que continuam entre os de maior impressão (vencedor estável).
 
-Esses sinais também aparecem nos cartões da Evolução, no topo da janela Anúncios, pesam na ordem das Sugestões e o resumo diário lista os ⏳ consolidados de cada loja.
+Esses sinais também aparecem nos cartões da Evolução, no topo da janela Anúncios, pesam na ordem das Lojas candidatas e o resumo diário lista os ⏳ consolidados de cada loja.
 
 ## Perfil das lojas (🛒 dropshipping, 🏷️ marca...)
 
@@ -191,9 +191,9 @@ Cada loja recebe uma etiqueta automática, calculada só com os anúncios já co
 
 As curtidas das páginas passam a ser guardadas a partir da próxima coleta, então o perfil 🏷️ Marca só começa a aparecer depois dela.
 
-## Sugestões de lojas
+## Lojas candidatas da coleta diária
 
-A aba **Sugestões** da planilha mostra as **10 lojas** encontradas nas buscas por palavra-chave que ainda não são monitoradas, ordenadas por sinais de escala (produtos escalando, crescimento de anúncios, presença em várias palavras-chave, volume na amostra). Marketplaces e redes sociais ficam de fora. Para cada sugerida, o robô consulta o **total de anúncios ativos na Biblioteca** (1 crédito por loja por dia). Para passar a monitorar uma loja: **Copiar para lojas.json** → **Editar lojas.json** → cole a linha e salve.
+A aba **🎯 Lojas candidatas** (ao lado de "Produtos anunciados" e "Evolução") mostra as **10 lojas 🛒 dropshipping (sinais fortes)** encontradas nas palavras-chave da coleta diária que ainda não são monitoradas, ordenadas por sinais de escala (produtos escalando, crescimento de anúncios, produtos consolidados, várias páginas, criativos duplicados, presença em várias palavras-chave). Marcas, marketplaces, redes sociais e outras plataformas ficam de fora. Cada cartão mostra o **total de anúncios ativos na Biblioteca** em destaque (verificado a cada coleta, 1 crédito por loja), as palavras-chave onde a loja apareceu, os principais produtos (iguais juntados; clique para ver os anúncios), o gráfico de evolução e o botão **＋ Monitorar**, que abre o formulário de adicionar já preenchido.
 
 ## Custos
 
