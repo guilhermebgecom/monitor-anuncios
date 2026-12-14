@@ -19,11 +19,24 @@
   ],
   "segmentos": {
     "eua": {
-      "usar_base": true,
+      "usar_base": false,
       "nichos": [
-        {"nome": "Aquecidos", "termos": {"US": "heated"}},
-        {"nome": "Presentes para homem", "termos": {"US": "gifts for men"}},
-        {"nome": "Organização da casa", "termos": {"US": "storage organizer"}}
+        {"nome": "Alívio de dor", "termos": {"US": "pain relief free shipping"}},
+        {"nome": "Sono", "termos": {"US": "sleep free shipping"}},
+        {"nome": "Cozinha", "termos": {"US": "kitchen free shipping"}},
+        {"nome": "Jardim", "termos": {"US": "garden tools free shipping"}},
+        {"nome": "Presentes para mulher", "termos": {"US": "gifts for woman free shipping"}},
+        {"nome": "Beleza / pele", "termos": {"US": "skincare free shipping"}},
+        {"nome": "Cabelo", "termos": {"US": "hair free shipping"}},
+        {"nome": "Acessórios", "termos": {"US": "Accessories free shipping"}},
+        {"nome": "Calçados", "termos": {"US": "shoes free shipping"}},
+        {"nome": "Aquecidos", "termos": {"US": "heated free shipping"}},
+        {"nome": "Treino", "termos": {"US": "workout free shipping"}},
+        {"nome": "Casa e decoração", "termos": {"US": "peel and stick"}},
+        {"nome": "Oferta: get yours today", "termos": {"US": "get yours today"}},
+        {"nome": "Oferta: worldwide shipping", "termos": {"US": "worldwide shipping"}},
+        {"nome": "Oferta: limited offer", "termos": {"US": "limited Offer"}},
+        {"nome": "Oferta: ends tonight", "termos": {"US": "ends tonight"}}
       ]
     },
     "europa": {
