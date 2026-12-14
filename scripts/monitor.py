@@ -743,13 +743,19 @@ def run_store(con, st, a, now, max_ads=None, market=False):
     prev = con.execute("SELECT * FROM runs WHERE store_id=? AND status='ok' ORDER BY id DESC LIMIT 1",
                        (st["id"],)).fetchone()
     suspicious = not ads and prev and prev["n_ads"] > 0
-    status = "ok" if ok and not suspicious else ("empty" if suspicious else "partial")
+    # erro da API sem nenhum anúncio: 'error' (não conta como coleta; o disparo reserva tenta de novo)
+    status = "error" if not ok and not ads else ("ok" if ok and not suspicious else ("empty" if suspicious else "partial"))
     cur = con.execute("INSERT INTO runs(store_id, run_at, n_ads, total_reported, status, capped, max_ads) "
                       "VALUES(?,?,?,?,?,?,?)", (st["id"], now, len(ads), total, status, int(capped), max_ads or None))
     if capped:
         print(f"  limite de {max_ads} anúncios por busca atingido (a Ad Library indica ~{total}). "
               "Anúncios fora do limite não serão marcados como pausados.", file=sys.stderr)
     run_id = cur.lastrowid
+    if status == "error":
+        print("  ERRO: nenhum anúncio coletado (falha da API); coleta marcada como 'error' e será tentada de novo.",
+              file=sys.stderr)
+        con.commit()
+        return
     if suspicious:
         print("  AVISO: 0 anúncios, mas a coleta anterior tinha anúncios. Provável bloqueio; "
               "coleta marcada como 'empty' e ignorada nos relatórios.", file=sys.stderr)
@@ -874,9 +880,9 @@ def market_searches(cfg, segs):
 
 
 def market_last_sweep(mcon, seg_id):
+    # conta também buscas que saíram da lista: trocar os termos de um segmento não antecipa a varredura
     r = mcon.execute("""SELECT max(r.run_at) d FROM runs r JOIN stores s ON s.id=r.store_id
-                        WHERE s.segment=? AND s.market=1 AND coalesce(s.active,1)=1
-                        AND r.status IN ('ok','partial')""", (seg_id,)).fetchone()
+                        WHERE s.segment=? AND s.market=1 AND r.status IN ('ok','partial')""", (seg_id,)).fetchone()
     return r["d"] if r else None
 
 
