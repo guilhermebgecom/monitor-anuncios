@@ -618,7 +618,9 @@ function pool() {
   if (!state.store) return DATA.all || DATA.products;
   return DATA.products.filter(p => p.store === state.store);
 }
-const findProd = (s, k) => DATA.products.concat(DATA.all || []).find(x => x.store === s && x.key === k);
+// produto pelo link principal ou por um dos links juntados nele (mesmo produto vendido por várias lojas)
+const findProd = (s, k) => { const L = DATA.products.concat(DATA.all || []);
+  return L.find(x => x.store === s && x.key === k) || L.find(x => x.store === s && (x.keys || []).includes(k)); };
 const kwNames = (p) => p.keywords !== undefined ? p.keywords : (p.kind === "keyword" ? [p.store] : []);
 const kwLabel = (p) => kwNames(p).length > 1 ? `${kwNames(p).length} palavras-chave` : kwNames(p)[0];
 // produto do mercado que aparece também em outras buscas do segmento (outro nicho ou outro país)
