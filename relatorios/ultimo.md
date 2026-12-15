@@ -223,7 +223,7 @@ _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não
 4. **coolinastore.com** (~2.324 ativos na Biblioteca) — anúncios 24 → 27 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 275× · 27 anúncios na amostra · anúncio mais antigo: 146 dias
 5. **heypocket.com** (~1.727 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 12 em 3 coletas · 🔁 criativos duplicados 100× · 12 anúncios na amostra · anúncio mais antigo: 92 dias
 6. **northernknife.com** (~734 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 17× · aparece em 2 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 55 dias
-7. **madamsew.com** (~139 ativos na Biblioteca) — anúncios 1 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 172 dias
+7. **madamsew.com** (~191 ativos na Biblioteca) — anúncios 1 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 172 dias
 8. **hatoriknives.com** (~1.183 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 101 dias
 9. **blessede.com** — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 5 dias
 10. **probefishing.com** — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 8 dias
