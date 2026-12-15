@@ -1,4 +1,4 @@
-# Monitoramento de anúncios — 14/12/2026
+# Monitoramento de anúncios — 15/12/2026
 
 📊 **Planilha interativa:** https://guilhermebgecom.github.io/monitor-anuncios/
 
@@ -63,6 +63,10 @@ Coleta: **2026-12-14** · comparada com 2026-12-13
 - Car door handle: 4 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
 - Usa favorite XXL 24x16 inches: 4 de 4 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 
+## Cresomall
+
+Ainda sem coletas.
+
 ## Eigoods
 
 Coleta: **2026-12-14** · comparada com 2026-12-13
@@ -118,6 +122,10 @@ Coleta: **2026-12-14** · comparada com 2026-12-13
 - Multi function universal socket wrench tool universal maintenance tool: 6 de 7 anúncios com 30+ dias · 3 página(s) · 23 duplicações
 - As Seen on Shark Tank: 6 de 6 anúncios com 30+ dias · 1 página(s) · 13 duplicações
 
+## Pawndify
+
+Ainda sem coletas.
+
 ## Sakerplus
 
 Coleta: **2026-12-14** · comparada com 2026-12-13
@@ -142,10 +150,7 @@ Coleta: **2026-12-14** · comparada com 2026-12-13
 
 ## Storevibee
 
-Coleta: **2026-12-14**
-
-- **Anúncios na amostra:** 0 (a Biblioteca indica ~0 ativos)
-- **Produtos anunciados:** 0
+Ainda sem coletas.
 
 ## 🔎 Tool gadget free shipping (palavra-chave: tool gadget free shipping)
 
@@ -209,11 +214,11 @@ _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não
 3. **spotminders.com** (~5.289 ativos na Biblioteca) — anúncios 27 → 34 em 3 coletas · ⏳ 2 produtos consolidados · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 47× · aparece em 4 palavras-chave · 34 anúncios na amostra · anúncio mais antigo: 131 dias
 4. **toolsons.com** (~613 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 1359× · aparece em 2 palavras-chave · 59 anúncios na amostra · anúncio mais antigo: 214 dias
 5. **heypocket.com** (~1.525 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 11 em 3 coletas · 🔁 criativos duplicados 77× · 11 anúncios na amostra · anúncio mais antigo: 90 dias
-6. **pawndify.com** (~39.381 ativos na Biblioteca) — anúncios 2 → 11 em 3 coletas · 📄 anuncia por 5 páginas · 🔁 criativos duplicados 59× · 11 anúncios na amostra · anúncio mais antigo: 23 dias
-7. **northernknife.com** (~985 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 21× · aparece em 2 palavras-chave · 19 anúncios na amostra · anúncio mais antigo: 53 dias
-8. **cresomall.com** (~50.001 ativos na Biblioteca) — 1 produto escalando · anúncios 3 → 5 em 2 coletas · 📄 anuncia por 4 páginas · 5 anúncios na amostra · anúncio mais antigo: 10 dias
-9. **hatoriknives.com** (~1.158 ativos na Biblioteca) — anúncios 5 → 8 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 12× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 99 dias
-10. **rivlume.com** — 1 produto escalando · anúncios 2 → 3 em 1 coleta · 📄 anuncia por 3 páginas · 3 anúncios na amostra · anúncio mais antigo: 1 dia
+6. **northernknife.com** (~985 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 21× · aparece em 2 palavras-chave · 19 anúncios na amostra · anúncio mais antigo: 53 dias
+7. **hatoriknives.com** (~1.158 ativos na Biblioteca) — anúncios 5 → 8 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 12× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 99 dias
+8. **rivlume.com** (~12.091 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 3 em 1 coleta · 📄 anuncia por 3 páginas · 3 anúncios na amostra · anúncio mais antigo: 1 dia
+9. **reactiveoutdoor.com** — anúncios 2 → 5 em 3 coletas · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 182 dias
+10. **us.solderstick.com** (~505 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 116 dias
 
 # 🇺🇸 EUA
 
