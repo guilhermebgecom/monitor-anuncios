@@ -141,6 +141,8 @@
   .lojas-btn { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0;
                cursor: pointer; border-bottom: 1px dashed currentColor; }
   .lojas-btn:hover, .lojas-btn:focus-visible { color: var(--text); outline: none; }
+  .loja-link { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .loja-link:hover, .loja-link:focus-visible { color: var(--text); text-decoration: underline; }
   #pop { position: fixed; z-index: 50; display: none; min-width: 260px; max-width: min(460px, calc(100vw - 16px)); background: var(--surface);
          color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 0;
          box-shadow: 0 10px 30px rgba(0,0,0,.18); font-size: 13px; }
@@ -608,9 +610,14 @@ const moreChip = (p) => {
   const l = (p.lojas || [])[0], n = l && (p.lojas.length === 1) ? (l.links || []).length : 0;
   return n > 1 ? ` <button class="lojas-btn more-chip" data-lojas="${esc(p.store)}|${esc(p.key)}" title="Outros links desta loja para o produto">+${n - 1}</button>` : "";
 };
+// loja única: o nome vira link para a página do produto (link principal)
+const storeLink = (p, name) => {
+  const l = (p.lojas || [])[0], url = l && (((l.links || [])[0] || {}).url || l.link);
+  return url ? `<a class="loja-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Abrir a página do produto: ${esc(url)}">${esc(name)}</a>` : esc(name);
+};
 const lojaCell = (p) => (p.lojas || []).length > 1
   ? `<button class="lojas-btn" data-lojas="${esc(p.store)}|${esc(p.key)}" aria-haspopup="true">${esc(p.loja)} ▾</button>`
-  : esc(p.loja) + moreChip(p);
+  : storeLink(p, p.loja) + moreChip(p);
 const lojasTitle = (p) => (p.lojas || []).map(l => `${l.host} (${l.active} anúncio${l.active === 1 ? "" : "s"})`).join("\n") || p.loja;
 
 // "Todas": lojas + palavras-chave juntadas (mesmo produto em 2 buscas = 1 linha, sem contar anúncio 2 vezes)
@@ -679,7 +686,7 @@ function renderTable() {
     return `<tr>
       <td>${thumb(p.cover)}</td>
       <td><div class="pname">${esc(p.name)}</div><div class="pkey">${key}</div>${alsoLine(p)}</td>
-      <td>${p.kind === "keyword" ? `<div class="loja-kw" ${(p.lojas || []).length > 1 ? "" : `title="${esc(p.loja)}"`}>${profIcons(p)}${lojaCell(p)}</div>${kwLine(p) ? `<div class="kwline">${kwLine(p)}</div>` : ""}` : profIcons(p) + esc(p.loja || p.store) + moreChip(p)}</td>
+      <td>${p.kind === "keyword" ? `<div class="loja-kw" ${(p.lojas || []).length > 1 ? "" : `title="${esc(p.loja)}"`}>${profIcons(p)}${lojaCell(p)}</div>${kwLine(p) ? `<div class="kwline">${kwLine(p)}</div>` : ""}` : profIcons(p) + storeLink(p, p.loja || p.store) + moreChip(p)}</td>
       <td class="num"><b>${p.active}</b></td>
       <td class="num">${deltaChip(p.delta)}</td>
       <td class="num">${p.oldest ?? "—"}</td>
@@ -756,7 +763,7 @@ function renderEvolucao() {
   $("#grid").innerHTML = rows.map(p => {
     const runs = p.history.length;
     return `<div class="card">
-      <div class="card-h">${thumb(p.cover)}<div class="t"><div class="pname">${esc(p.name)}</div>${alsoLine(p)}<div class="st">${profIcons(p)}${p.kind === "keyword" ? `${lojaCell(p)}${kwLine(p) ? " · " + kwLine(p) : ""}` : esc(p.loja || p.store) + moreChip(p)}</div></div></div>
+      <div class="card-h">${thumb(p.cover)}<div class="t"><div class="pname">${esc(p.name)}</div>${alsoLine(p)}<div class="st">${profIcons(p)}${p.kind === "keyword" ? `${lojaCell(p)}${kwLine(p) ? " · " + kwLine(p) : ""}` : storeLink(p, p.loja || p.store) + moreChip(p)}</div></div></div>
       ${statsLine(p)}
       <div class="kpi"><b>${p.active}</b><span>anúncios ativos</span><span class="chip scale" title="de ${p.scale.base} para ${p.active} anúncios">▲ +${p.scale.gain} em ${Math.min(3, runs - 1)} coleta${Math.min(3, runs - 1) > 1 ? "s" : ""}</span></div>
       ${chart(p.history)}
