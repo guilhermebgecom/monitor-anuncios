@@ -252,7 +252,7 @@ _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não
 5. **ncrovoduo.com** (~291 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 5 em 3 coletas · 📄 anuncia por 4 páginas · aparece em 4 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 25 dias
 6. **blessede.com** (~622 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 7 em 3 coletas · 7 anúncios na amostra · anúncio mais antigo: 8 dias
 7. **hatoriknives.com** (~1.381 ativos na Biblioteca) — anúncios 8 → 9 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 14× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 103 dias
-8. **reactiveoutdoor.com** (~822 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 187 dias
+8. **reactiveoutdoor.com** (~897 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 187 dias
 9. **tryterrashell.com** (~7.964 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 15 dias
 10. **glownixel.com** (~13.611 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 29 dias
 
