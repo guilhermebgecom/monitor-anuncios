@@ -1,4 +1,4 @@
-# Monitoramento de anúncios — 18/12/2026
+# Monitoramento de anúncios — 19/12/2026
 
 📊 **Planilha interativa:** https://guilhermebgecom.github.io/monitor-anuncios/
 
@@ -6,259 +6,238 @@
 
 ## Acssart
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 148 (a Biblioteca indica ~4144 ativos)
-- **Produtos anunciados:** 48 (+1)
+- **Anúncios na amostra:** 148 (a Biblioteca indica ~3872 ativos)
+- **Produtos anunciados:** 50 (+2)
 
 **🚀 Possível início de escala:**
 
-- Mini portable rechargeable bag sealer: 6 → 15 anúncios
+- Mini portable rechargeable bag sealer: 10 → 15 anúncios
+- Multifunctional foldable dust hat storage box: 1 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - 2 in 1 kitchen scissors: 9 de 9 anúncios com 30+ dias · 1 página(s) · 18 duplicações
 - Twist drill bit set power tool accessories: 7 de 12 anúncios com 30+ dias · 2 página(s) · 29 duplicações
 - Cute and stylish mobile phone case: 4 de 7 anúncios com 30+ dias · 3 página(s) · 19 duplicações
-- Heavy duty toilet seat fastener bolt kit: 4 de 5 anúncios com 30+ dias · 2 página(s) · 16 duplicações
+- Heavy duty toilet seat fastener bolt kit: 4 de 4 anúncios com 30+ dias · 1 página(s) · 14 duplicações
 - 304 stainless steel pot lid ladle holder rack: 3 de 4 anúncios com 30+ dias · 2 página(s) · 9 duplicações
 
 ## Alessntials
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~2828 ativos)
-- **Produtos anunciados:** 64 (+1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~2469 ativos)
+- **Produtos anunciados:** 62 (-2)
 
 **🚀 Possível início de escala:**
 
-- 9 LED flexible hose work light with magnetic base: 0 → 3 anúncios
-- Nonstick microwave grill pan with lid: 1 → 3 anúncios
-- 3 in 1 magnetic wireless charger: 1 → 3 anúncios
+- Nonstick microwave grill pan with lid: 2 → 4 anúncios
+- 9 LED flexible hose work light with magnetic base: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Non stick frying pan: 3 de 3 anúncios com 30+ dias · 2 página(s) · 5 duplicações
+- Non stick frying pan: 3 de 3 anúncios com 30+ dias · 2 página(s) · 4 duplicações
 
 ## 🔎 Car gadget free shipping (palavra-chave: car gadget free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~839 ativos)
-- **Produtos anunciados:** 52 (-4)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~904 ativos)
+- **Produtos anunciados:** 50 (-6)
 
 **🚀 Possível início de escala:**
 
-- Powerful cordless miniaturized portable turbo fan high speed handheld rechargeable type c charging fan🌀: 3 → 12 anúncios
-- The 7 00 AM Hospital Garage Lockout: 3 → 8 anúncios
-- She wouldn't eat the soup: 1 → 4 anúncios
 - She paid me $15,000 for an arm lift. A year later she was in my…: 0 → 3 anúncios
-- Six guardian 6 in 1 home monitor: 0 → 3 anúncios
+- She wouldn't eat the soup: 2 → 4 anúncios
+- High power portable turbo blower clears away accumulated snow in just one second: 2 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- BUY 2 GET 1 FREE!: 7 de 10 anúncios com 30+ dias · 1 página(s) · 18 duplicações
-- Limited time 50 off 24 in 1 ratcheting screwdriver compact magnetic 24 bits aluminum: 7 de 8 anúncios com 30+ dias · 2 página(s) · 228 duplicações
+- If you're in America, please read this: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- BUY 2 GET 1 FREE!: 7 de 9 anúncios com 30+ dias · 1 página(s) · 17 duplicações
 - 3 in 1 automotive power circuit probe relay tester: 6 de 7 anúncios com 30+ dias · 2 página(s) · 7 duplicações
-- Always Losing Your Keys? Find Them In Seconds: 3 de 5 anúncios com 30+ dias · 1 página(s) · 6 duplicações
-- Footrevive listicle: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
+- Limited time 50 off 24 in 1 ratcheting screwdriver compact magnetic 24 bits aluminum: 5 de 6 anúncios com 30+ dias · 2 página(s) · 226 duplicações
+- If you're in America, please read this: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## Cresomall
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 65 (+8)
+- **Produtos anunciados:** 53 (-12)
 
 **🚀 Possível início de escala:**
 
-- Tyiipro heavy duty non slip reusable waterproof shoe covers keep shoes clean: 2 → 4 anúncios
-- Adjustable stainless steel can opener: 2 → 4 anúncios
-- Nylo pocket curl cordless USB c mini curling brush with 3 heat settings: 1 → 3 anúncios
+- News plug and play endoscope camera compatible with android iphone ipad for direct connection m: 2 → 4 anúncios
 
 ## Eigoods
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~10094 ativos)
-- **Produtos anunciados:** 78 (-1)
-
-**🚀 Possível início de escala:**
-
-- Cor dless electric he ating 304 ss lu nch box: 3 → 6 anúncios
-- C at paw pet laser t oy: 3 → 5 anúncios
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~9401 ativos)
+- **Produtos anunciados:** 76 (-2)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
+- He ated s hawl wraps: 6 de 9 anúncios com 30+ dias · 1 página(s) · 21 duplicações
 - Women s wi de brim sun visor hat: 5 de 5 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - Magnetic ph one hol der for car: 3 de 3 anúncios com 30+ dias · 2 página(s) · 5 duplicações
+- HD color screen intelligent noise reduction ai translation headphones: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 
 ## Lifesparking
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1541 ativos)
-- **Produtos anunciados:** 70 (+4)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1579 ativos)
+- **Produtos anunciados:** 76 (+6)
 
 **🚀 Possível início de escala:**
 
-- Heavy duty grill frying pan cleaner: 0 → 9 anúncios
+- Car scratch repair paste: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Glowing monster big foot toy car: 15 de 15 anúncios com 30+ dias · 1 página(s) · 15 duplicações
-- Heavy duty grill frying pan cleaner: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Color screen noise canceling translation headphones: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
-- Engine catalytic converter cleaner: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- Engine catalytic converter cleaner: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
+- Color screen noise canceling translation headphones: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
+- Multifunction elastic yoga resistance band: 6 de 6 anúncios com 30+ dias · 2 página(s) · 6 duplicações
+- Powerful rust remover for metal and stainless steel: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 - Christmas fingertip wireless bluetooth remote control: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## 🔎 Multi tool free shipping (palavra-chave: multi tool free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~2146 ativos)
-- **Produtos anunciados:** 74 (-2)
-
-**🚀 Possível início de escala:**
-
-- 3 1 compact LED lantern: 0 → 3 anúncios
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~2039 ativos)
+- **Produtos anunciados:** 77 (+0)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Multitool set: 15 de 15 anúncios com 30+ dias · 1 página(s) · 113 duplicações
-- Multitool lis 3: 10 de 12 anúncios com 30+ dias · 1 página(s) · 278 duplicações
-- Multi function universal socket wrench tool: 8 de 8 anúncios com 30+ dias · 3 página(s) · 24 duplicações
-- Multitool adv 1: 7 de 10 anúncios com 30+ dias · 1 página(s) · 162 duplicações
+- Multitool set: 11 de 11 anúncios com 30+ dias · 1 página(s) · 56 duplicações
+- Multitool lis 3: 9 de 11 anúncios com 30+ dias · 1 página(s) · 351 duplicações
+- Multi function universal socket wrench tool: 8 de 9 anúncios com 30+ dias · 4 página(s) · 25 duplicações
+- Multitool adv 1: 6 de 9 anúncios com 30+ dias · 1 página(s) · 77 duplicações
 - Built This After My 4th Rotary Cutter Died: 5 de 5 anúncios com 30+ dias · 1 página(s) · 11 duplicações
 
 ## Pawndify
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~36869 ativos)
-- **Produtos anunciados:** 94 (+0)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~37970 ativos)
+- **Produtos anunciados:** 87 (-7)
 
 **🚀 Possível início de escala:**
 
-- Electric spray air cushion massage comb: 0 → 6 anúncios
-- Heavy duty adjustable twist hose nozzle jet sweeper nozzle: 0 → 4 anúncios
-- Automo tive meta l polish: 2 → 5 anúncios
-- News let the wind sing for your home: 2 → 5 anúncios
-- 3D printed handheld star sensory fidget toy: 0 → 3 anúncios
-- Rocking dice game: 0 → 3 anúncios
-- Stainless steel floor drain filter: 0 → 3 anúncios
-- Electric nail grinder with LED light: 2 → 4 anúncios
-- Dd 214 veteran 3D embroidered cap: 1 → 3 anúncios
-- No pump vacuum storage compression bags: 1 → 3 anúncios
+- Mini cordless heated bangs styling comb: 2 → 5 anúncios
+- Kitchen multi function stainless steel thickened fruit peeler knife: 1 → 4 anúncios
+- 58 off hot sale offers 3 in 1 foldable magnetic wireless charging station: 1 → 4 anúncios
+- Capacitance and inductance tester: 0 → 3 anúncios
+- Complete guide to chair yoga for seniors over: 0 → 3 anúncios
+- Automo tive meta l polish: 4 → 6 anúncios
+- No pump vacuum storage compression bags: 2 → 4 anúncios
+- Dd 214 veteran 3D embroidered cap: 2 → 4 anúncios
 
 ## Sakerplus
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~11204 ativos)
-- **Produtos anunciados:** 81 (-5)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~10559 ativos)
+- **Produtos anunciados:** 83 (+1)
 
 **🚀 Possível início de escala:**
 
-- LED note board with colors yi: 0 → 4 anúncios
 - Multifunction stainless steel cooking grater spoon: 1 → 4 anúncios
 - Stainless steel trailer jack electric drill adapter: 0 → 3 anúncios
-- Portable waterproof outdoor storage shelter: 2 → 4 anúncios
+- LED note board with colors yi: 2 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Portable welding machine: 7 de 7 anúncios com 30+ dias · 3 página(s) · 11 duplicações
 - Upgraded music boxing machine: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
-- Portable waterproof outdoor storage shelter: 4 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
 - Multifunction stainless steel cooking grater spoon: 4 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
 - Neck massager: 4 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
+- Precision wood router slotting guide bracket: 4 de 4 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 
 ## Storevibee
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 111 (+1)
-
-**🚀 Possível início de escala:**
-
-- Adjustable stainless steel can opener: 1 → 4 anúncios
-- Travel magnet board: 0 → 3 anúncios
-- 2027 Full-Year Modern Wall Calendar 365-Day Year-at-a-Glance Planner: 2 → 4 anúncios
-- Country bracelet: 1 → 3 anúncios
+- **Produtos anunciados:** 114 (+3)
 
 ## 🔎 Tool gadget free shipping (palavra-chave: tool gadget free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~822 ativos)
-- **Produtos anunciados:** 57 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~834 ativos)
+- **Produtos anunciados:** 58 (-1)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - UP TO $220 OFF: 11 de 13 anúncios com 30+ dias · 5 página(s) · 13 duplicações
 - Delta series 2 smartwatch: 9 de 12 anúncios com 30+ dias · 4 página(s) · 12 duplicações
-- Bogo free watch: 8 de 14 anúncios com 30+ dias · 3 página(s) · 14 duplicações
+- Bogo free watch: 8 de 13 anúncios com 30+ dias · 3 página(s) · 13 duplicações
 - Raptor pro watch: 8 de 9 anúncios com 30+ dias · 5 página(s) · 11 duplicações
 - Chief smartwatch: 5 de 9 anúncios com 30+ dias · 4 página(s) · 11 duplicações
 
 ## 🔎 Tool set free shipping (palavra-chave: tool set free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~7156 ativos)
-- **Produtos anunciados:** 69 (-3)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~7173 ativos)
+- **Produtos anunciados:** 71 (+1)
 
 **🚀 Possível início de escala:**
 
-- 6 reasons why millions are switching to coolina gifting: 6 → 12 anúncios
-- 6 reasons the man who wants nothing will love: 3 → 5 anúncios
+- 6 reasons why millions are switching to coolina gifting: 7 → 13 anúncios
 - Multitool lis 1: 1 → 3 anúncios
+- Tart cherry extract: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Multitool set: 19 de 20 anúncios com 30+ dias · 1 página(s) · 446 duplicações
-- Meta offer 2new: 6 de 17 anúncios com 30+ dias · 2 página(s) · 89 duplicações
-- Create Threads Where Screws Fail: 4 de 8 anúncios com 30+ dias · 1 página(s) · 18 duplicações
+- Multitool set: 9 de 11 anúncios com 30+ dias · 1 página(s) · 132 duplicações
+- Meta offer 2new: 8 de 19 anúncios com 30+ dias · 2 página(s) · 93 duplicações
+- Create Threads Where Screws Fail: 5 de 9 anúncios com 30+ dias · 1 página(s) · 20 duplicações
+- Motorcycle special offer save 50 free shipping: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 - Twist drill bit set power tool accessories: 3 de 4 anúncios com 30+ dias · 2 página(s) · 10 duplicações
-- Multitool lis 1: 3 de 3 anúncios com 30+ dias · 1 página(s) · 123 duplicações
 
 ## 🔎 Woodworking tools free shipping (palavra-chave: woodworking tools free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~466 ativos)
-- **Produtos anunciados:** 36 (-25)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~433 ativos)
+- **Produtos anunciados:** 34 (-30)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Free Shipping to Power Your Projects: 6 de 12 anúncios com 30+ dias · 1 página(s) · 32 duplicações
-- Cobalt drill bit set: 4 de 79 anúncios com 30+ dias · 38 página(s) · 363 duplicações
+- Cobalt drill bit set: 5 de 82 anúncios com 30+ dias · 37 página(s) · 289 duplicações
 - 3 jaw conversion chuck: 3 de 5 anúncios com 30+ dias · 1 página(s) · 17 duplicações
 
 ## 🎯 Lojas candidatas ao monitor
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **alphagear.us** (~1.143 ativos na Biblioteca) — anúncios 60 → 67 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 71× · aparece em 2 palavras-chave · 67 anúncios na amostra · anúncio mais antigo: 85 dias
-2. **spotminders.com** (~5.748 ativos na Biblioteca) — 1 produto escalando · anúncios 36 → 45 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 63× · aparece em 4 palavras-chave · 45 anúncios na amostra · anúncio mais antigo: 136 dias
-3. **coolinastore.com** (~2.568 ativos na Biblioteca) — anúncios 27 → 36 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 353× · 36 anúncios na amostra · anúncio mais antigo: 149 dias
-4. **toolsons.com** (~548 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 1101× · aparece em 2 palavras-chave · 51 anúncios na amostra · anúncio mais antigo: 201 dias
-5. **blessede.com** (~644 ativos na Biblioteca) — 1 produto escalando · anúncios 3 → 12 em 3 coletas · 🔁 criativos duplicados 26× · 12 anúncios na amostra · anúncio mais antigo: 9 dias
-6. **tryterrashell.com** (~7.972 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 16 dias
-7. **hatoriknives.com** (~1.402 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 104 dias
-8. **glownixel.com** (~14.037 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 30 dias
-9. **novthra.com** (~8.443 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 14 dias
-10. **us.solderstick.com** (~505 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 121 dias
+1. **alphagear.us** (~1.143 ativos na Biblioteca) — anúncios 59 → 66 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 70× · aparece em 2 palavras-chave · 66 anúncios na amostra · anúncio mais antigo: 86 dias
+2. **spotminders.com** (~5.748 ativos na Biblioteca) — anúncios 39 → 41 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 59× · aparece em 4 palavras-chave · 41 anúncios na amostra · anúncio mais antigo: 137 dias
+3. **coolinastore.com** (~2.568 ativos na Biblioteca) — anúncios 29 → 40 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 395× · 40 anúncios na amostra · anúncio mais antigo: 150 dias
+4. **toolsons.com** (~548 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 707× · aparece em 2 palavras-chave · 39 anúncios na amostra · anúncio mais antigo: 202 dias
+5. **ncrovoduo.com** (~291 ativos na Biblioteca) — 1 produto escalando · anúncios 3 → 5 em 3 coletas · 📄 anuncia por 4 páginas · aparece em 4 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 27 dias
+6. **kaelvie.com** — 1 produto escalando · anúncios 4 → 6 em 3 coletas · 📄 anuncia por 3 páginas · 6 anúncios na amostra · anúncio mais antigo: 20 dias
+7. **trygoodgrove.com** — 1 produto escalando · anúncios 1 → 3 em 3 coletas · ⏳ 1 produto consolidado · 3 anúncios na amostra · anúncio mais antigo: 87 dias
+8. **tryterrashell.com** (~7.972 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 17 dias
+9. **hatoriknives.com** (~1.402 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 105 dias
+10. **glownixel.com** (~14.037 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 3 em 3 coletas · 3 anúncios na amostra · anúncio mais antigo: 31 dias
 
 # 🇺🇸 EUA
 
 ## 🔎 Buy 2 get 1 free (palavra-chave: Buy 2 get 1 free)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 74 (-1)
+- **Produtos anunciados:** 74 (-4)
 
 **🚀 Possível início de escala:**
 
@@ -268,16 +247,16 @@ Coleta: **2026-12-18** · comparada com 2026-12-17
 
 - Limited-time deals: 17 de 17 anúncios com 30+ dias · 2 página(s) · 17 duplicações
 - All: 7 de 7 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+- Special skincare trio: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - Chen 10 reasons people over 50 feet b1g2: 6 de 6 anúncios com 30+ dias · 1 página(s) · 24 duplicações
-- Special skincare trio: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - All: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## 🔎 Flash sale (palavra-chave: Flash sale)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 109 (-1)
+- **Produtos anunciados:** 105 (-3)
 
 **🚀 Possível início de escala:**
 
@@ -287,86 +266,97 @@ Coleta: **2026-12-18** · comparada com 2026-12-17
 
 - Give the Ultimate Gift Their Life, Their Story, Your Book: 12 de 12 anúncios com 30+ dias · 1 página(s) · 18 duplicações
 - Gofree the roomiest crossbody: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
-- Clean Energy, All-Day: 5 de 5 anúncios com 30+ dias · 1 página(s) · 105 duplicações
+- Clean Energy, All-Day: 5 de 5 anúncios com 30+ dias · 1 página(s) · 97 duplicações
 - Non-Toxic Titanium Pan: 4 de 4 anúncios com 30+ dias · 1 página(s) · 10 duplicações
 - Flash Sale! Don’t Miss Out!: 4 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
 
 ## 🔎 Free shipping (palavra-chave: Free shipping)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 105 (+0)
+- **Produtos anunciados:** 105 (-4)
+
+**🚀 Possível início de escala:**
+
+- Sea moss gel trueseamoss: 1 → 5 anúncios
+- Best sellers: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Buy tires now, pay over time: 10 de 10 anúncios com 30+ dias · 1 página(s) · 14 duplicações
-- Movie jerseys Men Bad Boy Smalls 10 Baseball Jersey Black Whtie…: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
-- Sea moss gel trueseamoss: 4 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
+- Limited-time deals: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- Sea moss gel trueseamoss: 5 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
 - Wmt004 1: 3 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Limited-time deals: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
+- 50% off Your First Month: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 
 ## 🔎 Huge sale (palavra-chave: Huge sale)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 149 (a Biblioteca indica ~48543 ativos)
+- **Anúncios na amostra:** 149 (a Biblioteca indica ~49352 ativos)
 - **Produtos anunciados:** 102 (-2)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Details: 14 de 15 anúncios com 30+ dias · 1 página(s) · 17 duplicações
-- Original blender cup body without lid for VITAMIX VM0149 VM0122…: 10 de 11 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+- Thrust Ball Bearing 51107 51108 51109 51110 51111 51112 51113…: 10 de 11 anúncios com 30+ dias · 1 página(s) · 11 duplicações
 - Shield labs for acne: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - NEW Mattress Clearance Sale: 5 de 5 anúncios com 30+ dias · 5 página(s) · 5 duplicações
 - Washing Tips Everyone Should Know: 3 de 3 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 
 ## Rushbat
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1856 ativos)
-- **Produtos anunciados:** 43 (-3)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1268 ativos)
+- **Produtos anunciados:** 38 (-5)
 
 **🚀 Possível início de escala:**
 
-- 5 layer vegetable shears: 5 → 9 anúncios
-- Illuminated cross shadow projection lamp: 0 → 4 anúncios
-- Wireless induction audio speaker stand: 6 → 9 anúncios
-- No drill curtain rod brackets: 1 → 3 anúncios
+- Multifunctional car wash tool: 9 → 16 anúncios
+- Women s knitted 3 in 1 cold proof hat: 1 → 8 anúncios
+- Curly messy bun hairpiece with elastic hair tie: 3 → 8 anúncios
+- Wooden mixer slider with storage: 1 → 4 anúncios
+- 2 in 1 light up ball flying disc: 3 → 5 anúncios
+- Multifunctional aluminum faucet rack: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Weather stripping door seal strip: 11 de 12 anúncios com 30+ dias · 2 página(s) · 13 duplicações
-- Multifunctional car wash tool: 8 de 13 anúncios com 30+ dias · 1 página(s) · 55 duplicações
-- Wireless induction audio speaker stand: 7 de 9 anúncios com 30+ dias · 2 página(s) · 13 duplicações
-- Women s knitted 3 in 1 cold proof hat: 4 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
+- Weather stripping door seal strip: 13 de 14 anúncios com 30+ dias · 2 página(s) · 14 duplicações
+- Multifunctional car wash tool: 8 de 16 anúncios com 30+ dias · 1 página(s) · 53 duplicações
+- Women s knitted 3 in 1 cold proof hat: 7 de 8 anúncios com 30+ dias · 2 página(s) · 10 duplicações
 - Scaled brim sun visor: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
+- Multifunctional aluminum faucet rack: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 
 ## 🔎 Sale ends today (palavra-chave: Sale ends today)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 111 (+2)
+- **Produtos anunciados:** 112 (+1)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Magnetic metal case: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 - SALE ENDS TODAY!: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
-- Blanket: 3 de 3 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+- Blanket: 3 de 3 anúncios com 30+ dias · 1 página(s) · 8 duplicações
 
 ## 🔎 Spring Sale (palavra-chave: Spring Sale)
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~23646 ativos)
-- **Produtos anunciados:** 87 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~24295 ativos)
+- **Produtos anunciados:** 91 (+3)
+
+**🚀 Possível início de escala:**
+
+- Sea moss gel trueseamoss: 6 → 11 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
+- Sea moss gel trueseamoss: 10 de 11 anúncios com 30+ dias · 1 página(s) · 14 duplicações
 - Shield labs for acne: 8 de 8 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Sea moss gel trueseamoss: 7 de 9 anúncios com 30+ dias · 1 página(s) · 12 duplicações
 - Spring Sale Up to 50% Off: 4 de 4 anúncios com 30+ dias · 1 página(s) · 16 duplicações
 - Best pillow side sleepers neck pain v1a: 3 de 3 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - Nielson Sofa: 3 de 3 anúncios com 30+ dias · 3 página(s) · 3 duplicações
@@ -375,125 +365,131 @@ Coleta: **2026-12-18** · comparada com 2026-12-17
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **trueseamoss.com** (~884 ativos na Biblioteca) — anúncios 7 → 13 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 16× · aparece em 3 palavras-chave · 13 anúncios na amostra · anúncio mais antigo: 225 dias
-2. **spotminders.com** (~5.748 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 5 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 135 dias
-3. **emmafy.com** (~18.050 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 16× · aparece em 4 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 494 dias
-4. **resilia.shop** (~3.571 ativos na Biblioteca) — 📄 anuncia por 7 páginas · 🔁 criativos duplicados 19× · aparece em 3 palavras-chave · 12 anúncios na amostra · anúncio mais antigo: 56 dias
-5. **halara.com** (~5.991 ativos na Biblioteca) — anúncios 6 → 8 em 3 coletas · ⏳ 2 produtos consolidados · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 430 dias
-6. **frostbuddy.com** (~4.691 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 169 dias
-7. **mellowsleep.com** (~50.001 ativos na Biblioteca) — 📄 anuncia por 4 páginas · 🔁 criativos duplicados 17× · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 326 dias
-8. **onuia.com** (~713 ativos na Biblioteca) — 🔁 criativos duplicados 14× · aparece em 3 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 52 dias
-9. **tryravine.com** (~9.217 ativos na Biblioteca) — anúncios 2 → 3 em 3 coletas · 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 90 dias
-10. **theloadedteashop.com** (~4.433 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 5 em 1 coleta · ⏳ 1 produto consolidado · 🔁 criativos duplicados 105× · 5 anúncios na amostra · anúncio mais antigo: 90 dias
+1. **trueseamoss.com** (~884 ativos na Biblioteca) — 1 produto escalando · anúncios 7 → 16 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 19× · aparece em 3 palavras-chave · 16 anúncios na amostra · anúncio mais antigo: 226 dias
+2. **spotminders.com** (~5.748 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 5 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 136 dias
+3. **emmafy.com** (~18.050 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 18× · aparece em 4 palavras-chave · 16 anúncios na amostra · anúncio mais antigo: 495 dias
+4. **halara.com** (~5.991 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 7 em 3 coletas · ⏳ 2 produtos consolidados · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 387 dias
+5. **resilia.shop** (~3.571 ativos na Biblioteca) — 📄 anuncia por 7 páginas · 🔁 criativos duplicados 16× · aparece em 3 palavras-chave · 12 anúncios na amostra · anúncio mais antigo: 57 dias
+6. **mellowsleep.com** (~50.001 ativos na Biblioteca) — 📄 anuncia por 4 páginas · 🔁 criativos duplicados 17× · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 327 dias
+7. **frostbuddy.com** (~4.691 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 170 dias
+8. **onuia.com** (~713 ativos na Biblioteca) — 🔁 criativos duplicados 13× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 53 dias
+9. **theloadedteashop.com** (~4.433 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 5 em 2 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 97× · 5 anúncios na amostra · anúncio mais antigo: 91 dias
+10. **tryravine.com** (~9.217 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 91 dias
 
 # 🇪🇺 Europa
 
 ## Fotostudi
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 146 (a Biblioteca indica ~4213 ativos)
-- **Produtos anunciados:** 82 (-5)
+- **Anúncios na amostra:** 146 (a Biblioteca indica ~4710 ativos)
+- **Produtos anunciados:** 90 (+8)
 
 **🚀 Possível início de escala:**
 
+- Magnetischer verdunkelungs t rvorhang zum falten: 2 → 6 anúncios
+- Magic pen 3D: 6 → 9 anúncios
+- Dancing lady dekoration: 3 → 5 anúncios
 - Minimalist pop up wallet for men rfid blocking aluminum card holder with cash slot id window leather front pocket: 1 → 3 anúncios
-- Rocking dice game: 1 → 3 anúncios
-- World map usa map puzzle set: 1 → 3 anúncios
 - Christmas hanging hand towel button on loop keeps it within reach: 1 → 3 anúncios
 
 ## Freudewing
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~2419 ativos)
-- **Produtos anunciados:** 80 (-2)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1634 ativos)
+- **Produtos anunciados:** 84 (+4)
 
 **🚀 Possível início de escala:**
 
-- Ultra st rke magnetisches kupfer armband: 3 → 7 anúncios
+- Nachricht HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 3 → 8 anúncios
+- Nachrichten hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 2 → 5 anúncios
 - Nachrichen karbonstahl nietmuttern werkzeug set: 0 → 3 anúncios
-- Intelligentes 12v 6a batterieladeger t f r auto motorrad: 3 → 5 anúncios
-- Laser spielzeug f r haustiere in katzenpfoten optik: 1 → 3 anúncios
+- Nachrichten 65 w gan 3 in 1 einziehbares schnellladeger: 3 → 5 anúncios
+- Nachrichten zahnpasta mit lang anhaltender frische: 3 → 5 anúncios
+- Nachrichten scharnier reparaturschraube spreizd bel: 2 → 4 anúncios
 - Sp 6 zahnpasta whitening: 1 → 3 anúncios
+- Anti vibrations unterst tzung: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Ultra st rke magnetisches kupfer armband: 7 de 7 anúncios com 30+ dias · 2 página(s) · 7 duplicações
-- Nachricht HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
-- Transparente wasserdichte pe regenabdeckung f r den au enbereich: 6 de 6 anúncios com 30+ dias · 2 página(s) · 6 duplicações
-- Kabelloser induktions audio lautsprecherst nder: 5 de 14 anúncios com 30+ dias · 4 página(s) · 14 duplicações
-- Intelligentes 12v 6a batterieladeger t f r auto motorrad: 5 de 5 anúncios com 30+ dias · 3 página(s) · 5 duplicações
+- Nachricht HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- Kabelloser induktions audio lautsprecherst nder: 5 de 14 anúncios com 30+ dias · 5 página(s) · 14 duplicações
+- Nachrichten 65 w gan 3 in 1 einziehbares schnellladeger: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
+- Nachrichten zahnpasta mit lang anhaltender frische: 5 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
+- Nachrichten hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 4 de 5 anúncios com 30+ dias · 4 página(s) · 5 duplicações
 
 ## Novastorex
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~4996 ativos)
-- **Produtos anunciados:** 63 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~3434 ativos)
+- **Produtos anunciados:** 65 (+2)
 
 **🚀 Possível início de escala:**
 
-- News 2 in 1 kabelloser gl tt und lockenkamm: 7 → 34 anúncios
-- Mini kabelloser beheizter pony stylingkamm: 0 → 3 anúncios
-- Vintage crazy horse leather wallet slim magnetic card cash holder for men: 0 → 3 anúncios
-- 2 pack multi functional vegetable peeler for kitchen: 1 → 3 anúncios
+- News bio enzym abfluss pods f r saubere rohre: 2 → 12 anúncios
+- Vintage crazy horse leather wallet slim magnetic card cash holder for men: 2 → 9 anúncios
+- News hornhautentferner f r die f e: 1 → 7 anúncios
+- Doppelseitiger manueller hornhautentferner und feile f r die f e: 1 → 6 anúncios
+- Mini kabelloser beheizbarer pony stylingkamm: 0 → 3 anúncios
+- Mittelfinger projektions schl sselanh nger freches scherzgeschenk f r erwachsene: 0 → 3 anúncios
+- Klebende ohrst bchen d 1: 3 → 5 anúncios
+- Doppelpoliger stecker f r LED lichtleisten 2 polig: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Bio enzyme drain care pods: 7 de 16 anúncios com 30+ dias · 3 página(s) · 115 duplicações
-- News bio enzym abfluss pods f r saubere rohre: 5 de 10 anúncios com 30+ dias · 1 página(s) · 70 duplicações
-- News hornhautentferner f r die f e: 3 de 4 anúncios com 30+ dias · 2 página(s) · 19 duplicações
-- Autokratzer reparaturpaste: 3 de 4 anúncios com 30+ dias · 1 página(s) · 19 duplicações
+- News bio enzym abfluss pods f r saubere rohre: 6 de 12 anúncios com 30+ dias · 1 página(s) · 84 duplicações
+- News hornhautentferner f r die f e: 6 de 7 anúncios com 30+ dias · 2 página(s) · 23 duplicações
+- Bio enzyme drain care pods: 4 de 8 anúncios com 30+ dias · 1 página(s) · 72 duplicações
+- Doppelseitiger manueller hornhautentferner und feile f r die f e: 4 de 6 anúncios com 30+ dias · 2 página(s) · 48 duplicações
 
 ## Schickort
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 145 (a Biblioteca indica ~2876 ativos)
-- **Produtos anunciados:** 50 (-6)
+- **Anúncios na amostra:** 147 (a Biblioteca indica ~3441 ativos)
+- **Produtos anunciados:** 58 (+8)
 
 **🚀 Possível início de escala:**
 
-- Bodenreparatur poliermittel: 3 → 10 anúncios
-- 6 teiliges universal rei verschluss reparaturset: 3 → 9 anúncios
-- Reparaturpaste f r autokratzer: 4 → 8 anúncios
-- Neuigkeiten kordel und seilspann und ziehwerkzeug: 2 → 6 anúncios
-- Anti vibrations unterst tzung: 2 → 6 anúncios
-- Nachrichten 5 lagige gem seschere: 0 → 4 anúncios
-- 9 LED arbeitsleuchte mit flexiblem schwanenhals und magnetsockel: 0 → 4 anúncios
-- Professionelles haustier pflegewerkzeug: 0 → 4 anúncios
-- Wollhalter aus holz: 2 → 5 anúncios
-- Nachrichten rfid kartenhalter aus edelstahl: 1 → 4 anúncios
-- Hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 0 → 3 anúncios
+- Verstellbarer haltungskorrektor: 0 → 7 anúncios
+- Lampe zur projektion eines kreuzschattens: 0 → 6 anúncios
+- Selbstklebende spiegel wandfliesen: 0 → 6 anúncios
+- Zahnpasta mit lang anhaltender frische: 1 → 4 anúncios
+- Professionelles haustier pflegewerkzeug: 1 → 4 anúncios
+- Universeller auszieher f r abgebrochene rohre: 0 → 3 anúncios
+- 3-in-1 Lidschattenstift Dein perfekter Make-up Helfer!: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Bodenreparatur poliermittel: 10 de 10 anúncios com 30+ dias · 1 página(s) · 10 duplicações
-- 6 teiliges universal rei verschluss reparaturset: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Reparaturpaste f r autokratzer: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
-- Anti vibrations unterst tzung: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
+- Mini klappbildschirm retro kamera: 8 de 8 anúncios com 30+ dias · 1 página(s) · 9 duplicações
+- Verstellbarer haltungskorrektor: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- Reparaturpaste f r autokratzer: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- Selbstklebende spiegel wandfliesen: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 
 ## Snugdayvibe
 
-Coleta: **2026-12-18** · comparada com 2026-12-17
+Coleta: **2026-12-19** · comparada com 2026-12-18
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~16833 ativos)
-- **Produtos anunciados:** 60 (+3)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~16354 ativos)
+- **Produtos anunciados:** 57 (-3)
 
 **🚀 Possível início de escala:**
 
-- Nylo pocket curl cordless USB c mini curling brush with 3 heat settings: 0 → 5 anúncios
-- Zipper slider: 3 → 7 anúncios
-- 3006 leather bag: 5 → 8 anúncios
-- Daumenschiene-Tape: 2 → 5 anúncios
-- Self moving interactive dog ball: 1 → 4 anúncios
-- Bodenablauffilter aus edelstahl: 1 → 3 anúncios
-- 2 pack multi functional vegetable peeler for kitchen: 1 → 3 anúncios
-- Whimsical dancing lady: 1 → 3 anúncios
+- 2026 upgrade self adhesive leather repair patch: 5 → 9 anúncios
+- Zipper slider: 5 → 9 anúncios
+- 2 pack multi functional vegetable peeler for kitchen: 1 → 4 anúncios
+- 3002 interaktiver verformbarer hundeball: 0 → 3 anúncios
+- Christmas exploding confetti surprise card: 0 → 3 anúncios
+- Silikon abdichtungswerkzeuge: 3 → 5 anúncios
+- Bodenablauffilter aus edelstahl: 2 → 4 anúncios
+- 24 colors dual ended nail art pens set: 1 → 3 anúncios
+- Double hoop sparkling zirconia ball earrings: 1 → 3 anúncios
+- Horseshoe nose hoop internally threaded gems nose ring: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Glasfilm reinigungsbrste: 6 de 14 anúncios com 30+ dias · 3 página(s) · 360 duplicações
-- 24 colors dual ended nail art pens set: 3 de 3 anúncios com 30+ dias · 1 página(s) · 84 duplicações
+- Glasfilm reinigungsbrste: 6 de 15 anúncios com 30+ dias · 3 página(s) · 352 duplicações
+- 24 colors dual ended nail art pens set: 3 de 3 anúncios com 30+ dias · 1 página(s) · 63 duplicações
