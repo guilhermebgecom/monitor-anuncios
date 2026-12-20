@@ -283,7 +283,7 @@ Coleta: **2026-12-20** · comparada com 2026-12-19
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Details: 14 de 15 anúncios com 30+ dias · 1 página(s) · 17 duplicações
-- Thrust Ball Bearing 51107 51108 51109 51110 51111 51112 51113…: 10 de 11 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+- High Power LED 5w10W 5050 XLM T6 XMLL2 5050-L2 Chip diodes 3V 3.7V…: 10 de 11 anúncios com 30+ dias · 1 página(s) · 11 duplicações
 - Shield labs for acne: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - NEW Mattress Clearance Sale: 5 de 5 anúncios com 30+ dias · 5 página(s) · 5 duplicações
 - Washing Tips Everyone Should Know: 3 de 3 anúncios com 30+ dias · 1 página(s) · 4 duplicações
