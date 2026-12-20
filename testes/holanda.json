@@ -1,0 +1,37 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Vestuário",
+     "termos": {
+      "NL": "Kleding korting"
+     }
+    },
+    {
+     "nome": "Vestuário",
+     "termos": {
+      "NL": "Jas korting"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "NL": "Hulpmiddel korting"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "NL": "Gereedschap korting"
+     }
+    }
+   ]
+  }
+ }
+}
