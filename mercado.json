@@ -43,10 +43,28 @@
     },
     "europa": {
       "usar_base": true,
+      "paises_sem_base": ["DE"],
       "nichos": [
-        {"nome": "Aquecidos", "termos": {"DE": "beheizt", "FR": "chauffant", "IT": "riscaldato", "ES": "calefactable", "NL": "verwarmd"}},
-        {"nome": "Economia de energia", "termos": {"DE": "Strom sparen", "FR": "économiser électricité", "IT": "risparmio energetico", "ES": "ahorrar luz", "NL": "energie besparen"}},
-        {"nome": "Umidade / mofo", "termos": {"DE": "Luftentfeuchter", "FR": "déshumidificateur", "IT": "deumidificatore", "ES": "deshumidificador", "NL": "luchtontvochtiger"}}
+        {"nome": "Aquecidos", "termos": {"DE": "Beheizt einfach", "FR": "chauffant", "IT": "riscaldato", "ES": "calefactable", "NL": "verwarmd"}},
+        {"nome": "Economia de energia", "termos": {"FR": "économiser électricité", "IT": "risparmio energetico", "ES": "ahorrar luz", "NL": "energie besparen"}},
+        {"nome": "Umidade / mofo", "termos": {"FR": "déshumidificateur", "IT": "deumidificatore", "ES": "deshumidificador", "NL": "luchtontvochtiger"}},
+        {"nome": "Jardim", "termos": {"DE": "Garten Geld-zurück-Garantie"}},
+        {"nome": "Limpeza da casa", "termos": {"DE": "Reinigung einfach"}},
+        {"nome": "Casa e decoração", "termos": {"DE": "Wohndeko"}},
+        {"nome": "Alívio de dor", "termos": {"DE": "Schmerzlinderung perfekt"}},
+        {"nome": "Beleza / pele", "termos": {"DE": "Skincare einfach"}},
+        {"nome": "Cozinha", "termos": {"DE": "Küche jeder"}},
+        {"nome": "Sono", "termos": {"DE": "Schlafen nie wieder"}},
+        {"nome": "Pets", "termos": {"DE": "Haustier einfach"}},
+        {"nome": "Cabelo", "termos": {"DE": "Haar mühelos"}},
+        {"nome": "Vestuário", "termos": {"DE": "Kleidung einfach"}},
+        {"nome": "Ferramentas", "termos": {"DE": "Werkzeug heute"}},
+        {"nome": "Automotivo", "termos": {"DE": "Autozubehör perfekt"}},
+        {"nome": "Oferta: 0% rabatt einfach", "termos": {"DE": "0% rabatt einfach"}},
+        {"nome": "Oferta: Kostenloser Versand", "termos": {"DE": "Kostenloser Versand"}},
+        {"nome": "Oferta: Geld-zurück-Garantie einfach", "termos": {"DE": "Geld-zurück-Garantie einfach"}},
+        {"nome": "Oferta: 2-für-1 einfach", "termos": {"DE": "2-für-1 einfach"}},
+        {"nome": "Oferta: ⭐️⭐️⭐️⭐️⭐️ 4,8/5", "termos": {"DE": "⭐️⭐️⭐️⭐️⭐️ 4,8/5"}}
       ]
     },
     "brasil": {

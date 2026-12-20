@@ -866,8 +866,13 @@ def market_searches(cfg, segs):
             continue
         niches = [(n, True) for n in (base if sc.get("usar_base", True) else [])] + \
                  [(n, False) for n in sc.get("nichos") or []]
+        no_base = set(sc.get("paises_sem_base") or [])   # países com lista própria: a base não vale para eles
         for i, (n, is_base) in enumerate(niches):
             for cc in sg["paises"] or []:
+                if is_base and cc in no_base:
+                    continue
+                if not is_base and cc not in (n.get("termos") or {}):
+                    continue      # nicho próprio sem termo para este país: não é busca dele
                 term = (n.get("termos") or {}).get(cc)
                 if not term:
                     missing.append(f"{sg['id']}/{n['nome']}/{cc}")

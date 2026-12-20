@@ -51,7 +51,9 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 
 **Configuração:** `mercado.json`
 - `base`: nichos comuns, com o termo de cada país (`US`, `BR`, `DE`, `FR`, `IT`, `ES`, `NL`). Valem para os segmentos com `"usar_base": true` (EUA, Europa e Brasil).
-- `segmentos.<id>.nichos`: nichos próprios do segmento (a Fixora usa só os próprios: ferramentas e automotivo).
+- `segmentos.<id>.nichos`: nichos próprios do segmento. Um nicho próprio só é buscado nos países que têm termo nele.
+- `segmentos.<id>.paises_sem_base`: países com lista própria, onde a `base` não vale (a Alemanha usa só os nichos próprios com termo `DE`).
+- **Teste de termos:** o workflow "Teste de termos" roda as buscas de um arquivo da pasta `testes/` com a chave do monitor, num banco separado (não mexe em `dados/`, no painel nem na varredura). O resumo por busca (total, % dropshipping, lojas dropshipping e lojas novas) sai no log e no resumo da execução.
 - Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
 
 **Quando roda:** **toda segunda-feira**, logo depois da coleta diária das 07:23 (todos os nichos de todos os segmentos na mesma janela). O dia fica em `"dia_semana"` no `mercado.json`.
