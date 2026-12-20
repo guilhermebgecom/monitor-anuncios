@@ -1,0 +1,25 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Presentes",
+     "termos": {
+      "FR": "Cadeau livraison offerte"
+     }
+    },
+    {
+     "nome": "Economia",
+     "termos": {
+      "FR": "Économiser -50%"
+     }
+    }
+   ]
+  }
+ }
+}
