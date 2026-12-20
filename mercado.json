@@ -88,14 +88,6 @@
         {"nome": "Oferta: Tevreden klanten", "termos": {"NL": "Tevreden klanten"}},
         {"nome": "Oferta: Geld terug", "termos": {"NL": "Geld terug"}}
       ]
-    },
-    "brasil": {
-      "usar_base": true,
-      "nichos": [
-        {"nome": "Calor", "termos": {"BR": "ventilador portátil"}},
-        {"nome": "Praia / piscina", "termos": {"BR": "praia"}},
-        {"nome": "Volta às aulas", "termos": {"BR": "material escolar"}}
-      ]
     }
   }
 }
