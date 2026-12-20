@@ -1,0 +1,61 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Jardim",
+     "termos": {
+      "IT": "giardino spedizione"
+     }
+    },
+    {
+     "nome": "Jardim",
+     "termos": {
+      "IT": "giardino di sconto"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "IT": "sonno di sconto"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "IT": "dormire spedizione"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "IT": "attrezzo spedizione"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "IT": "attrezzi spedizione"
+     }
+    },
+    {
+     "nome": "Fitness / performance",
+     "termos": {
+      "IT": "allenamento di sconto"
+     }
+    },
+    {
+     "nome": "Fitness / performance",
+     "termos": {
+      "IT": "allenamento spedizione"
+     }
+    }
+   ]
+  }
+ }
+}
