@@ -1,0 +1,43 @@
+name: Teste de termos
+
+# Roda buscas de teste (arquivo em testes/) com a chave do monitor, num banco separado.
+# Não altera dados/, o painel nem a varredura semanal. Resultado: resumo da execução e artefato.
+on:
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: "Arquivo do teste (ex.: testes/alemanha.json)"
+        required: true
+      segmento:
+        description: "Segmento do arquivo (ex.: europa)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+      ARQ: ${{ inputs.arquivo }}
+      SEG: ${{ inputs.segmento }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscas de teste (banco separado)
+        run: |
+          T="$RUNNER_TEMP/teste"; mkdir -p "$T"; cp dados/monitor.db "$T/"
+          ADS_MONITOR_DIR="$T" python scripts/monitor.py mercado --file "$ARQ" --now "$SEG" --source scrapecreators --sort impressions --no-covers
+      - name: Resumo
+        run: python scripts/teste_termos.py "$RUNNER_TEMP/teste" dados
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teste-termos
+          path: |
+            ${{ runner.temp }}/teste/mercado.db
+            ${{ runner.temp }}/teste/resultado.json
+          retention-days: 30

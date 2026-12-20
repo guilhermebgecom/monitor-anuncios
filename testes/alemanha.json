@@ -1,0 +1,175 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Jardim",
+     "termos": {
+      "DE": "Garten einfach"
+     }
+    },
+    {
+     "nome": "Jardim",
+     "termos": {
+      "DE": "Garten rabatt"
+     }
+    },
+    {
+     "nome": "Jardim",
+     "termos": {
+      "DE": "Garten Geld-zurück-Garantie"
+     }
+    },
+    {
+     "nome": "Limpeza da casa",
+     "termos": {
+      "DE": "haus einfach"
+     }
+    },
+    {
+     "nome": "Limpeza da casa",
+     "termos": {
+      "DE": "haus mühelos"
+     }
+    },
+    {
+     "nome": "Limpeza da casa",
+     "termos": {
+      "DE": "reinigung einfach"
+     }
+    },
+    {
+     "nome": "Limpeza da casa",
+     "termos": {
+      "DE": "reinigung nie wieder"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "DE": "Hautpflege einfach"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "DE": "skincare einfach"
+     }
+    },
+    {
+     "nome": "Cozinha",
+     "termos": {
+      "DE": "Küche einfach"
+     }
+    },
+    {
+     "nome": "Cozinha",
+     "termos": {
+      "DE": "Küche heute"
+     }
+    },
+    {
+     "nome": "Cozinha",
+     "termos": {
+      "DE": "Küche jeder"
+     }
+    },
+    {
+     "nome": "Cozinha",
+     "termos": {
+      "DE": "Küche ganz ohne"
+     }
+    },
+    {
+     "nome": "Cozinha",
+     "termos": {
+      "DE": "Küche Geld-zurück-Garantie"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "DE": "schlafen heute"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "DE": "schlafen nie wieder"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "DE": "schlafen ganz ohne"
+     }
+    },
+    {
+     "nome": "Cabelo",
+     "termos": {
+      "DE": "Haar mühelos"
+     }
+    },
+    {
+     "nome": "Cabelo",
+     "termos": {
+      "DE": "Haar nie wieder"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "DE": "Werkzeug heute"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "DE": "Werkzeug einfach"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "DE": "Werkzeug mühelos"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "DE": "Autozubehör einfach"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "DE": "Autozubehör perfekt"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "DE": "Autozubehör Jetzt bestellen"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "DE": "Auto perfekt"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "DE": "Auto einfach"
+     }
+    }
+   ]
+  }
+ }
+}
