@@ -1,0 +1,163 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Casa e decoração",
+     "termos": {
+      "FR": "Maison livraison gratuite"
+     }
+    },
+    {
+     "nome": "Casa e decoração",
+     "termos": {
+      "FR": "Maison livraison offerte"
+     }
+    },
+    {
+     "nome": "Aquecidos",
+     "termos": {
+      "FR": "Chauffant livraison gratuite"
+     }
+    },
+    {
+     "nome": "Aquecidos",
+     "termos": {
+      "FR": "Chauffé livraison gratuite"
+     }
+    },
+    {
+     "nome": "Alívio de dor",
+     "termos": {
+      "FR": "Douleur livraison offerte"
+     }
+    },
+    {
+     "nome": "Alívio de dor",
+     "termos": {
+      "FR": "Douleur -50%"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "FR": "Peau livraison offerte"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "FR": "Peau -50%"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "FR": "Meilleur sommeil"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "FR": "Dormir livraison offerte"
+     }
+    },
+    {
+     "nome": "Sono",
+     "termos": {
+      "FR": "Dormir -50%"
+     }
+    },
+    {
+     "nome": "Calçados",
+     "termos": {
+      "FR": "Chaussures livraison gratuite"
+     }
+    },
+    {
+     "nome": "Calçados",
+     "termos": {
+      "FR": "Chaussures livraison offerte"
+     }
+    },
+    {
+     "nome": "Presentes",
+     "termos": {
+      "FR": "Cadeau livraison offerte"
+     }
+    },
+    {
+     "nome": "Presentes",
+     "termos": {
+      "FR": "Cadeau livraison gratuite"
+     }
+    },
+    {
+     "nome": "Cabelo",
+     "termos": {
+      "FR": "Cheveux livraison offerte"
+     }
+    },
+    {
+     "nome": "Cabelo",
+     "termos": {
+      "FR": "Cheveux livraison gratuite"
+     }
+    },
+    {
+     "nome": "Vestuário",
+     "termos": {
+      "FR": "Vêtements livraison offerte"
+     }
+    },
+    {
+     "nome": "Vestuário",
+     "termos": {
+      "FR": "Vêtements -50%"
+     }
+    },
+    {
+     "nome": "Acessórios femininos",
+     "termos": {
+      "FR": "Collier livraison offerte"
+     }
+    },
+    {
+     "nome": "Acessórios femininos",
+     "termos": {
+      "FR": "Collier -50%"
+     }
+    },
+    {
+     "nome": "Economia",
+     "termos": {
+      "FR": "Économiser -50%"
+     }
+    },
+    {
+     "nome": "Economia",
+     "termos": {
+      "FR": "Économiser livraison gratuite"
+     }
+    },
+    {
+     "nome": "Oferta",
+     "termos": {
+      "FR": "Livraison offerte"
+     }
+    },
+    {
+     "nome": "Oferta",
+     "termos": {
+      "FR": "Livraison gratuite"
+     }
+    }
+   ]
+  }
+ }
+}
