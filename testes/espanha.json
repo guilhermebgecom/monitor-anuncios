@@ -1,0 +1,97 @@
+{
+ "amostra_primeira_vez": 50,
+ "amostra": 50,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Jardim",
+     "termos": {
+      "ES": "Jardín envío gratis"
+     }
+    },
+    {
+     "nome": "Jardim",
+     "termos": {
+      "ES": "Jardín contra reembolso"
+     }
+    },
+    {
+     "nome": "Aquecidos",
+     "termos": {
+      "ES": "Frío envío gratis"
+     }
+    },
+    {
+     "nome": "Aquecidos",
+     "termos": {
+      "ES": "Frío contra reembolso"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Piel envío gratis"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Facial envío gratis"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Facial tiempo limitado"
+     }
+    },
+    {
+     "nome": "Pets",
+     "termos": {
+      "ES": "Perro envío gratis"
+     }
+    },
+    {
+     "nome": "Pets",
+     "termos": {
+      "ES": "Mascota envío gratis"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "ES": "Herramientas envío gratis"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "ES": "Herramientas contra reembolso"
+     }
+    },
+    {
+     "nome": "Ferramentas",
+     "termos": {
+      "ES": "Herramientas tiempo limitado"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "ES": "Auto 50% off"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "ES": "Auto envío gratis"
+     }
+    }
+   ]
+  }
+ }
+}
