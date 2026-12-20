@@ -34,11 +34,11 @@
         {"nome": "Oferta: worldwide shipping", "termos": {"US": "worldwide shipping"}},
         {"nome": "Oferta: limited offer", "termos": {"US": "limited Offer"}},
         {"nome": "Oferta: ends tonight", "termos": {"US": "ends tonight"}},
-        {"nome": "Limpeza / sujeira", "termos": {"US": "dirt free shipping"}},
-        {"nome": "Casa", "termos": {"US": "home free shipping"}},
-        {"nome": "Jaquetas", "termos": {"US": "jacket free shipping"}},
-        {"nome": "Colares", "termos": {"US": "necklace free shipping"}},
-        {"nome": "Oferta: save", "termos": {"US": "save free shipping"}}
+        {"nome": "Limpeza da casa", "termos": {"US": "dirt free shipping"}},
+        {"nome": "Casa e decoração", "termos": {"US": "home free shipping"}},
+        {"nome": "Vestuário", "termos": {"US": "jacket free shipping"}},
+        {"nome": "Acessórios femininos", "termos": {"US": "necklace free shipping"}},
+        {"nome": "Economia", "termos": {"US": "save free shipping"}}
       ]
     },
     "europa": {
