@@ -1,0 +1,43 @@
+{
+ "amostra_primeira_vez": 150,
+ "amostra": 150,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Piel envío gratis"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Facial envío gratis"
+     }
+    },
+    {
+     "nome": "Beleza / pele",
+     "termos": {
+      "ES": "Facial tiempo limitado"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "ES": "Auto 50% off"
+     }
+    },
+    {
+     "nome": "Automotivo",
+     "termos": {
+      "ES": "Auto envío gratis"
+     }
+    }
+   ]
+  }
+ }
+}
