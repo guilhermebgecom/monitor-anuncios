@@ -50,9 +50,10 @@ A partir daí roda sozinho todo dia. As comparações (escalando, novos, pausado
 A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anúncios ativos a Biblioteca tem para o termo, quantas lojas aparecem na amostra, a % de anúncios de lojas 🛒 dropshipping e quantos produtos estão 🚀 escalando. Na Europa, a visão padrão é uma matriz **nichos × países**. Clique num nicho para ver o gráfico da evolução, as principais lojas e produtos, e o botão **Ver os produtos** (abre a lista completa na aba Produtos anunciados).
 
 **Configuração:** `mercado.json`
-- `base`: nichos comuns, com o termo de cada país (`US`, `BR`, `DE`, `FR`, `IT`, `ES`, `NL`). Valem para os segmentos com `"usar_base": true` (EUA, Europa e Brasil).
+- Cada segmento tem a sua lista em `segmentos.<id>.nichos` (EUA e Europa; na Europa, cada país com o seu termo e os seus nichos).
+- `base` (opcional): nichos comuns com o termo de cada país, para segmentos com `"usar_base": true`. Hoje nenhum segmento usa.
 - `segmentos.<id>.nichos`: nichos próprios do segmento. Um nicho próprio só é buscado nos países que têm termo nele.
-- `segmentos.<id>.paises_sem_base`: países com lista própria, onde a `base` não vale (a Alemanha usa só os nichos próprios com termo `DE`).
+- `segmentos.<id>.paises_sem_base` (opcional): países onde a `base` não vale, num segmento que usa a base.
 - **Teste de termos:** o workflow "Teste de termos" roda as buscas de um arquivo da pasta `testes/` com a chave do monitor, num banco separado (não mexe em `dados/`, no painel nem na varredura). O resumo por busca (total, % dropshipping, lojas dropshipping e lojas novas) sai no log e no resumo da execução.
 - Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
 

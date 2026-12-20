@@ -2,21 +2,6 @@
   "amostra_primeira_vez": 150,
   "amostra": 100,
   "dia_semana": "segunda",
-  "base": [
-    {"nome": "Casa e decoração", "termos": {"US": "home decor", "BR": "decoração casa", "DE": "Wohndeko", "FR": "décoration maison", "IT": "decorazioni casa", "ES": "decoración hogar", "NL": "woondecoratie"}},
-    {"nome": "Vestuário feminino", "termos": {"US": "women's clothing", "BR": "roupas femininas", "DE": "Damenmode", "FR": "vêtements femme", "IT": "abbigliamento donna", "ES": "ropa mujer", "NL": "dameskleding"}},
-    {"nome": "Acessórios femininos", "termos": {"US": "women's accessories", "BR": "acessórios femininos", "DE": "Damen Accessoires", "FR": "accessoires femme", "IT": "accessori donna", "ES": "accesorios mujer", "NL": "dames accessoires"}},
-    {"nome": "Cozinha", "termos": {"US": "kitchen gadgets", "BR": "utensílios de cozinha", "DE": "Küchenhelfer", "FR": "ustensiles de cuisine", "IT": "utensili da cucina", "ES": "utensilios de cocina", "NL": "keukengerei"}},
-    {"nome": "Limpeza da casa", "termos": {"US": "home cleaning", "BR": "limpeza da casa", "DE": "Haushalt Reinigung", "FR": "nettoyage maison", "IT": "pulizia casa", "ES": "limpieza hogar", "NL": "schoonmaken huis"}},
-    {"nome": "Pets", "termos": {"US": "dog accessories", "BR": "acessórios para cachorro", "DE": "Hundezubehör", "FR": "accessoires chien", "IT": "accessori cane", "ES": "accesorios perro", "NL": "hondenaccessoires"}},
-    {"nome": "Beleza / pele", "termos": {"US": "skincare", "BR": "cuidados com a pele", "DE": "Hautpflege", "FR": "soin visage", "IT": "cura della pelle", "ES": "cuidado facial", "NL": "huidverzorging"}},
-    {"nome": "Alívio de dor", "termos": {"US": "pain relief", "BR": "alívio da dor", "DE": "Schmerzlinderung", "FR": "soulager douleur", "IT": "sollievo dal dolore", "ES": "alivio del dolor", "NL": "pijnverlichting"}},
-    {"nome": "Fitness / performance", "termos": {"US": "fitness", "BR": "fitness", "DE": "Fitness", "FR": "fitness", "IT": "fitness", "ES": "fitness", "NL": "fitness"}},
-    {"nome": "Sono", "termos": {"US": "better sleep", "BR": "dormir melhor", "DE": "besser schlafen", "FR": "mieux dormir", "IT": "dormire meglio", "ES": "dormir mejor", "NL": "beter slapen"}},
-    {"nome": "Jardim", "termos": {"US": "garden tools", "BR": "jardinagem", "DE": "Gartenzubehör", "FR": "jardinage", "IT": "giardinaggio", "ES": "jardinería", "NL": "tuinieren"}},
-    {"nome": "Ferramentas", "termos": {"US": "tool set", "BR": "ferramentas", "DE": "Werkzeug", "FR": "outillage", "IT": "attrezzi", "ES": "herramientas", "NL": "gereedschap"}},
-    {"nome": "Automotivo", "termos": {"US": "car accessories", "BR": "acessórios para carro", "DE": "Autozubehör", "FR": "accessoires voiture", "IT": "accessori auto", "ES": "accesorios coche", "NL": "auto accessoires"}}
-  ],
   "segmentos": {
     "eua": {
       "usar_base": false,
@@ -42,8 +27,7 @@
       ]
     },
     "europa": {
-      "usar_base": true,
-      "paises_sem_base": ["DE", "ES", "FR", "IT", "NL"],
+      "usar_base": false,
       "nichos": [
         {"nome": "Aquecidos", "termos": {"DE": "Beheizt einfach", "ES": "Frío contra reembolso", "FR": "Chauffant livraison gratuite", "IT": "Caldo spedizione", "NL": "Koud korting"}},
         {"nome": "Umidade / mofo", "termos": {"FR": "Humidité livraison offerte", "NL": "Luchtontvochtiger"}},
