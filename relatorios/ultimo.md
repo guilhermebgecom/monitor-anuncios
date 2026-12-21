@@ -206,30 +206,33 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## 🔎 Woodworking tools free shipping (palavra-chave: woodworking tools free shipping)
 
-Coleta: **2026-12-20** · comparada com 2026-12-19
+Coleta: **2026-12-21** · comparada com 2026-12-20
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~456 ativos)
-- **Produtos anunciados:** 37 (-25)
+- **Produtos anunciados:** 32 (-31)
+
+**🚀 Possível início de escala:**
+
+- Stop Spending Your Entire Weekend Sanding a Piece of Wood!: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Free Shipping to Power Your Projects: 6 de 12 anúncios com 30+ dias · 1 página(s) · 32 duplicações
-- Cobalt drill bit set: 5 de 85 anúncios com 30+ dias · 36 página(s) · 263 duplicações
-- 3 jaw conversion chuck: 3 de 5 anúncios com 30+ dias · 1 página(s) · 25 duplicações
+- Twist drill bit set power tool accessories: 4 de 93 anúncios com 30+ dias · 35 página(s) · 197 duplicações
 
 ## 🎯 Lojas candidatas ao monitor
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **alphagear.us** (~1.145 ativos na Biblioteca) — anúncios 67 → 73 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 76× · aparece em 2 palavras-chave · 73 anúncios na amostra · anúncio mais antigo: 88 dias
-2. **spotminders.com** (~6.219 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 62× · aparece em 4 palavras-chave · 44 anúncios na amostra · anúncio mais antigo: 139 dias
-3. **toolsons.com** (~432 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 768× · aparece em 2 palavras-chave · 44 anúncios na amostra · anúncio mais antigo: 222 dias
-4. **coolinastore.com** (~2.569 ativos na Biblioteca) — anúncios 36 → 37 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 330× · 37 anúncios na amostra · anúncio mais antigo: 152 dias
-5. **warmsoftnook.com** (~17.939 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 8 em 3 coletas · 📄 anuncia por 4 páginas · 8 anúncios na amostra · anúncio mais antigo: 17 dias
-6. **humehealth.com** (~4.065 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 8 em 3 coletas · 8 anúncios na amostra · anúncio mais antigo: 5 dias
-7. **novthra.com** (~11.979 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 5 em 3 coletas · 5 anúncios na amostra · anúncio mais antigo: 8 dias
-8. **scomeri.com** (~81 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 14 dias
-9. **ncrovoduo.com** (~243 ativos na Biblioteca) — anúncios 2 → 3 em 3 coletas · 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 29 dias
+1. **alphagear.us** (~1.175 ativos na Biblioteca) — anúncios 67 → 73 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 76× · aparece em 2 palavras-chave · 73 anúncios na amostra · anúncio mais antigo: 88 dias
+2. **spotminders.com** (~6.166 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 62× · aparece em 4 palavras-chave · 44 anúncios na amostra · anúncio mais antigo: 139 dias
+3. **toolsons.com** (~458 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 768× · aparece em 2 palavras-chave · 44 anúncios na amostra · anúncio mais antigo: 222 dias
+4. **coolinastore.com** (~2.277 ativos na Biblioteca) — anúncios 36 → 37 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 330× · 37 anúncios na amostra · anúncio mais antigo: 152 dias
+5. **warmsoftnook.com** (~19.373 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 11 em 3 coletas · 📄 anuncia por 4 páginas · 🔁 criativos duplicados 11× · 11 anúncios na amostra · anúncio mais antigo: 18 dias
+6. **humehealth.com** (~3.280 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 8 em 3 coletas · 8 anúncios na amostra · anúncio mais antigo: 5 dias
+7. **novthra.com** (~10.766 ativos na Biblioteca) — 1 produto escalando · anúncios 3 → 6 em 3 coletas · 6 anúncios na amostra · anúncio mais antigo: 9 dias
+8. **scomeri.com** (~62 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 14 dias
+9. **ncrovoduo.com** (~192 ativos na Biblioteca) — anúncios 2 → 3 em 3 coletas · 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 29 dias
 10. **blessede.com** (~746 ativos na Biblioteca) — 🔁 criativos duplicados 15× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 12 dias
 
 # 🇺🇸 EUA
@@ -356,16 +359,16 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **emmafy.com** (~19.007 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 16× · aparece em 4 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 497 dias
-2. **trueseamoss.com** (~848 ativos na Biblioteca) — anúncios 13 → 15 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 20× · aparece em 3 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 228 dias
-3. **resilia.shop** (~2.909 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 5 páginas · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 59 dias
-4. **trykivora.co** (~539 ativos na Biblioteca) — anúncios 2 → 4 em 3 coletas · aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 66 dias
-5. **spotminders.com** (~6.219 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 138 dias
+1. **emmafy.com** (~20.257 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 16× · aparece em 4 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 497 dias
+2. **trueseamoss.com** (~741 ativos na Biblioteca) — anúncios 13 → 15 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 20× · aparece em 3 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 228 dias
+3. **resilia.shop** (~2.876 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 5 páginas · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 59 dias
+4. **trykivora.co** (~542 ativos na Biblioteca) — anúncios 2 → 4 em 3 coletas · aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 66 dias
+5. **spotminders.com** (~6.166 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 138 dias
 6. **mellowsleep.com** (~50.001 ativos na Biblioteca) — 📄 anuncia por 4 páginas · 🔁 criativos duplicados 17× · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 329 dias
-7. **halara.com** (~4.572 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 433 dias
-8. **frostbuddy.com** (~4.357 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 172 dias
-9. **onuia.com** (~723 ativos na Biblioteca) — 🔁 criativos duplicados 13× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 55 dias
-10. **tryravine.com** (~9.403 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 93 dias
+7. **halara.com** (~5.641 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 433 dias
+8. **frostbuddy.com** (~3.880 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 172 dias
+9. **onuia.com** (~664 ativos na Biblioteca) — 🔁 criativos duplicados 13× · aparece em 3 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 55 dias
+10. **tryravine.com** (~7.974 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 93 dias
 
 # 🇪🇺 Europa
 
@@ -431,34 +434,27 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Schickort
 
-Coleta: **2026-12-20** · comparada com 2026-12-19
+Coleta: **2026-12-21** · comparada com 2026-12-20
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~2074 ativos)
-- **Produtos anunciados:** 48 (-10)
+- **Anúncios na amostra:** 145 (a Biblioteca indica ~3466 ativos)
+- **Produtos anunciados:** 54 (+6)
 
 **🚀 Possível início de escala:**
 
-- Neuigkeiten kordel und seilspann und ziehwerkzeug: 0 → 8 anúncios
-- Laser spielzeug f r haustiere in katzenpfoten optik: 0 → 8 anúncios
-- Reparaturpaste f r autokratzer: 0 → 7 anúncios
-- Kabelloser induktions audio lautsprecherst nder: 3 → 9 anúncios
-- Graphen wandheizfolie: 1 → 7 anúncios
-- Professionelles haustier pflegewerkzeug: 0 → 5 anúncios
-- 3-in-1 Lidschattenstift Dein perfekter Make-up Helfer!: 2 → 6 anúncios
-- Nachrichten rfid kartenhalter aus edelstahl: 0 → 4 anúncios
-- Motorisierter motor klemmbaustein bausatz: 0 → 4 anúncios
-- Tragbarer detektor f r versteckte kameras: 0 → 4 anúncios
-- Handbemalte buch kaffeetasse: 0 → 3 anúncios
-- Nachrichten tragbarer eiersch ler: 0 → 3 anúncios
-- Dual katzenaugen sensor wandlampe: 3 → 5 anúncios
+- Verstellbarer haltungskorrektor: 0 → 7 anúncios
+- Selbstklebende spiegel wandfliesen: 0 → 6 anúncios
+- Winddichte thermokappe mit schirm: 0 → 5 anúncios
+- Lockiges unordentliches dutt haarteil mit elastischem haargummi: 1 → 5 anúncios
+- Universeller auszieher f r abgebrochene rohre: 0 → 3 anúncios
+- Zahnpasta mit lang anhaltender frische: 2 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 10 de 10 anúncios com 30+ dias · 1 página(s) · 10 duplicações
-- 6 teiliges universal rei verschluss reparaturset: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Neuigkeiten kordel und seilspann und ziehwerkzeug: 8 de 8 anúncios com 30+ dias · 1 página(s) · 12 duplicações
+- 6 teiliges universal rei verschluss reparaturset: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- Verstellbarer haltungskorrektor: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - Reparaturpaste f r autokratzer: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
-- 3-in-1 Lidschattenstift Dein perfekter Make-up Helfer!: 6 de 6 anúncios com 30+ dias · 1 página(s) · 11 duplicações
+- Selbstklebende spiegel wandfliesen: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 
 ## Snugdayvibe
 
