@@ -167,6 +167,8 @@
                   border-radius: 999px; padding: 4px 12px; cursor: pointer; }
   .profedit { border-top: 1px solid var(--border); margin-top: 8px; padding: 6px 12px 2px; display: flex; flex-direction: column; gap: 4px; }
   .profedit button { font: inherit; font-size: 12.5px; text-align: left; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 2px 0; }
+  .profedit.multi span { font-size: 12px; color: var(--muted); }
+  .profedit .pe-list { display: flex; flex-wrap: wrap; gap: 2px 12px; max-height: 160px; overflow-y: auto; }
   .prof-opts { flex-direction: column; align-items: flex-start; gap: 6px; }
   .cand-bar { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
   .cand-bar .kw-cc { margin-bottom: 8px; align-items: center; }
@@ -905,9 +907,11 @@ document.addEventListener("touchstart", () => { lastTouch = Date.now(); }, { pas
 function showPop(btn) {
   clearTimeout(popTimer);
   if (btn.dataset.tip !== undefined) {
-    const hs = (btn.dataset.hosts || "").split(",").filter(Boolean).slice(0, 6);
-    pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>` + (hs.length ? `<div class="profedit">${hs.map(h =>
-      `<button data-profedit="${esc(h)}">Mudar perfil${hs.length > 1 ? " de " + esc(h) : ""}</button>`).join("")}</div>` : "");
+    const hs = (btn.dataset.hosts || "").split(",").filter(Boolean);
+    pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>` + (hs.length === 1
+      ? `<div class="profedit"><button data-profedit="${esc(hs[0])}">Mudar perfil</button></div>`
+      : hs.length ? `<div class="profedit multi"><span>Mudar perfil de (${hs.length} lojas):</span><div class="pe-list">${hs.map(h =>
+        `<button data-profedit="${esc(h)}">${esc(h)}</button>`).join("")}</div></div>` : "");
     return placePop(btn);
   }
   const v = btn.dataset.lojas, i = v.lastIndexOf("|"), s = v.slice(0, i), k = v.slice(i + 1);
