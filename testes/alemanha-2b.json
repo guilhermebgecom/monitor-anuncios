@@ -1,0 +1,19 @@
+{
+ "amostra_primeira_vez": 150,
+ "amostra": 150,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Casa e decoração — Heim perfekt",
+     "termos": {
+      "DE": "Heim perfekt"
+     }
+    }
+   ]
+  }
+ }
+}
