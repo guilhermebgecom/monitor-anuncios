@@ -429,6 +429,7 @@
       <p class="hint" style="margin-top:0">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
         aparecem em 3+ buscas (testam vários produtos) ou têm produto escalado (3+ anúncios rodando há 30+ dias).
         <b>＋ Monitorar</b> adiciona a loja à coleta diária deste segmento.</p>
+      <div class="kw-cc" id="cand-cc"></div>
       <div class="grid sgrid" id="mk-cands"></div>
       <div class="panel empty-state" id="mk-cands-empty" hidden>Nenhuma loja candidata neste segmento ainda: elas aparecem quando
         as buscas do mercado acham lojas dropshipping com sinais fortes em 3+ buscas ou com produto escalado.</div>
@@ -539,7 +540,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mkdir: -1, kwsort: "", kwdir: -1, mksub: "nichos", kwcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkdir: -1, kwsort: "", kwdir: -1, mksub: "nichos", kwcc: "", candcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -1048,7 +1049,15 @@ function renderCands() {
   $("#mk-cands-wrap").hidden = state.mksub !== "cands";
   $("#mk-cands-empty").hidden = state.mksub !== "cands" || C.length > 0;
   const multi = (M && (M.countries || []).length > 1);
-  $("#mk-cands").innerHTML = C.map((c, i) => {
+  // filtro por país (segmentos com vários países): loja entra no país em que aparece em pelo menos 1 busca
+  const inCc = (c, cc) => c.searches.some(x => x.cc === cc);
+  const ccs = multi ? M.countries.filter(cc => C.some(c => inCc(c, cc))) : [];
+  if (state.candcc && !ccs.includes(state.candcc)) state.candcc = "";
+  $("#cand-cc").hidden = !ccs.length;
+  $("#cand-cc").innerHTML = ccs.length ? `<button data-candcc="" class="${state.candcc ? "" : "on"}">Todos <span style="opacity:.7">${C.length}</span></button>` +
+    ccs.map(cc => `<button data-candcc="${cc}" class="${cc === state.candcc ? "on" : ""}">${flag(cc)} ${cc} <span style="opacity:.7">${C.filter(c => inCc(c, cc)).length}</span></button>`).join("") : "";
+  const shown = C.map((c, i) => [c, i]).filter(([c]) => !state.candcc || inCc(c, state.candcc));
+  $("#mk-cands").innerHTML = shown.map(([c, i]) => {
     const pr = profOf(c.host);
     return `<div class="card sug">
       <span class="rk">#${i + 1}</span>
@@ -1223,6 +1232,7 @@ document.addEventListener("click", (ev) => {
       const v = cp.dataset.cprod, i = v.lastIndexOf("|"), pr = findProd(v.slice(0, i), v.slice(i + 1)); if (!pr) return;
       state.modal = pr; state.msort = "rank"; renderModal(); $("#modal").showModal(); })(); return; }
   const kc = ev.target.closest("[data-kwcc]"); if (kc) { state.kwcc = kc.dataset.kwcc; renderKws(); return; }
+  const cf = ev.target.closest("[data-candcc]"); if (cf) { state.candcc = cf.dataset.candcc; renderCands(); return; }
   const ka = ev.target.closest("[data-kwadd]"); if (ka) { openAdd({ kw: ka.dataset.kwadd, cc: ka.dataset.cc }); return; }
   const sb = ev.target.closest("[data-mksub]"); if (sb) { state.mksub = sb.dataset.mksub; renderMercado(); return; }
   const cd = ev.target.closest("[data-cand]"); if (cd) { openAdd({ site: cd.dataset.cand, cc: cd.dataset.cc }); return; }
