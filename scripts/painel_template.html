@@ -165,6 +165,9 @@
   .kw-cc { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
   .kw-cc button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
                   border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .cand-bar { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
+  .cand-bar .kw-cc { margin-bottom: 8px; align-items: center; }
+  .cand-bar .lbl { font-size: 12px; color: var(--muted); }
   .kw-cc button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
   .kw-meta { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
   .kw-t { width: 100%; border-collapse: collapse; min-width: 0; table-layout: auto; }
@@ -429,7 +432,8 @@
       <p class="hint" style="margin-top:0">Lojas 🛒 dropshipping com sinais fortes, achadas nas buscas do mercado, que você ainda não monitora:
         aparecem em 3+ buscas (testam vários produtos) ou têm produto escalado (3+ anúncios rodando há 30+ dias).
         <b>＋ Monitorar</b> adiciona a loja à coleta diária deste segmento.</p>
-      <div class="kw-cc" id="cand-cc"></div>
+      <div class="cand-bar"><div class="kw-cc" id="cand-cc"></div>
+        <div class="kw-cc" id="cand-sort"><span class="lbl">Ordenar por</span><button data-candsort="score">Pontuação</button><button data-candsort="total">Anúncios na Biblioteca</button></div></div>
       <div class="grid sgrid" id="mk-cands"></div>
       <div class="panel empty-state" id="mk-cands-empty" hidden>Nenhuma loja candidata neste segmento ainda: elas aparecem quando
         as buscas do mercado acham lojas dropshipping com sinais fortes em 3+ buscas ou com produto escalado.</div>
@@ -540,7 +544,7 @@ function useSeg(id, push) {
   state.mkcc = "";
   header(); if (seg.stores.some(s => !s.pending) || seg.market) render();
 }
-const state = { mkmetric: "total", mkdir: -1, kwsort: "", kwdir: -1, mksub: "nichos", kwcc: "", candcc: "", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
+const state = { mkmetric: "total", mkdir: -1, kwsort: "", kwdir: -1, mksub: "nichos", kwcc: "", candcc: "", candsort: "score", mkview: "", mkcc: "", tab: "produtos", store: "", perfil: new Set(), q: "", sort: "active", dir: -1, modal: null, msort: "rank" };
 
 function deltaChip(d) {
   if (d === null || d === undefined) return '<span class="chip flat">—</span>';
@@ -1056,7 +1060,10 @@ function renderCands() {
   $("#cand-cc").hidden = !ccs.length;
   $("#cand-cc").innerHTML = ccs.length ? `<button data-candcc="" class="${state.candcc ? "" : "on"}">Todos <span style="opacity:.7">${C.length}</span></button>` +
     ccs.map(cc => `<button data-candcc="${cc}" class="${cc === state.candcc ? "on" : ""}">${flag(cc)} ${cc} <span style="opacity:.7">${C.filter(c => inCc(c, cc)).length}</span></button>`).join("") : "";
-  const shown = C.map((c, i) => [c, i]).filter(([c]) => !state.candcc || inCc(c, state.candcc));
+  let shown = C.map((c, i) => [c, i]).filter(([c]) => !state.candcc || inCc(c, state.candcc));
+  // ordem: pontuação (padrão, a do ranking) ou total de anúncios ativos na Biblioteca (lojas sem total vão para o fim)
+  if (state.candsort === "total") shown = shown.slice().sort((a, b) => (b[0].total ?? -1) - (a[0].total ?? -1) || a[1] - b[1]);
+  document.querySelectorAll("[data-candsort]").forEach(b => b.classList.toggle("on", b.dataset.candsort === state.candsort));
   $("#mk-cands").innerHTML = shown.map(([c, i]) => {
     const pr = profOf(c.host);
     return `<div class="card sug">
@@ -1232,6 +1239,7 @@ document.addEventListener("click", (ev) => {
       const v = cp.dataset.cprod, i = v.lastIndexOf("|"), pr = findProd(v.slice(0, i), v.slice(i + 1)); if (!pr) return;
       state.modal = pr; state.msort = "rank"; renderModal(); $("#modal").showModal(); })(); return; }
   const kc = ev.target.closest("[data-kwcc]"); if (kc) { state.kwcc = kc.dataset.kwcc; renderKws(); return; }
+  const cs = ev.target.closest("[data-candsort]"); if (cs) { state.candsort = cs.dataset.candsort; renderCands(); return; }
   const cf = ev.target.closest("[data-candcc]"); if (cf) { state.candcc = cf.dataset.candcc; renderCands(); return; }
   const ka = ev.target.closest("[data-kwadd]"); if (ka) { openAdd({ kw: ka.dataset.kwadd, cc: ka.dataset.cc }); return; }
   const sb = ev.target.closest("[data-mksub]"); if (sb) { state.mksub = sb.dataset.mksub; renderMercado(); return; }
