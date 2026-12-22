@@ -233,10 +233,10 @@ _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não
 2. **spotminders.com** (~6.115 ativos na Biblioteca) — 1 produto escalando · anúncios 41 → 45 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 8 páginas · 🔁 criativos duplicados 63× · aparece em 4 palavras-chave · 45 anúncios na amostra · anúncio mais antigo: 140 dias
 3. **toolsons.com** (~548 ativos na Biblioteca) — anúncios 39 → 40 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 696× · aparece em 2 palavras-chave · 40 anúncios na amostra · anúncio mais antigo: 223 dias
 4. **coolinastore.com** (~2.336 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 331× · 38 anúncios na amostra · anúncio mais antigo: 153 dias
-5. **vibenestgoods.com** — 1 produto escalando · anúncios 1 → 8 em 1 coleta · 📄 anuncia por 7 páginas · 8 anúncios na amostra · anúncio mais antigo: 4 dias
+5. **vibenestgoods.com** (~5.064 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 8 em 1 coleta · 📄 anuncia por 7 páginas · 8 anúncios na amostra · anúncio mais antigo: 4 dias
 6. **humehealth.com** (~3.651 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 9 em 3 coletas · 9 anúncios na amostra · anúncio mais antigo: 6 dias
-7. **metabolae.com** (~17.232 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 7 em 3 coletas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 54 dias
-8. **evoquefit.com** — 1 produto escalando · anúncios 1 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 22 dias
+7. **metabolae.com** (~17.368 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 7 em 3 coletas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 54 dias
+8. **evoquefit.com** (~4 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 22 dias
 9. **scomeri.com** (~42 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 15 dias
 10. **hatoriknives.com** (~1.423 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · aparece em 2 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 108 dias
 
@@ -375,10 +375,10 @@ _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não
 4. **onuia.com** (~666 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · 🔁 criativos duplicados 18× · aparece em 3 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 56 dias
 5. **halara.com** (~5.567 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 434 dias
 6. **frostbuddy.com** (~3.884 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 173 dias
-7. **lainly.com** — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 448 dias
+7. **lainly.com** (~2.095 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 448 dias
 8. **tryravine.com** (~7.905 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 94 dias
-9. **joinflashback.co** — anúncios 2 → 3 em 3 coletas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 120 dias
-10. **merachfit.com** (~240 ativos na Biblioteca) — aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 227 dias
+9. **joinflashback.co** (~356 ativos na Biblioteca) — anúncios 2 → 3 em 3 coletas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 120 dias
+10. **merachfit.com** (~235 ativos na Biblioteca) — aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 227 dias
 
 # 🇪🇺 Europa
 
