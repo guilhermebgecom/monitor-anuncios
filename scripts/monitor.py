@@ -1760,7 +1760,30 @@ def host_profiles(con, shared_hosts=()):
                     reasons.insert(0, "sem sinais fortes de dropshipping, marca, marketplace ou outro segmento")
         icon, name = PROFILES[prof]
         out[host] = {"profile": prof, "icon": icon, "label": name, "reasons": reasons}
+    # perfis definidos à mão no painel (perfis.json): valem por cima da classificação automática
+    for host, prof in profile_overrides().items():
+        if prof not in PROFILES:
+            continue
+        auto = out.get(host)
+        icon, name = PROFILES[prof]
+        out[host] = {"profile": prof, "icon": icon, "label": name, "manual": True,
+                     "auto": auto["profile"] if auto else None,
+                     "reasons": ["definido manualmente no painel" +
+                                 (f" (automático: {PROFILES[auto['profile']][1]})" if auto and auto["profile"] != prof else "")]}
     return out
+
+
+def profile_overrides():
+    """{host: perfil} do perfis.json (na raiz do repositório), escrito pelo botão "Mudar perfil" do painel."""
+    for path in ("perfis.json", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "perfis.json")):
+        if os.path.exists(path):
+            try:
+                d = json.load(open(path, encoding="utf-8"))
+                return {k.lower().removeprefix("www."): v for k, v in (d.get("perfis") or {}).items()}
+            except (ValueError, OSError) as e:
+                print(f"AVISO: perfis.json inválido ({e}); usando só a classificação automática.", file=sys.stderr)
+                return {}
+    return {}
 
 
 def compute_suggestions(con, top=10, seg=None, profiles=None):

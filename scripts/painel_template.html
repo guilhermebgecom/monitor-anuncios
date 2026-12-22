@@ -165,6 +165,9 @@
   .kw-cc { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
   .kw-cc button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
                   border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .profedit { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .profedit button { font: inherit; font-size: 12.5px; text-align: left; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 2px 0; }
+  .prof-opts { flex-direction: column; align-items: flex-start; gap: 6px; }
   .cand-bar { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
   .cand-bar .kw-cc { margin-bottom: 8px; align-items: center; }
   .cand-bar .lbl { font-size: 12px; color: var(--muted); }
@@ -477,6 +480,21 @@
   </form>
 </dialog>
 
+<dialog id="profDlg" class="form">
+  <form class="f" id="profForm" method="dialog">
+    <h2>Perfil de <span id="p-host"></span></h2>
+    <p id="p-auto" class="hint" style="margin:0"></p>
+    <div class="seg-r prof-opts" role="radiogroup" aria-label="Perfil" id="p-opts"></div>
+    <p class="hint" style="margin:0">Vale para todos os segmentos. Depois de salvar, o painel é refeito em ~3 minutos
+      (sem gastar créditos) e recalcula % dropshipping dos nichos, lojas candidatas e palavras-chave.</p>
+    <p class="msg" id="p-msg" role="status"></p>
+    <div class="acts">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn solid" id="p-save">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="tokDlg" class="form">
   <form class="f" id="tokForm" method="dialog">
     <h2>Conectar a planilha ao GitHub</h2>
@@ -660,7 +678,7 @@ const profOf = (host) => (DATA.profiles || {})[host];
 const profIcons = (p) => {
   const seen = new Map();
   (p.lojas || []).forEach(l => { const pr = profOf(l.host); if (pr && !seen.has(pr.profile)) seen.set(pr.profile, { pr, hosts: [] }); if (pr) seen.get(pr.profile).hosts.push(l.host); });
-  return [...seen.values()].map(({ pr, hosts }) => `<button class="prof has-tip" data-tip="${esc(`${pr.icon} ${pr.label}` +
+  return [...seen.values()].map(({ pr, hosts }) => `<button class="prof has-tip" data-hosts="${esc(hosts.join(","))}" data-tip="${esc(`${pr.icon} ${pr.label}` +
     (hosts.length > 1 || (p.lojas || []).length > 1 ? `\n${hosts.join(", ")}` : "") + (pr.reasons.length ? `\n• ${pr.reasons.join("\n• ")}` : ""))}">${pr.icon}</button>`).join("");
 };
 // perfil (múltipla escolha): produto entra se alguma loja dele tem um dos perfis marcados
@@ -887,7 +905,9 @@ document.addEventListener("touchstart", () => { lastTouch = Date.now(); }, { pas
 function showPop(btn) {
   clearTimeout(popTimer);
   if (btn.dataset.tip !== undefined) {
-    pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>`;
+    const hs = (btn.dataset.hosts || "").split(",").filter(Boolean).slice(0, 6);
+    pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>` + (hs.length ? `<div class="profedit">${hs.map(h =>
+      `<button data-profedit="${esc(h)}">✏️ Mudar perfil${hs.length > 1 ? " de " + esc(h) : ""}</button>`).join("")}</div>` : "");
     return placePop(btn);
   }
   const v = btn.dataset.lojas, i = v.lastIndexOf("|"), s = v.slice(0, i), k = v.slice(i + 1);
@@ -957,6 +977,8 @@ window.addEventListener("scroll", (e) => {
 document.addEventListener("click", (ev) => {
   const more = ev.target.closest("#pop .more");
   if (more) { showExtra(more, true); return; }                      // toque/clique no "+N" abre/fecha
+  const pe = ev.target.closest("[data-profedit]");
+  if (pe) { hidePop(0); openProf(pe.dataset.profedit); return; }
   const lb = ev.target.closest(".lojas-btn, .has-tip");
   // no celular o toque gera "mouse em cima" + clique: só fecha se a lista já estava aberta antes do toque
   if (lb) { if (popFor === lb && pop.style.display === "block" && Date.now() - popAt > 500) hidePop(0); else showPop(lb); return; }
@@ -1193,7 +1215,7 @@ function openNiche(store) {
     <h3>Principais lojas dropshipping na amostra</h3>
     ${n.top_hosts.length ? "" : `<p style="color:var(--muted);font-size:13px">Nenhuma loja 🛒 dropshipping com sinais fortes nesta amostra.</p>`}
     <ul class="nlist">${n.top_hosts.map(h => { const pr = profOf(h.host);
-      return `<li><span class="h">${pr ? `<button class="prof has-tip" data-tip="${esc(pr.icon + " " + pr.label + (pr.reasons.length ? "\n• " + pr.reasons.join("\n• ") : ""))}">${pr.icon}</button>` : ""}<a href="https://${esc(h.host)}" target="_blank" rel="noopener noreferrer">${esc(h.host)}</a></span><span>${h.ads} anúncio${h.ads > 1 ? "s" : ""}</span></li>`; }).join("")}</ul>
+      return `<li><span class="h">${pr ? `<button class="prof has-tip" data-hosts="${esc(h.host)}" data-tip="${esc(pr.icon + " " + pr.label + (pr.reasons.length ? "\n• " + pr.reasons.join("\n• ") : ""))}">${pr.icon}</button>` : ""}<a href="https://${esc(h.host)}" target="_blank" rel="noopener noreferrer">${esc(h.host)}</a></span><span>${h.ads} anúncio${h.ads > 1 ? "s" : ""}</span></li>`; }).join("")}</ul>
     <h3>Produtos em destaque</h3>
     <div class="nprods">${n.top_products.map(p => `<div>${thumb(p.cover)}<b>${esc(p.name)}</b><br>${p.active} anúncio${p.active > 1 ? "s" : ""}${p.scale ? " · 🚀" : ""}</div>`).join("")}</div>
     <div class="acts">
@@ -1301,6 +1323,23 @@ const GH = {
     if (!obj || !Array.isArray(obj.segmentos)) throw new Error("lojas.json não está no formato com segmentos");
     return { obj, sha: f.sha };
   },
+  async readJson(path, fallback) {
+    try {
+      const f = await this.api(`/contents/${path}?ref=main&t=${Date.now()}`);
+      const bytes = Uint8Array.from(atob(f.content.replace(/\n/g, "")), c => c.charCodeAt(0));
+      return { obj: JSON.parse(new TextDecoder().decode(bytes)), sha: f.sha };
+    } catch (e) { if (e.status === 404) return { obj: fallback, sha: undefined }; throw e; }
+  },
+  async writeJson(path, fallback, change, fmt, message) {   // lê, altera e grava; se alguém gravou no meio, tenta de novo
+    for (let i = 0; i < 3; i++) {
+      const { obj, sha } = await this.readJson(path, fallback);
+      change(obj);
+      const bin = Array.from(new TextEncoder().encode(fmt(obj)), b => String.fromCharCode(b)).join("");
+      try { return await this.api(`/contents/${path}`, { method: "PUT",
+        body: JSON.stringify({ message, content: btoa(bin), branch: "main", ...(sha ? { sha } : {}) }) }); }
+      catch (e) { if (e.status !== 409 && e.status !== 422 || i === 2) throw e; }
+    }
+  },
   async writeLojas(change, message) {      // lê, altera e grava; se alguém gravou no meio, tenta de novo
     for (let i = 0; i < 3; i++) {
       const { obj, sha } = await this.readLojas();
@@ -1329,6 +1368,37 @@ function needToken() {
   if (GH.token()) return false;
   openTok("Conecte a planilha ao GitHub primeiro (uma vez só neste navegador)."); return true;
 }
+// ---------- mudar o perfil de uma loja (perfis.json) ----------
+const PROF_OPTS = [["dropshipping", "🛒", "Dropshipping"], ["provavel", "🛍️", "Provável dropshipping"], ["marca", "🏷️", "Marca / e-commerce próprio"],
+  ["marketplace", "🏬", "Marketplace / grande varejo"], ["app", "📱", "App"], ["leads", "📋", "Leads / serviços"],
+  ["infoproduto", "🎓", "Infoproduto"], ["conteudo", "📰", "Conteúdo / mídia"]];
+let profHost = "";
+function openProf(host) {
+  if (needToken()) return;
+  profHost = host; const pr = profOf(host) || {};
+  const autoP = pr.manual ? pr.auto : pr.profile, autoL = (PROF_OPTS.find(o => o[0] === autoP) || [])[2];
+  $("#p-host").textContent = host;
+  $("#p-auto").textContent = pr.manual ? `Definido manualmente${autoL ? ` · a classificação automática é ${autoL}` : ""}.` :
+    `Classificação automática: ${pr.label || "—"}.`;
+  const cur = pr.manual ? pr.profile : "auto";
+  $("#p-opts").innerHTML = PROF_OPTS.map(([k, i, l]) => `<label><input type="radio" name="perfil" value="${k}" ${cur === k ? "checked" : ""}> ${i} ${l}</label>`).join("") +
+    `<label><input type="radio" name="perfil" value="auto" ${cur === "auto" ? "checked" : ""}> ↩️ Automático${autoL ? ` (${autoL})` : ""}</label>`;
+  setMsg("#p-msg", "", ""); $("#p-save").disabled = false; $("#profDlg").showModal();
+}
+const fmtPerfis = (o) => `{\n  "perfis": {${Object.keys(o.perfis).sort().map(k => `\n    ${JSON.stringify(k)}: ${JSON.stringify(o.perfis[k])}`).join(",")}${Object.keys(o.perfis).length ? "\n  " : ""}}\n}\n`;
+$("#profForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const v = (document.querySelector("#p-opts input:checked") || {}).value; if (!v) return;
+  $("#p-save").disabled = true; setMsg("#p-msg", "Salvando…", "");
+  try {
+    await GH.writeJson("perfis.json", { perfis: {} }, (o) => { o.perfis = o.perfis || {}; if (v === "auto") delete o.perfis[profHost]; else o.perfis[profHost] = v; },
+      fmtPerfis, v === "auto" ? `Planilha: perfil de ${profHost} volta ao automático` : `Planilha: perfil de ${profHost} = ${v}`);
+    const pr = profOf(profHost);
+    if (pr && v !== "auto") { const o = PROF_OPTS.find(x => x[0] === v); Object.assign(pr, { auto: pr.manual ? pr.auto : pr.profile, manual: true, profile: v, icon: o[1], label: o[2] }); }
+    setMsg("#p-msg", "Salvo ✓ O painel é refeito em ~3 minutos com os números recalculados; recarregue a página depois.", "ok");
+    setTimeout(() => $("#profDlg").close(), 3500);
+  } catch (e) { setMsg("#p-msg", "Não foi possível salvar: " + e.message, "err"); $("#p-save").disabled = false; }
+});
 function openTok(msg) {
   $("#tok-repo").textContent = GH.repo() || "(repositório)";
   $("#t-val").value = ""; $("#t-val").placeholder = GH.token() ? "conectado ✓ (cole outro para trocar)" : "github_pat_…";

@@ -229,3 +229,12 @@ Abra uma sessão do Claude com este repositório e pergunte, por exemplo: "o que
 - **Falhou em "Salvar no repositório" com "Push cannot contain secrets":** a proteção do GitHub achou algo parecido com uma senha. Abra o link que aparece no log, veja o trecho apontado e decida: se for um falso alarme, marque como tal no próprio GitHub; se tiver dúvida, peça ajuda ao Claude.
 - **Falhou em "Publicar planilha no GitHub Pages":** o Pages não está ativado com a fonte *GitHub Actions* (passo 5) ou o repositório é privado sem GitHub Pro. A coleta e o histórico são salvos mesmo assim.
 - **Uma loja veio com 0 anúncios:** a coleta é marcada como vazia e ignorada nos relatórios; confira se o domínio em `lojas.json` está certo.
+
+## Mudar o perfil de uma loja
+
+O perfil (🛒 dropshipping, 🏷️ marca, 🏬 marketplace…) é automático, pelos sinais dos anúncios. Para corrigir uma loja,
+passe o mouse (ou toque) no ícone de perfil dela no painel → **✏️ Mudar perfil** e escolha o perfil, ou **Automático**
+para voltar à classificação do sistema. A escolha fica em `perfis.json` (`{"perfis": {"site.com": "marca"}}`), vale para
+todos os segmentos e, ao salvar, o painel é refeito sozinho (sem gastar créditos), recalculando % dropshipping dos nichos,
+lojas candidatas e palavras-chave. Perfis aceitos: `dropshipping`, `provavel`, `marca`, `marketplace`, `app`, `leads`,
+`infoproduto`, `conteudo`.

@@ -25,7 +25,7 @@ on:
         default: false
   push:                      # lojas.json alterado (pela planilha ou à mão): só atualiza a planilha
     branches: [main]
-    paths: [lojas.json, mercado.json]
+    paths: [lojas.json, mercado.json, perfis.json]
 
 permissions:
   contents: write            # salvar o histórico e os relatórios no repositório
