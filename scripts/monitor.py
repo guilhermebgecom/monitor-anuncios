@@ -1591,7 +1591,8 @@ BIG_RETAIL = re.compile(r"(^|\.)(amazon|amzn|amzlink|walmart|temu|aliexpress|ali
                         r"leroymerlin|bol|coolblue|elcorteingles|unieuro|mercadolivre|magazineluiza|americanas|"
                         r"shopee|tchibo|hornbach|obi|bauhaus|decathlon|costco|homedepot|lowes|wayfair|whatnot|vinted|depop|poshmark|"
                         r"mercari|markable|shopltk|liketoknow|kohls|macys|samsclub|tiktokshop|allegro|bol\.com|"
-                        r"walmart\.com|aliexpress\.us)\.", re.I)
+                        r"walmart\.com|aliexpress\.us|"
+                        r"meta|oculus|microsoft|samsung|sony|dell|hp|lenovo|nike|adidas)\.", re.I)   # big tech e marcas globais
 APP_HOSTS = re.compile(r"apps\.apple\.com|play\.google\.com|itunes\.apple\.com|onelink\.me|app\.link|adj\.st|"
                        r"app\.adjust\.com|appstack\.link|apps\.microsoft\.com", re.I)
 INFO_HOSTS = re.compile(r"hotmart|kiwify|eduzz|monetizze|clickbank|teachable|kajabi|thinkific|udemy|digistore24|"
