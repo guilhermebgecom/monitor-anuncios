@@ -197,6 +197,7 @@ jobs:
         if: steps.check.outputs.due == 'true'
         run: |
           EXTRA="--verify-candidates"; case "$MERCADO" in *:*) EXTRA="";; esac
+          [ "${{ steps.check.outputs.retry_only }}" = "true" ] && EXTRA=""
           python scripts/monitor.py painel --out site --prune-market-covers $EXTRA
 
       - name: Salvar totais das lojas candidatas

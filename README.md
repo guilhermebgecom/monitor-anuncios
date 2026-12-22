@@ -58,6 +58,8 @@ A aba **Mercado** de cada segmento mostra, para cada nicho e país, quantos anú
 - Para incluir um nicho, acrescente uma linha `{"nome": "...", "termos": {"US": "..."}}`. Sem termo para um país, aquele país é pulado.
 
 **Quando roda:** **toda segunda-feira**, logo depois da coleta diária das 07:23 (todos os nichos de todos os segmentos na mesma janela). O dia fica em `"dia_semana"` no `mercado.json`.
+
+**Falhas:** uma busca que falha (erro da API) ou volta vazia de forma suspeita é repetida automaticamente uma vez, 2 minutos depois, no fim da varredura. Se ainda falhar, os disparos reserva do mesmo dia (e do dia seguinte, se o GitHub atrasar) repetem **só as buscas que falharam**, sem varrer o segmento de novo nem reconsultar o total das lojas candidatas. O resumo da execução no GitHub lista as buscas que ficaram sem dados.
 - **Duas etapas:** a coleta diária das lojas é publicada primeiro (planilha atualizada em ~5–10 min); só depois começa a varredura de mercado, que leva mais tempo e republica a planilha com a aba Mercado ao terminar. Assim a varredura nunca atrasa o monitor diário, e se ela falhar a coleta do dia já está salva.
 - 1ª varredura de cada nicho: **150 anúncios**; as seguintes: **100**. Nicho novo espera a próxima segunda e entra com 150.
 - Nas comparações entre varreduras, conta só o top 100 de cada uma (a 1ª, com 150, não distorce a evolução).

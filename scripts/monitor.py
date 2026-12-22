@@ -24,6 +24,7 @@ import re
 import os
 import sqlite3
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
@@ -742,7 +743,8 @@ def run_store(con, st, a, now, max_ads=None, market=False):
     ads, total, ok, capped = collect(st, a, max_ads)
     prev = con.execute("SELECT * FROM runs WHERE store_id=? AND status='ok' ORDER BY id DESC LIMIT 1",
                        (st["id"],)).fetchone()
-    suspicious = not ads and prev and prev["n_ads"] > 0
+    # 0 anúncios sem erro: suspeito se antes havia anúncios ou (no mercado) se é a 1ª vez da busca
+    suspicious = not ads and ((prev and prev["n_ads"] > 0) or (market and not prev))
     # erro da API sem nenhum anúncio: 'error' (não conta como coleta; o disparo reserva tenta de novo)
     status = "error" if not ok and not ads else ("ok" if ok and not suspicious else ("empty" if suspicious else "partial"))
     cur = con.execute("INSERT INTO runs(store_id, run_at, n_ads, total_reported, status, capped, max_ads) "
@@ -891,6 +893,19 @@ def market_last_sweep(mcon, seg_id):
     return r["d"] if r else None
 
 
+def market_failed(mcon, seg_id, since):
+    """Buscas ativas do segmento cuja última tentativa desde `since` falhou ('error') ou voltou
+    vazia de forma suspeita ('empty'), sem nenhuma coleta boa depois disso."""
+    out = []
+    for st in mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
+                           "ORDER BY mord, country", (seg_id,)).fetchall():
+        r = mcon.execute("SELECT status FROM runs WHERE store_id=? AND run_at>=? ORDER BY id DESC LIMIT 1",
+                         (st["id"], since)).fetchone()
+        if r and r["status"] in ("error", "empty"):
+            out.append(st)
+    return out
+
+
 def prune_market(mcon, keep_days):
     """Mantém só as varreduras dos últimos `keep_days` dias (o banco do mercado cresce rápido)."""
     cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -981,7 +996,8 @@ def cmd_mercado(con, a):
         bad = [t for t in targets if t not in seg_ids]
         if bad:
             sys.exit(f"Segmento sem nichos no {a.file}: {bad}. Segmentos com nichos: {seg_ids}")
-    else:
+    retry = {}         # segmento → buscas da última varredura (até ontem) que falharam: os disparos reserva repetem só elas
+    if not a.now:
         targets = []
         print(f"  Varredura automática: toda {NOME_DIA[wd]} · hoje é {NOME_DIA[today.weekday()]}", file=sys.stderr)
         for sid in seg_ids:
@@ -992,20 +1008,32 @@ def cmd_mercado(con, a):
                   f"{'VARRER' if due else 'próxima em ' + next_sweep(today, wd, done_today).isoformat()}", file=sys.stderr)
             if due:
                 targets.append(sid)
+            elif last and (today - datetime.fromisoformat(last[:10]).date()).days <= 1:
+                failed = market_failed(mcon, sid, last[:10])
+                if failed:
+                    retry[sid] = failed
+                    targets.append(sid)
+                    print(f"    {len(failed)} busca(s) da última varredura falharam: repetir só elas "
+                          f"({', '.join(json.loads(st['keywords'])[0] for st in failed)})", file=sys.stderr)
     if a.check:        # só informa (para o workflow decidir se roda a etapa de varredura)
         print(f"Varredura pendente: {targets or 'nenhuma'}", file=sys.stderr)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"due={'true' if targets else 'false'}\n")
+                # só repetição de buscas que falharam: o workflow não reconsulta o total das lojas candidatas
+                f.write(f"retry_only={'true' if targets and all(s in retry for s in targets) else 'false'}\n")
         return
     if not targets:
         print("Nenhum segmento com varredura de mercado pendente.", file=sys.stderr)
         return
     now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    done_plans = []
     for sid in targets:
         sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
                            "ORDER BY mord, country", (sid,)).fetchall()
-        if only:
+        if sid in retry:
+            sts = retry[sid]
+        elif only:
             if "|" in only:    # um ou mais nomes completos, separados por ";"
                 names = {x.strip() for x in only.split(";") if x.strip()}
                 sts = [st for st in sts if st["name"] in names]
@@ -1025,6 +1053,32 @@ def cmd_mercado(con, a):
         for st, _ in plan:
             rekey_store(mcon, st["id"])
         mcon.commit()
+        done_plans.append((sid, plan))
+    # falha momentânea da API (sobrecarga): espera e repete uma vez só as buscas que falharam nesta execução
+    def failed_now(plan):
+        out = []
+        for st, m in plan:
+            r = mcon.execute("SELECT status FROM runs WHERE store_id=? ORDER BY id DESC LIMIT 1", (st["id"],)).fetchone()
+            if r and r["status"] in ("error", "empty"):
+                out.append((st, m))
+        return out
+    again = [(sid, st, m) for sid, plan in done_plans for st, m in failed_now(plan)]
+    if again and not a.no_retry:
+        print(f"== {len(again)} busca(s) falharam; nova tentativa em 2 minutos ==", file=sys.stderr)
+        time.sleep(120)
+        now2 = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for sid, st, m in again:
+            run_store(mcon, st, a, now2, max_ads=m, market=True)
+            rekey_store(mcon, st["id"])
+        mcon.commit()
+    left = [(sid, st) for sid, plan in done_plans for st, _ in failed_now(plan)]
+    if left:
+        msg = (f"Buscas sem dados nesta varredura ({len(left)}), os disparos reserva de hoje tentam de novo: " +
+               ", ".join(f"{sid} {st['country']} '{json.loads(st['keywords'])[0]}'" for sid, st in left))
+        print(msg, file=sys.stderr)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                f.write(f"\n**⚠️ {msg}**\n")
     n = prune_market(mcon, a.keep_days)
     if n:
         print(f"Histórico do mercado: {n} coletas com mais de {a.keep_days} dias removidas.", file=sys.stderr)
@@ -2465,6 +2519,7 @@ def main():
     sp = sub.add_parser("mercado", help="varredura de mercado por segmento (mercado.json)")
     sp.add_argument("--file", default="mercado.json")
     sp.add_argument("--sync-only", action="store_true", help="só registra os nichos (não gasta créditos)")
+    sp.add_argument("--no-retry", action="store_true", help="não repete na hora as buscas que falharem")
     sp.add_argument("--now", help="varre agora este segmento (id) ou 'todos', sem esperar o intervalo; 'seg:termo' varre só as buscas daquele termo")
     sp.add_argument("--check", action="store_true", help="só diz se há varredura pendente (due=true/false)")
     sp.add_argument("--keep-days", type=int, default=120, help="dias de histórico do mercado (padrão 120)")
