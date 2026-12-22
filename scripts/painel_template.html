@@ -902,7 +902,7 @@ function render() {
   else if (state.tab === "mercado") renderMercado(); else renderSugestoes();
 }
 
-const pop = $("#pop"); let popFor = null, popTimer = null, popAt = 0, lastTouch = 0;
+const pop = $("#pop"); let popFor = null, popTimer = null, popAt = 0, lastTouch = 0, popBelow = true, lastScroll = 0;
 document.addEventListener("touchstart", () => { lastTouch = Date.now(); }, { passive: true, capture: true });
 function showPop(btn) {
   clearTimeout(popTimer);
@@ -941,13 +941,15 @@ function showPop(btn) {
     }).join("");
   placePop(btn);
 }
-function placePop(btn) {
+function placePop(btn, follow) {   // follow: rolagem da página — o balão acompanha o botão, do mesmo lado
   pop.style.display = "block";
   const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   let left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
-  let top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+  if (!follow) popBelow = r.bottom + 6 + h <= window.innerHeight - 8 || r.top - h - 6 < 8;
+  let top = popBelow ? r.bottom + 6 : r.top - h - 6;
+  if (!follow) top = Math.max(8, top);
   if (popFor !== btn) popAt = Date.now();
-  pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px"; popFor = btn;
+  pop.style.left = left + "px"; pop.style.top = top + "px"; popFor = btn;
 }
 function showExtra(btn, toggle) {
   const box = pop.querySelector(`[data-extra="${btn.dataset.more}"]`); if (!box) return;
@@ -968,7 +970,13 @@ document.addEventListener("mouseover", (ev) => {
 });
 document.addEventListener("mouseout", (ev) => {
   if (Date.now() - lastTouch < 1500) return;   // toque no celular: fecha só ao tocar fora ou de novo no botão
+  if (Date.now() - lastScroll < 500) return;   // a página rolou por baixo do mouse: fecha só quando o mouse se mexer
   if (ev.target.closest(".lojas-btn, .has-tip, #pop") && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".lojas-btn, .has-tip, #pop"))) hidePop();
+});
+// depois de rolar, o balão pode ter saído de baixo do mouse: fecha quando o mouse se mexe fora dele e do botão
+document.addEventListener("mousemove", (ev) => {
+  if (!popFor || pop.style.display !== "block" || Date.now() - lastTouch < 1500 || Date.now() - lastScroll < 300) return;
+  if (!ev.target.closest(".lojas-btn, .has-tip, #pop")) hidePop();
 });
 document.addEventListener("focusin", (ev) => { const b = ev.target.closest(".lojas-btn, .has-tip"); if (b) showPop(b); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hidePop(0); });
@@ -976,8 +984,10 @@ document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hidePop(
 window.addEventListener("scroll", (e) => {
   const t = e.target;
   if (!popFor || (t && t.nodeType === 1 && (t.matches("input, textarea, select") || t.closest("#pop")))) return;
-  if (pop.matches(":hover")) return;          // mouse em cima do balão: continua aberto mesmo rolando a página
-  hidePop(0);
+  // o balão fica preso ao botão que o abriu: sobe/desce junto com a página; fecha se o botão sair da tela
+  const r = popFor.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return hidePop(0);
+  lastScroll = Date.now(); clearTimeout(popTimer); placePop(popFor, true);
 }, true);
 document.addEventListener("click", (ev) => {
   const more = ev.target.closest("#pop .more");
