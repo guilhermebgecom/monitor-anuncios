@@ -1,0 +1,67 @@
+{
+ "amostra_primeira_vez": 150,
+ "amostra": 150,
+ "dia_semana": "segunda",
+ "base": [],
+ "segmentos": {
+  "europa": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "Casa e decoração — Heim einfach",
+     "termos": {
+      "DE": "Heim einfach"
+     }
+    },
+    {
+     "nome": "Casa e decoração — Heim perfekt",
+     "termos": {
+      "DE": "Heim perfekt"
+     }
+    },
+    {
+     "nome": "Alívio de dor — Schmerz einfach",
+     "termos": {
+      "DE": "Schmerz einfach"
+     }
+    },
+    {
+     "nome": "Alívio de dor — Schmerz rabatt",
+     "termos": {
+      "DE": "Schmerz rabatt"
+     }
+    },
+    {
+     "nome": "Alívio de dor — Schmerz perfekt",
+     "termos": {
+      "DE": "Schmerz perfekt"
+     }
+    },
+    {
+     "nome": "Pets — Hund einfach",
+     "termos": {
+      "DE": "Hund einfach"
+     }
+    },
+    {
+     "nome": "Pets — Hund rabatt",
+     "termos": {
+      "DE": "Hund rabatt"
+     }
+    },
+    {
+     "nome": "Pets — Hund perfekt",
+     "termos": {
+      "DE": "Hund perfekt"
+     }
+    },
+    {
+     "nome": "Vestuário — Kleidung rabatt",
+     "termos": {
+      "DE": "Kleidung rabatt"
+     }
+    }
+   ]
+  }
+ }
+}
