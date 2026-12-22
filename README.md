@@ -233,7 +233,7 @@ Abra uma sessão do Claude com este repositório e pergunte, por exemplo: "o que
 ## Mudar o perfil de uma loja
 
 O perfil (🛒 dropshipping, 🏷️ marca, 🏬 marketplace…) é automático, pelos sinais dos anúncios. Para corrigir uma loja,
-passe o mouse (ou toque) no ícone de perfil dela no painel → **✏️ Mudar perfil** e escolha o perfil, ou **Automático**
+passe o mouse (ou toque) no ícone de perfil dela no painel → **Mudar perfil** e escolha o perfil, ou **Automático**
 para voltar à classificação do sistema. A escolha fica em `perfis.json` (`{"perfis": {"site.com": "marca"}}`), vale para
 todos os segmentos e, ao salvar, o painel é refeito sozinho (sem gastar créditos), recalculando % dropshipping dos nichos,
 lojas candidatas e palavras-chave. Perfis aceitos: `dropshipping`, `provavel`, `marca`, `marketplace`, `app`, `leads`,

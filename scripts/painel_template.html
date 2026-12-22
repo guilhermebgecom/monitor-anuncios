@@ -907,7 +907,7 @@ function showPop(btn) {
   if (btn.dataset.tip !== undefined) {
     const hs = (btn.dataset.hosts || "").split(",").filter(Boolean).slice(0, 6);
     pop.innerHTML = `<div class="tipbody">${esc(btn.dataset.tip)}</div>` + (hs.length ? `<div class="profedit">${hs.map(h =>
-      `<button data-profedit="${esc(h)}">✏️ Mudar perfil${hs.length > 1 ? " de " + esc(h) : ""}</button>`).join("")}</div>` : "");
+      `<button data-profedit="${esc(h)}">Mudar perfil${hs.length > 1 ? " de " + esc(h) : ""}</button>`).join("")}</div>` : "");
     return placePop(btn);
   }
   const v = btn.dataset.lojas, i = v.lastIndexOf("|"), s = v.slice(0, i), k = v.slice(i + 1);
