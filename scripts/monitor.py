@@ -1006,8 +1006,9 @@ def cmd_mercado(con, a):
         sts = mcon.execute("SELECT * FROM stores WHERE segment=? AND market=1 AND coalesce(active,1)=1 "
                            "ORDER BY mord, country", (sid,)).fetchall()
         if only:
-            if "|" in only:
-                sts = [st for st in sts if st["name"] == only]
+            if "|" in only:    # um ou mais nomes completos, separados por ";"
+                names = {x.strip() for x in only.split(";") if x.strip()}
+                sts = [st for st in sts if st["name"] in names]
             else:
                 exact = [st for st in sts if st["name"].split("|")[-1] == only]
                 sts = exact or [st for st in sts if only in st["name"].split("|")[-1]]
