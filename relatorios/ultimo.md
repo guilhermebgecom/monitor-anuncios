@@ -297,7 +297,7 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Details: 15 de 16 anúncios com 30+ dias · 1 página(s) · 18 duplicações
-- MVVJKEFashion Women Winter Leather Wedges Knee Boots Waterproof…: 11 de 12 anúncios com 30+ dias · 1 página(s) · 12 duplicações
+- T210 T245 Soldering Iron Handle for JBC Soldering Station Iron…: 11 de 12 anúncios com 30+ dias · 1 página(s) · 12 duplicações
 - Shield labs for acne: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - NEW Mattress Clearance Sale: 5 de 5 anúncios com 30+ dias · 5 página(s) · 5 duplicações
 - Washing Tips Everyone Should Know: 3 de 3 anúncios com 30+ dias · 1 página(s) · 4 duplicações
