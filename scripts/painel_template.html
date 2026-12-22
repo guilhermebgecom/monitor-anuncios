@@ -976,6 +976,7 @@ document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hidePop(
 window.addEventListener("scroll", (e) => {
   const t = e.target;
   if (!popFor || (t && t.nodeType === 1 && (t.matches("input, textarea, select") || t.closest("#pop")))) return;
+  if (pop.matches(":hover")) return;          // mouse em cima do balão: continua aberto mesmo rolando a página
   hidePop(0);
 }, true);
 document.addEventListener("click", (ev) => {
