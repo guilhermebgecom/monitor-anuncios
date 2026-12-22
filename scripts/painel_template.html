@@ -679,7 +679,7 @@ const profIcons = (p) => {
   const seen = new Map();
   (p.lojas || []).forEach(l => { const pr = profOf(l.host); if (pr && !seen.has(pr.profile)) seen.set(pr.profile, { pr, hosts: [] }); if (pr) seen.get(pr.profile).hosts.push(l.host); });
   return [...seen.values()].map(({ pr, hosts }) => `<button class="prof has-tip" data-hosts="${esc(hosts.join(","))}" data-tip="${esc(`${pr.icon} ${pr.label}` +
-    (hosts.length > 1 || (p.lojas || []).length > 1 ? `\n${hosts.join(", ")}` : "") + (pr.reasons.length ? `\n• ${pr.reasons.join("\n• ")}` : ""))}">${pr.icon}</button>`).join("");
+    (pr.reasons.length ? `\n• ${pr.reasons.join("\n• ")}` : ""))}">${pr.icon}</button>`).join("");
 };
 // perfil (múltipla escolha): produto entra se alguma loja dele tem um dos perfis marcados
 const matchProf = (p) => !state.perfil.size || (p.lojas || []).some(l => state.perfil.has((profOf(l.host) || {}).profile));
