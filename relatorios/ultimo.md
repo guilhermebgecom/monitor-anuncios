@@ -1,4 +1,4 @@
-# Monitoramento de anúncios — 21/12/2026
+# Monitoramento de anúncios — 22/12/2026
 
 📊 **Planilha interativa:** https://guilhermebgecom.github.io/monitor-anuncios/
 
