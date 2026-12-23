@@ -1163,6 +1163,24 @@ def store_state(con, st):
             for kb, cb in items[i + 1:]:
                 if fz_find(ka) != fz_find(kb) and core_similar(ca, cb):
                     fz[fz_find(kb)] = fz_find(ka)
+    # páginas de funil (/pages/…-lis-3, advertorial) do mesmo site com o MESMO texto de anúncio que um produto:
+    # é o mesmo produto anunciado com landing pages diferentes. Texto que liga 2+ produtos (/products/) não junta nada.
+    sig_keys = defaultdict(set)
+    for r in con.execute("""SELECT ap.product_key, a.title, a.body FROM ad_products ap JOIN ads a ON a.ad_id=ap.ad_id
+                            WHERE ap.store_id=?""", (st["id"],)):
+        txt = re.sub(r"\s+", " ", f"{r['title'] or ''} {r['body'] or ''}").strip().lower()
+        if len(txt) >= 60:
+            sig_keys[(r["product_key"].split("/")[0], txt)].add(fz_find(rep0(r["product_key"])))
+    for (_, _), ks in sig_keys.items():
+        prods = {k for k in ks if "/products/" in k}
+        if len(ks) < 2 or len(prods) > 1 or not any(FUNNEL_PATH.search("/" + k.split("/", 1)[-1]) for k in ks):
+            continue
+        root = fz_find(next(iter(prods)) if prods else sorted(ks)[0])
+        for k in ks:
+            if fz_find(k) != root:
+                if "/products/" in fz_find(k) and "/products/" in root:
+                    continue
+                fz[fz_find(k)] = root
     rep = lambda k: fz_find(rep0(k))  # noqa: E731
     # amostras diferentes entre coletas (ex.: 150 na 1ª varredura, 100 depois): compara só o top comum
     caps = [r["max_ads"] for r in daily if "max_ads" in r.keys()]
