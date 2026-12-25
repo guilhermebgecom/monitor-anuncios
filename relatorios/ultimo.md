@@ -233,14 +233,14 @@ Coleta: **2026-12-25** · comparada com 2026-12-24
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **alphagear.us** (~1.245 ativos na Biblioteca) — anúncios 73 → 75 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 78× · aparece em 2 palavras-chave · 75 anúncios na amostra · anúncio mais antigo: 93 dias
-2. **possiblemay.com** (~3.056 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 22 em 3 coletas · 🔁 criativos duplicados 22× · 22 anúncios na amostra · anúncio mais antigo: 2 dias
-3. **coolinastore.com** (~2.485 ativos na Biblioteca) — anúncios 38 → 43 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 370× · 43 anúncios na amostra · anúncio mais antigo: 156 dias
-4. **toolsons.com** (~293 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 320× · aparece em 2 palavras-chave · 20 anúncios na amostra · anúncio mais antigo: 108 dias
-5. **reactiveoutdoor.com** (~897 ativos na Biblioteca) — 1 produto escalando · anúncios 5 → 7 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 195 dias
-6. **hatoriknives.com** (~806 ativos na Biblioteca) — anúncios 8 → 9 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 16× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 111 dias
-7. **blessede.com** (~700 ativos na Biblioteca) — 🔁 criativos duplicados 12× · aparece em 3 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 16 dias
-8. **apebornfitness.com** (~837 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 11× · 5 anúncios na amostra · anúncio mais antigo: 91 dias
+1. **alphagear.us** (~1.265 ativos na Biblioteca) — anúncios 73 → 75 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 78× · aparece em 2 palavras-chave · 75 anúncios na amostra · anúncio mais antigo: 93 dias
+2. **possiblemay.com** (~4.302 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 22 em 3 coletas · 🔁 criativos duplicados 22× · 22 anúncios na amostra · anúncio mais antigo: 2 dias
+3. **coolinastore.com** (~2.558 ativos na Biblioteca) — anúncios 38 → 43 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 370× · 43 anúncios na amostra · anúncio mais antigo: 156 dias
+4. **toolsons.com** (~203 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 320× · aparece em 2 palavras-chave · 20 anúncios na amostra · anúncio mais antigo: 108 dias
+5. **reactiveoutdoor.com** (~863 ativos na Biblioteca) — 1 produto escalando · anúncios 5 → 7 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 195 dias
+6. **hatoriknives.com** (~791 ativos na Biblioteca) — anúncios 8 → 9 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 16× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 111 dias
+7. **blessede.com** (~747 ativos na Biblioteca) — 🔁 criativos duplicados 12× · aparece em 3 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 16 dias
+8. **apebornfitness.com** (~771 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 11× · 5 anúncios na amostra · anúncio mais antigo: 91 dias
 9. **tryterrashell.com** (~8.121 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 23 dias
 10. **olvenrix.com** (~320 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 19× · 9 anúncios na amostra · anúncio mais antigo: 36 dias
 
@@ -374,15 +374,15 @@ Coleta: **2026-12-25** · comparada com 2026-12-24
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **onuia.com** (~652 ativos na Biblioteca) — 1 produto escalando · anúncios 6 → 10 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 30× · aparece em 3 palavras-chave · 10 anúncios na amostra · anúncio mais antigo: 59 dias
-2. **emmafy.com** (~19.227 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 18× · aparece em 4 palavras-chave · 16 anúncios na amostra · anúncio mais antigo: 501 dias
-3. **halara.com** (~3.404 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 437 dias
-4. **trykivora.co** (~332 ativos na Biblioteca) — aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 70 dias
-5. **tryravine.com** (~9.840 ativos na Biblioteca) — anúncios 3 → 4 em 3 coletas · 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 97 dias
-6. **frostbuddy.com** (~3.208 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 176 dias
-7. **krazyklean.com** (~608 ativos na Biblioteca) — anúncios 4 → 5 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 222 dias
-8. **lainly.com** (~2.294 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 451 dias
-9. **chefpreserve.com** — ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 39 dias
+1. **onuia.com** (~705 ativos na Biblioteca) — 1 produto escalando · anúncios 6 → 10 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 30× · aparece em 3 palavras-chave · 10 anúncios na amostra · anúncio mais antigo: 59 dias
+2. **emmafy.com** (~21.016 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 18× · aparece em 4 palavras-chave · 16 anúncios na amostra · anúncio mais antigo: 501 dias
+3. **halara.com** (~5.837 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 437 dias
+4. **trykivora.co** (~336 ativos na Biblioteca) — aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 70 dias
+5. **tryravine.com** (~9.903 ativos na Biblioteca) — anúncios 3 → 4 em 3 coletas · 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 97 dias
+6. **frostbuddy.com** (~3.257 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 176 dias
+7. **krazyklean.com** (~607 ativos na Biblioteca) — anúncios 4 → 5 em 3 coletas · ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 222 dias
+8. **lainly.com** (~2.316 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 451 dias
+9. **chefpreserve.com** (~3.057 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 39 dias
 10. **mellowsleep.com** (~50.001 ativos na Biblioteca) — 📄 anuncia por 3 páginas · 🔁 criativos duplicados 14× · aparece em 2 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 333 dias
 
 # 🇪🇺 Europa
