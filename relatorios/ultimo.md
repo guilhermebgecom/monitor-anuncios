@@ -120,7 +120,7 @@ Coleta: **2026-12-26** · comparada com 2026-12-25
 - Stealth wallet: 6 de 10 anúncios com 30+ dias · 1 página(s) · 18 duplicações
 - Multi function universal socket wrench tool universal maintenance tool: 5 de 5 anúncios com 30+ dias · 2 página(s) · 17 duplicações
 - Creator 5 launch: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
-- Butterfly Mini, single-head, 15-needle, commercial embroidery machine: 3 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
+- Butterfly SUMO, single-head, 15-needle, commercial embroidery machine: 3 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
 
 ## Nookvely
 
