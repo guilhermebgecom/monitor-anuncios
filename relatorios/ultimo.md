@@ -1,4 +1,4 @@
-# Monitoramento de anúncios — 29/12/2026
+# Monitoramento de anúncios — 30/12/2026
 
 📊 **Planilha interativa:** https://guilhermebgecom.github.io/monitor-anuncios/
 
@@ -6,63 +6,65 @@
 
 ## Acssart
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 149 (a Biblioteca indica ~2902 ativos)
-- **Produtos anunciados:** 68 (-1)
+- **Anúncios na amostra:** 149 (a Biblioteca indica ~3361 ativos)
+- **Produtos anunciados:** 68 (+0)
 
 **🚀 Possível início de escala:**
 
 - Lockable savings notebook: 2 → 5 anúncios
-- Retractable stainless steel stove gap covers: 1 → 3 anúncios
+- Nylon universal cable tie buckle: 0 → 3 anúncios
+- Universal socket: 2 → 4 anúncios
+- Needle free non slip bed sheet grippers: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Twist drill bit set power tool accessories: 7 de 12 anúncios com 30+ dias · 2 página(s) · 23 duplicações
+- Multilayer spring onion scissors: 4 de 6 anúncios com 30+ dias · 3 página(s) · 16 duplicações
 - Lockable savings notebook: 4 de 5 anúncios com 30+ dias · 3 página(s) · 14 duplicações
 - 2 in 1 kitchen scissors: 4 de 4 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - 12 month celtic birthstone necklace: 4 de 4 anúncios com 30+ dias · 1 página(s) · 13 duplicações
-- Heavy duty toilet seat fastener bolt kit: 3 de 6 anúncios com 30+ dias · 4 página(s) · 10 duplicações
 
 ## Alessntials
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1882 ativos)
-- **Produtos anunciados:** 66 (+0)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~2272 ativos)
+- **Produtos anunciados:** 65 (-1)
 
 **🚀 Possível início de escala:**
 
-- Solar bug zapper outdoor: 0 → 8 anúncios
-- Self adjusting ratchet water pump pliers: 1 → 4 anúncios
-- 3 in 1 pneumatic tube release pliers: 1 → 3 anúncios
+- Ai smart tri mode voice typing mouse: 2 → 7 anúncios
+- Automotive dent repair tool kit: 3 → 7 anúncios
+- Magnetic cup holder phone mount: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Solar bug zapper outdoor: 8 de 8 anúncios com 30+ dias · 1 página(s) · 86 duplicações
 - Non stick frying pan: 3 de 3 anúncios com 30+ dias · 2 página(s) · 3 duplicações
+- Solar bug zapper outdoor: 3 de 3 anúncios com 30+ dias · 1 página(s) · 42 duplicações
 - Heated eye massager with music: 3 de 3 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## 🔎 Car gadget free shipping (palavra-chave: car gadget free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 148 (a Biblioteca indica ~773 ativos)
-- **Produtos anunciados:** 49 (-1)
+- **Anúncios na amostra:** 148 (a Biblioteca indica ~806 ativos)
+- **Produtos anunciados:** 47 (-3)
 
 **🚀 Possível início de escala:**
 
-- Portable turbo fan: 2 → 6 anúncios
-- Stay pain-free everyday: 1 → 4 anúncios
-- Before The Next Blackout: 1 → 3 anúncios
+- Usa favorite XXL 24x16 inches: 0 → 8 anúncios
+- Portable turbo fan: 4 → 7 anúncios
+- Stay pain-free everyday: 2 → 5 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Tracking cards: 12 de 25 anúncios com 30+ dias · 5 página(s) · 39 duplicações
-- Say goodbye to freezing morning drives: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- Tracking cards: 13 de 26 anúncios com 30+ dias · 6 página(s) · 40 duplicações
+- Usa favorite XXL 24x16 inches: 8 de 8 anúncios com 30+ dias · 1 página(s) · 14 duplicações
+- Rechargeable smart tag: 6 de 14 anúncios com 30+ dias · 2 página(s) · 16 duplicações
 - I Brought 3 Pairs of Glasses and Still Missed the Moment: 5 de 10 anúncios com 30+ dias · 2 página(s) · 21 duplicações
-- Rechargeable smart tag: 3 de 14 anúncios com 30+ dias · 2 página(s) · 16 duplicações
-- 5 reasons why bf pdp: 3 de 4 anúncios com 30+ dias · 2 página(s) · 7 duplicações
+- Delta series 2 smartwatch: 3 de 3 anúncios com 30+ dias · 2 página(s) · 3 duplicações
 
 ## Cresomall
 
@@ -73,63 +75,65 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Eigoods
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~6378 ativos)
-- **Produtos anunciados:** 85 (+0)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~7312 ativos)
+- **Produtos anunciados:** 86 (+1)
 
 **🚀 Possível início de escala:**
 
-- Illuminated cross shado w projection la: 0 → 3 anúncios
-- Micr ofiber car winds hield cleaning tool with extendable handle: 3 → 5 anúncios
-- Stainless steel long handle dessert spoon: 2 → 4 anúncios
+- USB jesus virgin m ary p roj ection light: 0 → 3 anúncios
 - Lightw eight baby car riers: 2 → 4 anúncios
-- Knitted ya rn du ckbill cap: 2 → 4 anúncios
-- Cre dit c ard skin vinyl stickers: 1 → 3 anúncios
+- Kraft spiral notebook wit h pocke t pages: 1 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Stainless steel long handle dessert spoon: 4 de 4 anúncios com 30+ dias · 1 página(s) · 10 duplicações
-- Funny 3D grumpy old m an ski mask: 4 de 4 anúncios com 30+ dias · 2 página(s) · 6 duplicações
+- Stainless steel long handle dessert spoon: 4 de 5 anúncios com 30+ dias · 2 página(s) · 11 duplicações
 - Lightw eight baby car riers: 4 de 4 anúncios com 30+ dias · 2 página(s) · 8 duplicações
 - HD color screen intelligent noise reduction ai translation headphones: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 - Knitted ya rn du ckbill cap: 4 de 4 anúncios com 30+ dias · 2 página(s) · 6 duplicações
+- Women s wi de brim sun visor hat: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 
 ## Lifesparking
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1525 ativos)
-- **Produtos anunciados:** 71 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1898 ativos)
+- **Produtos anunciados:** 72 (+1)
 
 **🚀 Possível início de escala:**
 
-- Stainless steel floor drain filter: 5 → 8 anúncios
-- Interactive bouncing duck dog toy: 2 → 4 anúncios
-- Glass film cleaning brush: 1 → 3 anúncios
+- Stainless steel floor drain filter: 5 → 9 anúncios
+- Extendable crevice gap cleaning brush: 0 → 3 anúncios
+- No buckle belt: 0 → 3 anúncios
+- Magnetic phone holder for car: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Color screen noise canceling translation headphones: 11 de 11 anúncios com 30+ dias · 1 página(s) · 18 duplicações
-- Heavy duty grill frying pan cleaner: 9 de 9 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Engine catalytic converter cleaner: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
-- Anti slip threaded tire inflator adapter: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
+- Color screen noise canceling translation headphones: 10 de 10 anúncios com 30+ dias · 1 página(s) · 17 duplicações
+- Heavy duty grill frying pan cleaner: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- Anti slip threaded tire inflator adapter: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
+- Engine catalytic converter cleaner: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 - Multifunction elastic yoga resistance band: 5 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
 
 ## 🔎 Multi tool free shipping (palavra-chave: multi tool free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1516 ativos)
-- **Produtos anunciados:** 68 (-11)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1377 ativos)
+- **Produtos anunciados:** 71 (+1)
+
+**🚀 Possível início de escala:**
+
+- Stealth wallet: 9 → 15 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Multitool set: 39 de 40 anúncios com 30+ dias · 1 página(s) · 652 duplicações
-- Stealth wallet: 5 de 9 anúncios com 30+ dias · 1 página(s) · 17 duplicações
-- Multi function universal socket wrench tool universal maintenance tool: 5 de 5 anúncios com 30+ dias · 2 página(s) · 21 duplicações
+- Multitool set: 21 de 22 anúncios com 30+ dias · 1 página(s) · 264 duplicações
+- Stealth wallet: 8 de 15 anúncios com 30+ dias · 1 página(s) · 34 duplicações
+- Multi function universal socket wrench tool universal maintenance tool: 5 de 5 anúncios com 30+ dias · 2 página(s) · 17 duplicações
 - Creator 5 launch: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
-- Butterfly Mini, single-head, 15-needle, commercial embroidery machine: 3 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
+- Butterfly SUMO, single-head, 15-needle, commercial embroidery machine: 3 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
 
 ## Nookvely
 
@@ -160,22 +164,22 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Sakerplus
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~7569 ativos)
-- **Produtos anunciados:** 97 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~7524 ativos)
+- **Produtos anunciados:** 95 (-2)
 
 **🚀 Possível início de escala:**
 
-- Heated eye massager with music: 3 → 5 anúncios
+- Adjustable house floor jacks 4 pack: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Portable welding machine: 8 de 8 anúncios com 30+ dias · 3 página(s) · 12 duplicações
-- 304 stainless steel pot lid ladle holder rack: 5 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
-- Digital tpms reset gauge tool: 5 de 5 anúncios com 30+ dias · 4 página(s) · 5 duplicações
 - Precision wood router slotting guide bracket: 4 de 4 anúncios com 30+ dias · 1 página(s) · 6 duplicações
+- Heavy duty folding tire step: 4 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
 - Lithium battery inverter: 4 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
+- Heated eye massager with music: 3 de 5 anúncios com 30+ dias · 2 página(s) · 5 duplicações
 
 ## Storevibee
 
@@ -186,160 +190,166 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## 🔎 Tool gadget free shipping (palavra-chave: tool gadget free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~506 ativos)
-- **Produtos anunciados:** 48 (-2)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~512 ativos)
+- **Produtos anunciados:** 48 (-1)
 
 **🚀 Possível início de escala:**
 
-- Portable turbo fan: 2 → 5 anúncios
+- Portable turbo fan: 3 → 7 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
+- Delta series 2 smartwatch: 11 de 16 anúncios com 30+ dias · 4 página(s) · 16 duplicações
 - UP TO $220 OFF: 11 de 14 anúncios com 30+ dias · 5 página(s) · 14 duplicações
-- Delta series 2 smartwatch: 10 de 15 anúncios com 30+ dias · 4 página(s) · 15 duplicações
-- Bogo free watch: 9 de 14 anúncios com 30+ dias · 3 página(s) · 14 duplicações
+- Bogo free watch: 10 de 15 anúncios com 30+ dias · 3 página(s) · 16 duplicações
 - Raptor pro watch: 8 de 10 anúncios com 30+ dias · 5 página(s) · 12 duplicações
 - Chief smartwatch: 6 de 10 anúncios com 30+ dias · 4 página(s) · 12 duplicações
 
 ## 🔎 Tool set free shipping (palavra-chave: tool set free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~4462 ativos)
-- **Produtos anunciados:** 62 (-4)
-
-**🚀 Possível início de escala:**
-
-- Multitool set: 14 → 23 anúncios
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~4350 ativos)
+- **Produtos anunciados:** 68 (+6)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Multitool set: 22 de 23 anúncios com 30+ dias · 1 página(s) · 476 duplicações
-- Meta offer 2new: 16 de 20 anúncios com 30+ dias · 2 página(s) · 86 duplicações
-- Create Threads Where Screws Fail: 6 de 9 anúncios com 30+ dias · 1 página(s) · 19 duplicações
+- Meta offer 2new: 17 de 23 anúncios com 30+ dias · 2 página(s) · 98 duplicações
+- Multitool set: 17 de 18 anúncios com 30+ dias · 1 página(s) · 281 duplicações
 - Motorcycle special offer save 50 free shipping: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
-- 6 reasons the man who wants nothing will love: 3 de 22 anúncios com 30+ dias · 2 página(s) · 293 duplicações
+- 6 reasons the man who wants nothing will love: 3 de 19 anúncios com 30+ dias · 1 página(s) · 236 duplicações
+- Twist drill bit set power tool accessories: 3 de 4 anúncios com 30+ dias · 2 página(s) · 9 duplicações
 
 ## 🔎 Woodworking tools free shipping (palavra-chave: woodworking tools free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~157 ativos)
-- **Produtos anunciados:** 30 (-16)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~156 ativos)
+- **Produtos anunciados:** 30 (-14)
 
 **🚀 Possível início de escala:**
 
-- Cobalt drill bit set: 50 → 78 anúncios
+- High speed precision wood polishing pad for angle grinders: 2 → 12 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Free Shipping to Power Your Projects: 4 de 10 anúncios com 30+ dias · 1 página(s) · 21 duplicações
 - Plane chisel sharpening system: 3 de 22 anúncios com 30+ dias · 1 página(s) · 26 duplicações
-- 2E6X6 Air Ride Suspension Bag Double convolute rubber airspring…: 3 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
+- Bowl Gouge Set Woodworking Knife Bowl Chisel Round Knife Wood…: 3 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 
 ## 🎯 Lojas candidatas ao monitor
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **alphagear.us** (~1.263 ativos na Biblioteca) — ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 78× · aparece em 2 palavras-chave · 74 anúncios na amostra · anúncio mais antigo: 95 dias
-2. **possiblemay.com** (~10.813 ativos na Biblioteca) — 1 produto escalando · anúncios 29 → 52 em 3 coletas · 🔁 criativos duplicados 76× · 52 anúncios na amostra · anúncio mais antigo: 5 dias
-3. **toolsons.com** (~515 ativos na Biblioteca) — anúncios 36 → 56 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 1065× · aparece em 2 palavras-chave · 56 anúncios na amostra · anúncio mais antigo: 229 dias
-4. **coolinastore.com** (~2.556 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 397× · 44 anúncios na amostra · anúncio mais antigo: 159 dias
-5. **protectivemethod.com** (~4.347 ativos na Biblioteca) — 1 produto escalando · anúncios 7 → 9 em 3 coletas · 📄 anuncia por 5 páginas · 9 anúncios na amostra · anúncio mais antigo: 3 dias
-6. **ivyever.com** (~556 ativos na Biblioteca) — 1 produto escalando · anúncios 2 → 6 em 3 coletas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 7 dias
-7. **offers.hike-footwear.com** (~1.942 ativos na Biblioteca) — 1 produto escalando · anúncios 1 → 4 em 3 coletas · 4 anúncios na amostra · anúncio mais antigo: 5 dias
-8. **olvenrix.com** (~392 ativos na Biblioteca) — anúncios 9 → 10 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 21× · 10 anúncios na amostra · anúncio mais antigo: 39 dias
-9. **rescuaid.com** (~9.428 ativos na Biblioteca) — anúncios 4 → 5 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 31 dias
-10. **apebornfitness.com** (~774 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 11× · 5 anúncios na amostra · anúncio mais antigo: 94 dias
+1. **alphagear.us** (~1.263 ativos na Biblioteca) — anúncios 74 → 77 em 3 coletas · ⏳ 6 produtos consolidados · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 82× · aparece em 2 palavras-chave · 77 anúncios na amostra · anúncio mais antigo: 98 dias
+2. **coolinastore.com** (~2.556 ativos na Biblioteca) — anúncios 44 → 45 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 361× · 45 anúncios na amostra · anúncio mais antigo: 161 dias
+3. **protectivemethod.com** (~4.347 ativos na Biblioteca) — 2 produtos escalando · anúncios 6 → 12 em 3 coletas · 📄 anuncia por 7 páginas · 🔁 criativos duplicados 12× · 12 anúncios na amostra · anúncio mais antigo: 5 dias
+4. **toolsons.com** (~515 ativos na Biblioteca) — anúncios 34 → 35 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 532× · aparece em 2 palavras-chave · 35 anúncios na amostra · anúncio mais antigo: 231 dias
+5. **possiblemay.com** (~10.813 ativos na Biblioteca) — 📄 anuncia por 3 páginas · 🔁 criativos duplicados 35× · 35 anúncios na amostra · anúncio mais antigo: 3 dias
+6. **ivyever.com** (~556 ativos na Biblioteca) — 1 produto escalando · anúncios 4 → 7 em 3 coletas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 9 dias
+7. **jeavercloth.com** (~240 ativos na Biblioteca) — 1 produto escalando · ⏳ 1 produto consolidado · 🔁 criativos duplicados 14× · 8 anúncios na amostra · anúncio mais antigo: 112 dias
+8. **hatoriknives.com** (~892 ativos na Biblioteca) — anúncios 8 → 9 em 3 coletas · ⏳ 2 produtos consolidados · 🔁 criativos duplicados 15× · aparece em 2 palavras-chave · 9 anúncios na amostra · anúncio mais antigo: 116 dias
+9. **acourtchase.net** — 1 produto escalando · anúncios 1 → 3 em 2 coletas · 📄 anuncia por 3 páginas · 3 anúncios na amostra · anúncio mais antigo: 2 dias
+10. **taveriax.com** — 1 produto escalando · 📄 anuncia por 6 páginas · 6 anúncios na amostra · anúncio mais antigo: 1 dia
 
 # 🇺🇸 EUA
 
 ## 🔎 Buy 2 get 1 free (palavra-chave: Buy 2 get 1 free)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 73 (-1)
+- **Produtos anunciados:** 72 (-2)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Limited-time deals: 10 de 10 anúncios com 30+ dias · 2 página(s) · 10 duplicações
+- Limited-time deals: 12 de 12 anúncios com 30+ dias · 1 página(s) · 12 duplicações
 - Special skincare trio: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
 - All: 6 de 6 anúncios com 30+ dias · 1 página(s) · 8 duplicações
-- Limited-time deals: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
+- Watches: 6 de 6 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - Chen 10 reasons people over 50 feet b1g2: 5 de 5 anúncios com 30+ dias · 1 página(s) · 18 duplicações
 
 ## 🔎 Flash sale (palavra-chave: Flash sale)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 103 (-2)
+- **Produtos anunciados:** 105 (+1)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Give the Ultimate Gift Their Life, Their Story, Your Book: 12 de 12 anúncios com 30+ dias · 1 página(s) · 18 duplicações
 - Gofree the roomiest crossbody: 8 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
-- Non-Toxic Titanium Pan: 4 de 4 anúncios com 30+ dias · 1 página(s) · 6 duplicações
 - Flash Sale! Don’t Miss Out!: 4 de 4 anúncios com 30+ dias · 2 página(s) · 4 duplicações
-- Clean Energy, All-Day: 3 de 3 anúncios com 30+ dias · 1 página(s) · 60 duplicações
+- Tiktok bestseller radiant blowout routine set: 3 de 3 anúncios com 30+ dias · 1 página(s) · 5 duplicações
+- Clean Energy, All-Day: 3 de 3 anúncios com 30+ dias · 1 página(s) · 69 duplicações
 
 ## 🔎 Free shipping (palavra-chave: Free shipping)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 102 (-3)
+- **Produtos anunciados:** 102 (-4)
+
+**🚀 Possível início de escala:**
+
+- Sea moss gel trueseamoss: 1 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Buy tires now, pay over time: 10 de 10 anúncios com 30+ dias · 1 página(s) · 14 duplicações
-- Wmt004 1: 8 de 12 anúncios com 30+ dias · 1 página(s) · 13 duplicações
-- Limited-time deals: 6 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
+- Wmt004 1: 9 de 12 anúncios com 30+ dias · 1 página(s) · 13 duplicações
+- Limited-time deals: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
+- Limited-time deals: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 - 50% off Your First Month: 4 de 4 anúncios com 30+ dias · 1 página(s) · 4 duplicações
-- Shop iHerb and save: 3 de 3 anúncios com 30+ dias · 1 página(s) · 4 duplicações
 
 ## 🔎 Huge sale (palavra-chave: Huge sale)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~46905 ativos)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
 - **Produtos anunciados:** 96 (-2)
-
-**🚀 Possível início de escala:**
-
-- Alphabet bundle: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Details: 15 de 16 anúncios com 30+ dias · 2 página(s) · 19 duplicações
 - DC3-6V USB Low Noise Brushless Motor Pump120L H Mini Micro…: 11 de 11 anúncios com 30+ dias · 1 página(s) · 11 duplicações
-- Shield labs for acne: 7 de 8 anúncios com 30+ dias · 1 página(s) · 8 duplicações
+- Shield labs for acne: 6 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - 2026 Arctic Cat Prowler Limited Crew: 5 de 6 anúncios com 30+ dias · 5 página(s) · 6 duplicações
 - America's 1 Laundry Detergent Sheet: 4 de 4 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## Rushbat
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1126 ativos)
-- **Produtos anunciados:** 35 (-1)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~884 ativos)
+- **Produtos anunciados:** 33 (-2)
+
+**🚀 Possível início de escala:**
+
+- No drill curtain rod brackets: 8 → 14 anúncios
+- Retractable stainless steel stove gap covers: 5 → 11 anúncios
+- Day and night anti glare car windshield visor: 4 → 8 anúncios
+- Nano ceramic coating agent: 0 → 4 anúncios
+- Wooden mixer slider with storage: 5 → 8 anúncios
+- Interactive bouncing duck dog toy: 0 → 3 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Multifunctional car wash tool: 22 de 22 anúncios com 30+ dias · 1 página(s) · 79 duplicações
-- Weather stripping door seal strip: 12 de 14 anúncios com 30+ dias · 1 página(s) · 14 duplicações
-- Collapsible portable LED camping lantern: 4 de 11 anúncios com 30+ dias · 1 página(s) · 22 duplicações
-- No drill curtain rod brackets: 3 de 7 anúncios com 30+ dias · 4 página(s) · 7 duplicações
+- Weather stripping door seal strip: 16 de 18 anúncios com 30+ dias · 1 página(s) · 18 duplicações
+- Multifunctional car wash tool: 14 de 14 anúncios com 30+ dias · 1 página(s) · 26 duplicações
+- Wooden mixer slider with storage: 8 de 8 anúncios com 30+ dias · 1 página(s) · 13 duplicações
+- No drill curtain rod brackets: 5 de 14 anúncios com 30+ dias · 4 página(s) · 17 duplicações
+- Collapsible portable LED camping lantern: 5 de 12 anúncios com 30+ dias · 1 página(s) · 16 duplicações
 
 ## 🔎 Sale ends today (palavra-chave: Sale ends today)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
 - **Anúncios na amostra:** 150 (a Biblioteca indica ~50001 ativos)
-- **Produtos anunciados:** 112 (-1)
+- **Produtos anunciados:** 109 (-3)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
@@ -350,16 +360,20 @@ Coleta: **2026-12-29** · comparada com 2026-12-28
 
 ## 🔎 Spring Sale (palavra-chave: Spring Sale)
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~25499 ativos)
-- **Produtos anunciados:** 96 (+3)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~25532 ativos)
+- **Produtos anunciados:** 89 (-8)
+
+**🚀 Possível início de escala:**
+
+- Sea moss gel trueseamoss: 9 → 15 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- Sea moss gel trueseamoss: 8 de 9 anúncios com 30+ dias · 1 página(s) · 15 duplicações
+- Sea moss gel trueseamoss: 14 de 15 anúncios com 30+ dias · 1 página(s) · 22 duplicações
 - Shield labs for acne: 8 de 8 anúncios com 30+ dias · 1 página(s) · 9 duplicações
-- Cloud topper: 6 de 6 anúncios com 30+ dias · 2 página(s) · 25 duplicações
+- Cloud topper: 5 de 5 anúncios com 30+ dias · 1 página(s) · 17 duplicações
 - Spring Sale Up to 50% Off: 4 de 4 anúncios com 30+ dias · 1 página(s) · 13 duplicações
 - Best pillow side sleepers neck pain v1a: 3 de 3 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 
@@ -367,16 +381,16 @@ Coleta: **2026-12-29** · comparada com 2026-12-28
 
 _Lojas 🛒 dropshipping encontradas nas buscas por palavra-chave que ainda não são monitoradas._
 
-1. **emmafy.com** (~21.560 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 6 páginas · 🔁 criativos duplicados 16× · aparece em 4 palavras-chave · 15 anúncios na amostra · anúncio mais antigo: 504 dias
-2. **onuia.com** (~645 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 27× · aparece em 3 palavras-chave · 8 anúncios na amostra · anúncio mais antigo: 62 dias
-3. **halara.com** (~6.408 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 440 dias
-4. **trykivora.co** (~406 ativos na Biblioteca) — aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 73 dias
-5. **frostbuddy.com** (~3.279 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 179 dias
-6. **tryravine.com** (~10.333 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 100 dias
-7. **eskiin.com** (~742 ativos na Biblioteca) — anúncios 3 → 4 em 3 coletas · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 41 dias
-8. **lainly.com** (~2.347 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 454 dias
-9. **chefpreserve.com** (~2.790 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 11× · aparece em 2 palavras-chave · 5 anúncios na amostra · anúncio mais antigo: 42 dias
-10. **golfinea.store** (~173 ativos na Biblioteca) — anúncios 1 → 3 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 13× · 3 anúncios na amostra · anúncio mais antigo: 153 dias
+1. **emmafy.com** (~21.560 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 5 páginas · 🔁 criativos duplicados 15× · aparece em 3 palavras-chave · 14 anúncios na amostra · anúncio mais antigo: 506 dias
+2. **onuia.com** (~645 ativos na Biblioteca) — ⏳ 1 produto consolidado · 🔁 criativos duplicados 18× · aparece em 3 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 64 dias
+3. **trykivora.co** (~406 ativos na Biblioteca) — ⏳ 1 produto consolidado · aparece em 4 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 75 dias
+4. **apebornfitness.com** (~774 ativos na Biblioteca) — anúncios 3 → 4 em 3 coletas · ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 96 dias
+5. **halara.com** (~6.408 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 7 anúncios na amostra · anúncio mais antigo: 442 dias
+6. **track.tryrosabella.com** (~4.303 ativos na Biblioteca) — anúncios 2 → 4 em 3 coletas · 📄 anuncia por 3 páginas · 🔁 criativos duplicados 12× · aparece em 2 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 41 dias
+7. **frostbuddy.com** (~3.279 ativos na Biblioteca) — ⏳ 1 produto consolidado · 📄 anuncia por 3 páginas · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 181 dias
+8. **eskiin.com** (~742 ativos na Biblioteca) — anúncios 2 → 4 em 3 coletas · aparece em 3 palavras-chave · 4 anúncios na amostra · anúncio mais antigo: 43 dias
+9. **chefpreserve.com** (~2.790 ativos na Biblioteca) — anúncios 5 → 6 em 3 coletas · ⏳ 1 produto consolidado · 🔁 criativos duplicados 12× · aparece em 2 palavras-chave · 6 anúncios na amostra · anúncio mais antigo: 44 dias
+10. **tryravine.com** (~10.333 ativos na Biblioteca) — 📄 anuncia por 3 páginas · aparece em 3 palavras-chave · 3 anúncios na amostra · anúncio mais antigo: 102 dias
 
 # 🇪🇺 Europa
 
@@ -389,39 +403,37 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Freudewing
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~1662 ativos)
-- **Produtos anunciados:** 91 (+0)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~1755 ativos)
+- **Produtos anunciados:** 84 (-7)
 
 **🚀 Possível início de escala:**
 
-- Ultra st rke magnetisches kupfer armband: 2 → 8 anúncios
-- Nachrichten hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 3 → 6 anúncios
-- Neuigkeiten datenschutz rollstempel: 1 → 4 anúncios
-- Nachrichten elektrischer knoblauchzerkleinerer f r den haushalt: 0 → 3 anúncios
-- Nachrichten 100 tage sparherausforderungs ordner: 3 → 5 anúncios
+- Ultra st rke magnetisches kupfer armband: 5 → 8 anúncios
+- Verr ckte wildente hundespielzeug: 5 → 8 anúncios
+- Bodenablauffilter aus edelstahl: 2 → 4 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Ultra st rke magnetisches kupfer armband: 8 de 8 anúncios com 30+ dias · 2 página(s) · 8 duplicações
-- Nachrichten 100 tage sparherausforderungs ordner: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
-- Nachrichten hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 4 de 6 anúncios com 30+ dias · 4 página(s) · 6 duplicações
-- Nachrichten zahnpasta mit lang anhaltender frische: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
-- Nachrichten professionelles haustier pflegewerkzeug: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
+- Nachricht HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 8 de 8 anúncios com 30+ dias · 2 página(s) · 8 duplicações
+- Nachrichten hochbelastbares befestigungsset f r toilettensitze aus edelstahl: 3 de 6 anúncios com 30+ dias · 3 página(s) · 6 duplicações
+- Bodenablauffilter aus edelstahl: 3 de 4 anúncios com 30+ dias · 3 página(s) · 4 duplicações
+- Open ear clip on bluetooth kopfh rer: 3 de 3 anúncios com 30+ dias · 1 página(s) · 3 duplicações
 
 ## Laboutiqueducollier
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 126 (a Biblioteca indica ~1543 ativos)
+- **Anúncios na amostra:** 125 (a Biblioteca indica ~1533 ativos)
 - **Produtos anunciados:** 7 (+0)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
-- We're Sorry: 36 de 72 anúncios com 30+ dias · 6 página(s) · 99 duplicações
-- Black Friday 50% OFF!!: 28 de 34 anúncios com 30+ dias · 4 página(s) · 66 duplicações
-- Mom cried: 6 de 11 anúncios com 30+ dias · 5 página(s) · 11 duplicações
+- We're Sorry: 48 de 74 anúncios com 30+ dias · 6 página(s) · 101 duplicações
+- Black Friday 50% OFF!!: 28 de 33 anúncios com 30+ dias · 4 página(s) · 64 duplicações
+- Mom cried: 5 de 9 anúncios com 30+ dias · 4 página(s) · 9 duplicações
 - JAKE ジェイク: 4 de 6 anúncios com 30+ dias · 3 página(s) · 6 duplicações
 
 ## Novastorex
@@ -451,25 +463,26 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Schickort
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 148 (a Biblioteca indica ~4309 ativos)
-- **Produtos anunciados:** 66 (+0)
+- **Anúncios na amostra:** 148 (a Biblioteca indica ~4140 ativos)
+- **Produtos anunciados:** 62 (-4)
 
 **🚀 Possível início de escala:**
 
-- Selbstklebende spiegel wandfliesen: 0 → 5 anúncios
-- Verstellbarer haltungskorrektor: 0 → 4 anúncios
-- Universeller auszieher f r abgebrochene rohre: 0 → 3 anúncios
-- Kraft spiralnotizbuch mit taschinhalten: 0 → 3 anúncios
+- Neuigkeiten kordel und seilspann und ziehwerkzeug: 2 → 7 anúncios
+- Intelligente LED k rperbewegungsmelder leuchte: 1 → 5 anúncios
+- Bodenreparatur poliermittel: 0 → 3 anúncios
+- Anti vibrations unterst tzung: 0 → 3 anúncios
+- Kabelloser induktions audio lautsprecherst nder: 3 → 5 anúncios
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
 
 - Elektrischer spr h luftkissen massagekamm: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
 - HD farbbildschirm intelligente rauschunterdr ckung kopfh rer mit ki bersetzung: 7 de 7 anúncios com 30+ dias · 1 página(s) · 7 duplicações
+- Neuigkeiten kordel und seilspann und ziehwerkzeug: 7 de 7 anúncios com 30+ dias · 1 página(s) · 12 duplicações
 - Reparaturpaste f r autokratzer: 5 de 6 anúncios com 30+ dias · 1 página(s) · 6 duplicações
-- Kabelloser induktions audio lautsprecherst nder: 5 de 5 anúncios com 30+ dias · 1 página(s) · 10 duplicações
-- Selbstklebende spiegel wandfliesen: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
+- Behandlung von zehennagelpilz extra stark: 5 de 5 anúncios com 30+ dias · 1 página(s) · 5 duplicações
 
 ## Snugdayvibe
 
@@ -492,9 +505,9 @@ Coleta: **2026-12-21** · comparada com 2026-12-20
 
 ## Vanplek
 
-Coleta: **2026-12-29** · comparada com 2026-12-28
+Coleta: **2026-12-30** · comparada com 2026-12-29
 
-- **Anúncios na amostra:** 150 (a Biblioteca indica ~3089 ativos)
+- **Anúncios na amostra:** 150 (a Biblioteca indica ~3189 ativos)
 - **Produtos anunciados:** 110 (+0)
 
 **⏳ Vencedores consolidados** (3+ anúncios com 30+ dias ainda no top):
