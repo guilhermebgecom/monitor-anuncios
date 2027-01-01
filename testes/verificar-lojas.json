@@ -1,0 +1,24 @@
+{
+ "amostra_primeira_vez": 30,
+ "amostra": 30,
+ "dia_semana": "segunda",
+ "segmentos": {
+  "eua": {
+   "usar_base": false,
+   "nichos": [
+    {
+     "nome": "cresomall",
+     "termos": {
+      "US": "cresomall.com"
+     }
+    },
+    {
+     "nome": "storevibee",
+     "termos": {
+      "US": "storevibee.com"
+     }
+    }
+   ]
+  }
+ }
+}
