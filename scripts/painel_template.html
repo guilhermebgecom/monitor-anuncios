@@ -170,6 +170,8 @@
   .profedit.multi span { font-size: 12px; color: var(--muted); }
   .profedit .pe-list { display: flex; flex-wrap: wrap; gap: 2px 12px; max-height: 160px; overflow-y: auto; }
   .prof-opts { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .store.gone { border-color: var(--down); }
+  .store .gone-msg { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--down); cursor: help; }
   .cand-bar { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
   .cand-bar .kw-cc { margin-bottom: 8px; align-items: center; }
   .cand-bar .lbl { font-size: 12px; color: var(--muted); }
@@ -602,10 +604,11 @@ function header() {
   $("#t-mercado").hidden = !M;
   ["produtos", "evolucao", "sugestoes", "mercado"].forEach(t => { if (!done.length && !M) $("#tab-" + t).hidden = true; });
   document.querySelectorAll(".segname").forEach(e => e.textContent = seg.nome);
-  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""}"><button class="rm" data-rm="${esc(s.name)}" title="Parar de monitorar" aria-label="Parar de monitorar ${esc(s.name)}">×</button><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
+  $("#stores").innerHTML = DATA.stores.map(s => `<div class="store ${s.kind === "keyword" ? "kw" : ""} ${s.pending ? "pending" : ""} ${s.empty_since ? "gone" : ""}"><button class="rm" data-rm="${esc(s.name)}" title="Parar de monitorar" aria-label="Parar de monitorar ${esc(s.name)}">×</button><b>${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi || (seg.paises || []).length === 0 ? `<span class="cc">${flag(s.country)} ${esc(s.country)}</span>` : ""}</b>
     ${s.kind === "keyword" ? `<span class="q">palavra-chave: “${esc(s.query)}”</span><br>` : ""}
     ${s.pending ? `<span>aguardando a primeira coleta</span>` : `<span>${s.products} produtos · ${s.sample} anúncios na amostra</span><br>
-    <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span>`}</div>`).join("");
+    <span>~${(s.total || 0).toLocaleString("pt-BR")} ativos na Biblioteca · ${s.runs} coleta(s)</span>`}
+    ${s.empty_since ? `<div class="gone-msg" title="Desde ${br(s.empty_since)} a busca volta sem nenhum anúncio da loja (provável: anúncios ou páginas derrubados pela Meta). Os números acima são da última coleta com anúncios, em ${br(s.date)}. O monitor tenta 1 vez por dia e o aviso some quando a loja voltar.">⚠️ sem anúncios ativos desde ${br(s.empty_since)}</div>` : ""}</div>`).join("");
   const opt = (s) => `<option value="${esc(s.name)}">${s.kind === "keyword" ? "🔎 " : ""}${esc(s.name)}${multi ? " · " + esc(s.country) : ""}</option>`;
   const lojas = done.filter(s => s.kind !== "keyword"), kws = done.filter(s => s.kind === "keyword");
   const used = new Set(Object.values(DATA.profiles || {}).map(x => x.profile));

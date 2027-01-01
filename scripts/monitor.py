@@ -835,9 +835,15 @@ def cmd_run(con, a):
         sys.exit("Nenhuma loja cadastrada. Use: monitor.py add ...")
     now = a.as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if a.skip_today:   # disparo reserva: não coleta de novo o que já foi coletado hoje (não gasta créditos)
-        done = [st for st in stores if con.execute(
-            "SELECT 1 FROM runs WHERE store_id=? AND substr(run_at,1,10)=? AND status IN ('ok','partial')",
-            (st["id"], now[:10])).fetchone()]
+        def done_today(st):
+            if con.execute("SELECT 1 FROM runs WHERE store_id=? AND substr(run_at,1,10)=? AND status IN ('ok','partial')",
+                           (st["id"], now[:10])).fetchone():
+                return True
+            # loja vazia desde um dia anterior (anúncios derrubados): 1 tentativa por dia basta
+            es = empty_since(con, st["id"])
+            return bool(es and es < now[:10] and con.execute(
+                "SELECT 1 FROM runs WHERE store_id=? AND substr(run_at,1,10)=? AND status='empty'", (st["id"], now[:10])).fetchone())
+        done = [st for st in stores if done_today(st)]
         if done:
             print(f"Já coletadas hoje (puladas): {[st['name'] for st in done]}", file=sys.stderr)
         stores = [st for st in stores if st not in done]
@@ -891,6 +897,16 @@ def market_last_sweep(mcon, seg_id):
     r = mcon.execute("""SELECT max(r.run_at) d FROM runs r JOIN stores s ON s.id=r.store_id
                         WHERE s.segment=? AND s.market=1 AND r.status IN ('ok','partial')""", (seg_id,)).fetchone()
     return r["d"] if r else None
+
+
+def empty_since(con, store_id):
+    """Data (AAAA-MM-DD) desde quando a loja só volta vazia (provável anúncios/páginas derrubados), ou None."""
+    last = con.execute("SELECT status FROM runs WHERE store_id=? ORDER BY id DESC LIMIT 1", (store_id,)).fetchone()
+    if not last or last["status"] != "empty":
+        return None
+    ok = con.execute("SELECT max(id) FROM runs WHERE store_id=? AND status IN ('ok','partial')", (store_id,)).fetchone()[0]
+    r = con.execute("SELECT min(run_at) FROM runs WHERE store_id=? AND status='empty' AND id>?", (store_id, ok or 0)).fetchone()[0]
+    return r[:10] if r else None
 
 
 def market_failed(mcon, seg_id, since):
@@ -2380,7 +2396,7 @@ def cmd_painel(con, a):
                                 "country": st["country"], "date": S["cur"]["run_at"][:10],
                                 "prev": S["prev"]["run_at"][:10] if S["prev"] else None,
                                 "sample": S["cur"]["n_ads"], "total": S["cur"]["total_reported"],
-                                "products": len(rows), "runs": len(S["daily"])})
+                                "products": len(rows), "runs": len(S["daily"]), "empty_since": empty_since(con, st["id"])})
             for r in rows:
                 r["store"] = st["name"]
                 r["kind"] = "keyword" if is_kw else "store"

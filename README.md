@@ -238,3 +238,10 @@ para voltar à classificação do sistema. A escolha fica em `perfis.json` (`{"p
 todos os segmentos e, ao salvar, o painel é refeito sozinho (sem gastar créditos), recalculando % dropshipping dos nichos,
 lojas candidatas e palavras-chave. Perfis aceitos: `dropshipping`, `provavel`, `marca`, `marketplace`, `app`, `leads`,
 `infoproduto`, `conteudo`.
+
+## Lojas sem anúncios
+
+Quando a busca de uma loja passa a voltar sem nenhum anúncio dela (provável: anúncios ou páginas derrubados pela Meta),
+o cartão da loja mostra **⚠️ sem anúncios ativos desde DD/MM**, e os números ficam os da última coleta com anúncios.
+No primeiro dia vazio a loja é tentada em todos os disparos (pode ser falha momentânea); a partir do dia seguinte,
+1 vez por dia. O aviso some sozinho quando a loja volta a anunciar.
